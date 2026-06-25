@@ -137,6 +137,7 @@ function verifyNoSecretArtifacts() {
 
 runNodeScript("verify-locales.mjs");
 runNodeScript("verify-manifest.mjs");
+runNodeScript("verify-amo-listing.mjs");
 verifyReleaseZips();
 verifyNoSecretArtifacts();
 

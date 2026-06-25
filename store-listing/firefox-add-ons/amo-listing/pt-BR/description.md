@@ -1,0 +1,20 @@
+YouTube Mix Blocker remove as recomendações do YouTube Mix das páginas do YouTube e limpa os URLs de exibição do Mix para que os vídeos sejam abertos como links de vídeo normais.
+
+Ele foi projetado para permanecer silencioso e mínimo: sem substituição de feed, sem recomendações próprias e sem interface de usuário que chame a atenção, a menos que você opte por abrir o pop-up.
+
+**Características**
+
+- Bloqueia cartões do YouTube Mix nas recomendações.
+- Bloqueia cartões do YouTube Mix nos resultados de pesquisa.
+- Bloqueia cards do YouTube Mix nas recomendações da barra lateral da página de exibição.
+- Limpa os URLs de exibição do Mix removendo os parâmetros da lista de reprodução do Mix.
+- Inclui contadores opcionais para mixagens bloqueadas e URLs limpas.
+- Mantém o contador de crachás desabilitado por padrão.
+
+**Privacidade**
+
+Esta extensão só funciona em páginas do YouTube. Não coleta, vende ou transmite seus dados de navegação. As configurações e contadores permanecem localmente no navegador.
+
+**Código aberto**
+
+O código-fonte licenciado GPL-3.0 está disponível em [GitHub](https://github.com/molodchyk/YouTubeMixBlockerFirefox).

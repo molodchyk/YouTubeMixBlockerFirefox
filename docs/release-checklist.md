@@ -23,9 +23,12 @@ npm run lint
 
 ## AMO Listing Metadata
 
-- Review `store-listing/firefox-add-ons/amo-listing/en-US/description.md` before publishing AMO listing changes.
+- Review `store-listing/firefox-add-ons/amo-listing/en-US/description.md` before regenerating AMO listing translations.
+- Run `npm run amo:locales:generate` to fill missing translated AMO listing source files. Use `npm run amo:locales:regenerate` only when intentionally replacing all generated translations from the current English source.
+- Review representative translated descriptions before publishing generated AMO listing changes.
 - Run `npm run amo:listing:preview` before building or publishing listing metadata.
 - Run `npm run amo:listing:build` to regenerate `store-listing/firefox-add-ons/amo-listing.generated.json`.
+- Run `npm run verify:amo-listing` to confirm the generated source and payload cover all 50 AMO listing locales.
 - Keep local AMO credentials under `secret/`; they must never be committed or included in release artifacts.
 
 ## Manual Firefox Checks

@@ -1,0 +1,20 @@
+YouTube Mix Blocker odstraňuje doporučení YouTube Mix ze stránek YouTube a čistí adresy URL pro sledování Mix, takže se videa otevírají jako běžné odkazy na videa.
+
+Je navržen tak, aby zůstal tichý a minimální: žádná výměna zdroje, žádná vlastní doporučení a žádné uživatelské rozhraní přitahující pozornost, pokud se nerozhodnete otevřít vyskakovací okno.
+
+**Vlastnosti**
+
+- Blokuje karty YouTube Mix v doporučeních.
+- Blokuje karty YouTube Mix ve výsledcích vyhledávání.
+- Blokuje karty YouTube Mix v doporučeních postranního panelu na stránce sledování videa.
+- Vyčistí adresy URL sledování Mix odstraněním parametrů seznamu videí Mix.
+- Zahrnuje volitelné čítače pro blokované mixy a vyčištěné adresy URL.
+- Ve výchozím nastavení ponechá počítadlo odznaků vypnuté.
+
+**Soukromí**
+
+Toto rozšíření běží pouze na stránkách YouTube. Neshromažďuje, neprodává ani nepřenáší vaše údaje o prohlížení. Nastavení a počítadla zůstávají lokálně v prohlížeči.
+
+**Open source**
+
+GPL-3.0 licencovaný zdrojový kód je k dispozici na [GitHub](https://github.com/molodchyk/YouTubeMixBlockerFirefox).

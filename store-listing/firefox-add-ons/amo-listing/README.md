@@ -9,6 +9,9 @@ amo-listing/
   en-US/
     metadata.json
     description.md
+  de/
+    metadata.json
+    description.md
 ```
 
 `metadata.json` contains short fields:
@@ -24,4 +27,30 @@ amo-listing/
 
 Use `AMO_MARKDOWN_REFERENCE.md` when formatting descriptions. AMO supports only a limited Markdown subset.
 
-Do not add translated locale directories until the English formatting has been reviewed and approved.
+The English `en-US` description is the approved source format. Translated locale directories are generated with:
+
+```powershell
+npm run amo:locales:generate
+```
+
+That command fills missing locale sources only. It preserves existing translated files so reviewed translations are not overwritten accidentally.
+
+To regenerate every translated locale from the current English source, run:
+
+```powershell
+npm run amo:locales:regenerate
+```
+
+Regenerated translations are machine translations and should be reviewed before publishing to AMO.
+
+Build the AMO API payload with:
+
+```powershell
+npm run amo:listing:build
+```
+
+Validate all AMO listing locale sources with:
+
+```powershell
+npm run verify:amo-listing
+```
