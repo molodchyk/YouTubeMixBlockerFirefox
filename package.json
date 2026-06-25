@@ -13,9 +13,9 @@
     "verify:locales": "node scripts/verify-locales.mjs",
     "verify:manifest": "node scripts/verify-manifest.mjs",
     "verify:release": "node scripts/verify-release.mjs",
-    "package": "npm run build && powershell -NoProfile -ExecutionPolicy Bypass -Command \"New-Item -ItemType Directory -Force -Path 'release' | Out-Null; Get-ChildItem 'release' -Filter 'youtube-mix-blocker-firefox-*.zip' | Where-Object { $_.Name -match '^youtube-mix-blocker-firefox-[0-9]+(\\.[0-9]+)*\\.zip$' } | Remove-Item -Force\" && npx web-ext build --source-dir dist --artifacts-dir release --filename youtube-mix-blocker-firefox-1.5.1.zip --overwrite-dest",
+    "package": "node scripts/package-amo-release.mjs",
     "lint": "npm run build && npx web-ext lint --source-dir dist",
-    "check": "npm run build && npm run amo:listing:build && npm run verify:locales && npm run verify:manifest && npm run verify:amo-listing && npm run verify:release && node --check scripts/build-content.mjs && node --check scripts/build-amo-listing.mjs && node --check scripts/generate-amo-locales.mjs && node --check scripts/publish-amo-listing.mjs && node --check scripts/verify-amo-listing.mjs && node --check scripts/verify-locales.mjs && node --check scripts/verify-manifest.mjs && node --check scripts/verify-release.mjs && node --check dist/content.js && node --check dist/background.js && node --check dist/popup/popup.js"
+    "check": "npm run build && npm run amo:listing:build && npm run verify:locales && npm run verify:manifest && npm run verify:amo-listing && npm run verify:release && node --check scripts/build-content.mjs && node --check scripts/build-amo-listing.mjs && node --check scripts/generate-amo-locales.mjs && node --check scripts/package-amo-release.mjs && node --check scripts/publish-amo-listing.mjs && node --check scripts/verify-amo-listing.mjs && node --check scripts/verify-locales.mjs && node --check scripts/verify-manifest.mjs && node --check scripts/verify-release.mjs && node --check dist/content.js && node --check dist/background.js && node --check dist/popup/popup.js"
   },
   "devDependencies": {
     "web-ext": "^10.4.0"

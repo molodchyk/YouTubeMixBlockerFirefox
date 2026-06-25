@@ -6,6 +6,7 @@
 - Moves Firefox runtime locales to `src/_locales/`.
 - Uses `dist/` as the single Firefox build output.
 - Adds structured AMO listing metadata source and localization status tracking.
+- Adds AMO release artifacts for the upload zip, source zip, and copy-paste submission notes.
 
 ## Version 1.5.1
 

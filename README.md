@@ -75,7 +75,7 @@ npm run check
 - `dist/` - generated Firefox build.
 - `docs/` - release checklist and project notes.
 - `store-listing/firefox-add-ons/` - AMO listing text, reviewer notes, localization status, and AMO metadata source.
-- `release/` - locally generated upload packages.
+- `artifacts/` - locally generated AMO upload and source packages.
 
 ## AMO Listing
 
@@ -97,7 +97,7 @@ Build the generated payload file:
 npm run amo:listing:build
 ```
 
-Local AMO credentials belong in `secret/`, which is ignored by Git and checked out of release artifacts.
+Local AMO credentials belong in `secret/`, which is ignored by Git and excluded from generated artifacts.
 
 ## Privacy
 

@@ -141,7 +141,7 @@ Install the submitted package temporarily in Firefox. Open YouTube home, search 
 
 Build instructions:
 
-Install dependencies with npm install, then run npm run package. The Firefox package is generated at release/youtube-mix-blocker-firefox-1.5.1.zip.
+Install dependencies with npm install, then run npm run package. The Firefox package is generated at artifacts/youtube-mix-blocker-firefox-1.5.1.zip. If AMO requests source code, upload artifacts/source/youtube-mix-blocker-firefox-1.5.1-source.zip.
 ```
 
 ## What's New
@@ -165,13 +165,13 @@ Release notes:
 ## Upload Package
 
 ```text
-release/youtube-mix-blocker-firefox-1.5.1.zip
+artifacts/youtube-mix-blocker-firefox-1.5.1.zip
 ```
 
 Upload source code:
 
 ```text
-release/youtube-mix-blocker-firefox-1.5.1-source.zip
+artifacts/source/youtube-mix-blocker-firefox-1.5.1-source.zip
 ```
 
 GitHub release:
@@ -271,7 +271,7 @@ From the repository root, run:
 npm install
 npm run package
 
-This generates release/youtube-mix-blocker-firefox-1.5.1.zip from the source tree.
+This generates artifacts/youtube-mix-blocker-firefox-1.5.1.zip and artifacts/source/youtube-mix-blocker-firefox-1.5.1-source.zip from the source tree.
 
 The relevant build script is scripts/build-content.mjs. The generated JavaScript is readable and not minified or obfuscated.
 

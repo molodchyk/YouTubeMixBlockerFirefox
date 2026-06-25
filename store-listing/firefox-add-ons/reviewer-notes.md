@@ -29,4 +29,6 @@ Install dependencies with `npm install`, then run:
 npm run package
 ```
 
-The Firefox package is generated at `release/youtube-mix-blocker-firefox-1.5.1.zip`.
+The Firefox package is generated at `artifacts/youtube-mix-blocker-firefox-1.5.1.zip`.
+
+If AMO requests source code, upload `artifacts/source/youtube-mix-blocker-firefox-1.5.1-source.zip`.

@@ -11,6 +11,8 @@ const root = path.resolve(__dirname, "..");
 const failures = [];
 const latestFirefoxZip = "youtube-mix-blocker-firefox-1.5.1.zip";
 const latestFirefoxSourceZip = "youtube-mix-blocker-firefox-1.5.1-source.zip";
+const artifactsDirectory = path.join(root, "artifacts");
+const sourceArtifactsDirectory = path.join(artifactsDirectory, "source");
 
 function fail(message) {
   failures.push(message);
@@ -102,16 +104,17 @@ function isSecretPath(relativePath) {
 }
 
 function verifyReleaseZips() {
-  const releaseDirectory = path.join(root, "release");
-  if (!existsSync(releaseDirectory)) return;
+  if (!existsSync(artifactsDirectory)) return;
 
-  for (const fileName of listFiles(releaseDirectory)) {
+  for (const fileName of listFiles(artifactsDirectory)) {
     if (/^youtube-mix-blocker-firefox-[0-9]+(\.[0-9]+)*\.zip$/.test(fileName) && fileName !== latestFirefoxZip) {
-      fail(`release/${fileName} is stale; latest AMO package is ${latestFirefoxZip}`);
+      fail(`artifacts/${fileName} is stale; latest AMO package is ${latestFirefoxZip}`);
     }
+  }
 
+  for (const fileName of listFiles(sourceArtifactsDirectory)) {
     if (/^youtube-mix-blocker-firefox-[0-9]+(\.[0-9]+)*-source\.zip$/.test(fileName) && fileName !== latestFirefoxSourceZip) {
-      fail(`release/${fileName} is stale; latest AMO source package is ${latestFirefoxSourceZip}`);
+      fail(`artifacts/source/${fileName} is stale; latest AMO source package is ${latestFirefoxSourceZip}`);
     }
   }
 }
@@ -125,11 +128,12 @@ function verifyNoSecretArtifacts() {
     }
   }
 
-  const releaseDirectory = path.join(root, "release");
-  for (const fileName of listFiles(releaseDirectory).filter(name => name.endsWith(".zip"))) {
-    for (const entryName of listZipEntryNames(path.join(releaseDirectory, fileName))) {
+  for (const filePath of walkFiles(artifactsDirectory).filter(name => name.endsWith(".zip"))) {
+    const relativeZipPath = path.relative(root, filePath).replace(/\\/g, "/");
+
+    for (const entryName of listZipEntryNames(filePath)) {
       if (isSecretPath(entryName)) {
-        fail(`release/${fileName} must not include secret file: ${entryName}`);
+        fail(`${relativeZipPath} must not include secret file: ${entryName}`);
       }
     }
   }
@@ -155,6 +159,7 @@ for (const relativePath of [
   "README.md",
   "PRIVACY.md",
   "AMO_SOURCE_README.md",
+  "docs/amo-submission.md",
   "docs/release-checklist.md",
   "store-listing/firefox-add-ons/amo-listing/en-US/description.md",
   "store-listing/firefox-add-ons/amo-listing/en-US/metadata.json",
@@ -171,6 +176,9 @@ assertIncludes("PRIVACY.md", "storage");
 assertIncludes("PRIVACY.md", "https://www.youtube.com/*");
 assertIncludes("PRIVACY.md", "does not make network requests");
 assertIncludes("AMO_SOURCE_README.md", "dist/");
+assertIncludes("AMO_SOURCE_README.md", "artifacts/");
+assertIncludes("docs/amo-submission.md", "artifacts/youtube-mix-blocker-firefox-1.5.1.zip");
+assertIncludes("docs/amo-submission.md", "artifacts/source/youtube-mix-blocker-firefox-1.5.1-source.zip");
 assertIncludes("store-listing/firefox-add-ons/amo-listing/en-US/description.md", "GPL-3.0");
 assertIncludes("store-listing/firefox-add-ons/amo-listing/en-US/description.md", "https://github.com/molodchyk/YouTubeMixBlockerFirefox");
 assertIncludes("store-listing/firefox-add-ons/submission-checklist.md", "https://github.com/molodchyk/YouTubeMixBlockerFirefox/issues");

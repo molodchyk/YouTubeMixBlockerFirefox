@@ -17,9 +17,11 @@ npm run lint
 
 - Build from `dist/`.
 - Confirm `dist/_locales/` contains exactly the 50 Firefox runtime locales tracked in `scripts/verify-locales.mjs`.
-- Upload `release/youtube-mix-blocker-firefox-1.5.1.zip` only after rebuilding it with `npm run package`.
-- `npm run package` removes older AMO add-on upload zips before writing the latest AMO upload zip.
+- Upload `artifacts/youtube-mix-blocker-firefox-1.5.1.zip` only after rebuilding it with `npm run package`.
+- Upload `artifacts/source/youtube-mix-blocker-firefox-1.5.1-source.zip` if AMO asks for source code.
+- `npm run package` removes older AMO add-on upload/source zips before writing the latest AMO artifacts.
 - Use the Firefox Add-ons notes under `store-listing/firefox-add-ons/` for AMO-specific metadata.
+- Use `docs/amo-submission.md` for the current version, release notes, notes to reviewer, and upload paths.
 
 ## AMO Listing Metadata
 
