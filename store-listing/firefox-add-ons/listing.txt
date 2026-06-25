@@ -25,7 +25,7 @@ This extension only runs on YouTube pages. It does not collect, sell, or transmi
 Open source
 
 Open source under the GPL-3.0 license:
-https://github.com/molodchyk/YouTubeMixBlocker
+https://github.com/molodchyk/YouTubeMixBlockerFirefox
 
 Support email
 molodchykr@gmail.com

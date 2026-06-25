@@ -20,7 +20,7 @@ Recommended choices:
 - Source code required: No, unless AMO asks for it. The submitted JavaScript is readable and not minified or obfuscated.
 - Privacy policy: Use `PRIVACY.md`.
 - Support email: `molodchykr@gmail.com`.
-- Support website: `https://github.com/molodchyk/YouTubeMixBlocker/issues`.
+- Support website: `https://github.com/molodchyk/YouTubeMixBlockerFirefox/issues`.
 - Categories: Photos, Music & Videos; Search Tools; Privacy & Security.
 - Full field-by-field listing copy: `amo-listing-fields.md`.
 - Source code question: Yes, because `scripts/build-content.mjs` combines/processes source files into the submitted Firefox build.

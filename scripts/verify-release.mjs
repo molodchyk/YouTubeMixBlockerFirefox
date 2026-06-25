@@ -171,6 +171,17 @@ assertIncludes("PRIVACY.md", "https://www.youtube.com/*");
 assertIncludes("PRIVACY.md", "does not make network requests");
 assertIncludes("AMO_SOURCE_README.md", "dist/");
 assertIncludes("store-listing/firefox-add-ons/amo-listing/en-US/description.md", "GPL-3.0");
+assertIncludes("store-listing/firefox-add-ons/amo-listing/en-US/description.md", "https://github.com/molodchyk/YouTubeMixBlockerFirefox");
+assertIncludes("store-listing/firefox-add-ons/submission-checklist.md", "https://github.com/molodchyk/YouTubeMixBlockerFirefox/issues");
+
+for (const filePath of walkFiles(path.join(root, "store-listing"))) {
+  const relativePath = path.relative(root, filePath);
+  const content = readFileSync(filePath, "utf8");
+
+  if (content.includes("YouTubeMixBlockerFirefoxFirefox")) {
+    fail(`${relativePath} must not include duplicated Firefox repository names`);
+  }
+}
 
 if (failures.length > 0) {
   console.error(failures.map(message => `- ${message}`).join("\n"));

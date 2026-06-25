@@ -45,7 +45,7 @@ This extension only runs on YouTube pages. It does not collect, sell, or transmi
 Open source
 
 Open source under the GPL-3.0 license:
-https://github.com/molodchyk/YouTubeMixBlocker
+https://github.com/molodchyk/YouTubeMixBlockerFirefox
 ```
 
 Experimental:
@@ -103,7 +103,7 @@ molodchykr@gmail.com
 Support website:
 
 ```text
-https://github.com/molodchyk/YouTubeMixBlocker/issues
+https://github.com/molodchyk/YouTubeMixBlockerFirefox/issues
 ```
 
 License:
@@ -122,7 +122,7 @@ The extension runs only on YouTube pages. It uses local browser storage only for
 The extension does not use analytics, tracking, advertising, remote code, or external services.
 
 Full privacy policy:
-https://github.com/molodchyk/YouTubeMixBlocker/blob/main/PRIVACY.md
+https://github.com/molodchyk/YouTubeMixBlockerFirefox/blob/main/PRIVACY.md
 ```
 
 Notes to Reviewer:
@@ -178,7 +178,7 @@ release/youtube-mix-blocker-firefox-1.5.1-source.zip
 GitHub release:
 
 ```text
-https://github.com/molodchyk/YouTubeMixBlocker/releases/tag/firefox-v1.5.1
+https://github.com/molodchyk/YouTubeMixBlockerFirefox/releases/tag/v1.5.1
 ```
 
 ## Additional Details
@@ -215,7 +215,7 @@ English (US)
 Homepage:
 
 ```text
-https://github.com/molodchyk/YouTubeMixBlocker
+https://github.com/molodchyk/YouTubeMixBlockerFirefox
 ```
 
 ## Technical Details
@@ -259,7 +259,7 @@ The extension does not use minification or obfuscation, but it does use scripts/
 Source code / build instructions to provide if AMO asks:
 
 ```text
-The source code is available at https://github.com/molodchyk/YouTubeMixBlocker.
+The source code is available at https://github.com/molodchyk/YouTubeMixBlockerFirefox.
 
 To reproduce the Firefox package:
 
