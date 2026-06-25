@@ -13,10 +13,11 @@ const fieldsPath = path.join(root, "store-listing/firefox-add-ons/amo-listing-fi
 const failures = [];
 
 const amoLocales = [
-  "ar", "bg", "bn", "ca", "cs", "da", "de", "el", "en-US", "es-419", "es-ES", "et", "fi", "fil", "fr",
-  "gu", "he", "hi", "hr", "hu", "id", "it", "ja", "kn", "ko", "lt", "lv", "ml", "mr", "ms", "nb-NO",
-  "nl", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk", "sl", "sr", "sv-SE", "sw", "ta", "te", "th", "tr",
-  "uk", "vi", "zh-CN", "zh-TW"
+  "ar", "bg", "bn", "ca", "cs", "da", "de", "dsb", "el", "en-CA", "en-GB", "en-US", "es-419",
+  "es-AR", "es-CL", "es-ES", "es-MX", "et", "fi", "fil", "fr", "fur", "fy-NL", "gu", "he", "hi",
+  "hr", "hsb", "hu", "ia", "id", "it", "ja", "ka", "kab", "kn", "ko", "lt", "lv", "ml", "mr",
+  "ms", "nb-NO", "nl", "nn-NO", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk", "sl", "sq", "sr",
+  "sv-SE", "sw", "ta", "te", "th", "tr", "uk", "vi", "zh-CN", "zh-TW"
 ];
 
 function fail(message) {

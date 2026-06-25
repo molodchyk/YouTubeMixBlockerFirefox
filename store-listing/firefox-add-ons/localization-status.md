@@ -39,15 +39,16 @@ AMO listing source:
 store-listing/firefox-add-ons/amo-listing/
 ```
 
-Current source locale count: 50.
+Current source locale count: 64.
 
 Current source locales:
 
 ```text
-ar, bg, bn, ca, cs, da, de, el, en-US, es-419, es-ES, et, fi, fil,
-fr, gu, he, hi, hr, hu, id, it, ja, kn, ko, lt, lv, ml, mr, ms,
-nb-NO, nl, pl, pt-BR, pt-PT, ro, ru, sk, sl, sr, sv-SE, sw, ta, te,
-th, tr, uk, vi, zh-CN, zh-TW
+ar, bg, bn, ca, cs, da, de, dsb, el, en-CA, en-GB, en-US, es-419,
+es-AR, es-CL, es-ES, es-MX, et, fi, fil, fr, fur, fy-NL, gu, he, hi,
+hr, hsb, hu, ia, id, it, ja, ka, kab, kn, ko, lt, lv, ml, mr, ms,
+nb-NO, nl, nn-NO, pl, pt-BR, pt-PT, ro, ru, sk, sl, sq, sr, sv-SE,
+sw, ta, te, th, tr, uk, vi, zh-CN, zh-TW
 ```
 
 English source files:
@@ -90,25 +91,31 @@ Default locale:
 en-US
 ```
 
-Live name locales: 29.
+Live name locales: 43.
 
 ```text
-cs, de, el, en-US, es-ES, fi, fr, he, hr, hu, it, ja, ko, nb-NO, nl,
-pl, pt-BR, pt-PT, ro, ru, sk, sl, sr, sv-SE, tr, uk, vi, zh-CN, zh-TW
+cs, de, dsb, el, en-CA, en-GB, en-US, es-AR, es-CL, es-ES, es-MX,
+fi, fr, fur, fy-NL, he, hr, hsb, hu, ia, it, ja, ka, kab, ko, nb-NO,
+nl, nn-NO, pl, pt-BR, pt-PT, ro, ru, sk, sl, sq, sr, sv-SE, tr, uk,
+vi, zh-CN, zh-TW
 ```
 
-Live summary locales: 29.
+Live summary locales: 43.
 
 ```text
-cs, de, el, en-US, es-ES, fi, fr, he, hr, hu, it, ja, ko, nb-NO, nl,
-pl, pt-BR, pt-PT, ro, ru, sk, sl, sr, sv-SE, tr, uk, vi, zh-CN, zh-TW
+cs, de, dsb, el, en-CA, en-GB, en-US, es-AR, es-CL, es-ES, es-MX,
+fi, fr, fur, fy-NL, he, hr, hsb, hu, ia, it, ja, ka, kab, ko, nb-NO,
+nl, nn-NO, pl, pt-BR, pt-PT, ro, ru, sk, sl, sq, sr, sv-SE, tr, uk,
+vi, zh-CN, zh-TW
 ```
 
-Live description locales: 29.
+Live description locales: 43.
 
 ```text
-cs, de, el, en-US, es-ES, fi, fr, he, hr, hu, it, ja, ko, nb-NO, nl,
-pl, pt-BR, pt-PT, ro, ru, sk, sl, sr, sv-SE, tr, uk, vi, zh-CN, zh-TW
+cs, de, dsb, el, en-CA, en-GB, en-US, es-AR, es-CL, es-ES, es-MX,
+fi, fr, fur, fy-NL, he, hr, hsb, hu, ia, it, ja, ka, kab, ko, nb-NO,
+nl, nn-NO, pl, pt-BR, pt-PT, ro, ru, sk, sl, sq, sr, sv-SE, tr, uk,
+vi, zh-CN, zh-TW
 ```
 
 Runtime UI locales with generated source that AMO does not currently accept for listing metadata: 21.
@@ -122,21 +129,21 @@ These locales exist in `src/_locales/`, and source AMO listing files exist in `s
 
 AMO API publish support checked on 2026-06-25: AMO rejected unsupported locale codes such as `ar` for listing metadata. The publish script therefore sends the intersection of generated source locales and AMO-supported locale codes.
 
-AMO-supported source locales currently published:
+Runtime-overlap AMO source locales currently published:
 
 ```text
 cs, de, el, en-US, es-ES, fi, fr, he, hr, hu, it, ja, ko, nb-NO, nl,
 pl, pt-BR, pt-PT, ro, ru, sk, sl, sr, sv-SE, tr, uk, vi, zh-CN, zh-TW
 ```
 
-AMO-supported locale codes shown by DevHub but not generated from the Firefox runtime locale set:
+AMO-only listing locales currently published but not present in the Firefox runtime UI:
 
 ```text
 dsb, en-CA, en-GB, es-AR, es-CL, es-MX, fur, fy-NL, hsb, ia, ka, kab,
 nn-NO, sq
 ```
 
-The remaining generated source locales stay in the repository so they can be published if AMO adds support for those locale codes later. The AMO-only locale codes above should only be added if we intentionally create and review listing-only translations for them.
+The remaining generated source locales stay in the repository so they can be published if AMO adds support for those locale codes later. The AMO-only locale codes above are listing-only; users in those locales still get the extension UI in Firefox's fallback locale unless runtime translations are added separately.
 
 AMO locale-code notes:
 
