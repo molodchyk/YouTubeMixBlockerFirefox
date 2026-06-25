@@ -1,0 +1,6 @@
+*feedback*.txt
+*.zip
+node_modules/
+secret/
+dist/
+release/

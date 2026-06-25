@@ -1,0 +1,38 @@
+# Release Checklist
+
+## Automated Checks
+
+Run these commands before preparing an AMO package:
+
+```powershell
+npm run build
+npm run verify:locales
+npm run verify:manifest
+npm run verify:release
+npm run check
+npm run lint
+```
+
+## Firefox Package
+
+- Build from `dist/`.
+- Confirm `dist/_locales/` contains exactly the 50 Firefox runtime locales tracked in `scripts/verify-locales.mjs`.
+- Upload `release/youtube-mix-blocker-firefox-1.5.1.zip` only after rebuilding it with `npm run package`.
+- `npm run package` removes older AMO add-on upload zips before writing the latest AMO upload zip.
+- Use the Firefox Add-ons notes under `store-listing/firefox-add-ons/` for AMO-specific metadata.
+
+## AMO Listing Metadata
+
+- Review `store-listing/firefox-add-ons/amo-listing/en-US/description.md` before publishing AMO listing changes.
+- Run `npm run amo:listing:preview` before building or publishing listing metadata.
+- Run `npm run amo:listing:build` to regenerate `store-listing/firefox-add-ons/amo-listing.generated.json`.
+- Keep local AMO credentials under `secret/`; they must never be committed or included in release artifacts.
+
+## Manual Firefox Checks
+
+- Load `dist/manifest.json` as a temporary add-on in Firefox.
+- Confirm the popup opens and counters render.
+- Confirm Mix blocking still runs on YouTube home, search, and watch pages.
+- Confirm Mix watch URLs are cleaned.
+- Confirm localized Firefox name, description, and popup strings with at least one Latin, one CJK, and one RTL locale.
+- For `ar` and `he`, confirm the popup root has the matching `lang` value and `dir="rtl"`.
