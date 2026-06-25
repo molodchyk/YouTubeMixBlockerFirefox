@@ -29,7 +29,7 @@ YouTube Mix Blocker removes YouTube Mix recommendations from YouTube pages and c
 
 It is designed to stay quiet and minimal: no feed replacement, no recommendations of its own, and no attention-grabbing UI unless you choose to open the popup.
 
-Features
+**Features**
 
 - Blocks YouTube Mix cards in recommendations.
 - Blocks YouTube Mix cards in search results.
@@ -38,14 +38,13 @@ Features
 - Includes optional counters for blocked Mixes and cleaned URLs.
 - Keeps the badge counter disabled by default.
 
-Privacy
+**Privacy**
 
 This extension only runs on YouTube pages. It does not collect, sell, or transmit your browsing data. Settings and counters stay locally in the browser.
 
-Open source
+**Open source**
 
-Open source under the GPL-3.0 license:
-https://github.com/molodchyk/YouTubeMixBlockerFirefox
+GPL-3.0 licensed source code is available on [GitHub](https://github.com/molodchyk/YouTubeMixBlockerFirefox).
 ```
 
 Experimental:
