@@ -13,6 +13,6 @@
     "check": "npm run build && npm run verify:locales && npm run verify:manifest && npm run verify:release && node --check scripts/build-content.mjs && node --check scripts/build-amo-listing.mjs && node --check scripts/verify-locales.mjs && node --check scripts/verify-manifest.mjs && node --check scripts/verify-release.mjs && node --check dist/content.js && node --check dist/background.js && node --check dist/popup/popup.js"
   },
   "devDependencies": {
-    "web-ext": "^10.2.0"
+    "web-ext": "^10.4.0"
   }
 }
