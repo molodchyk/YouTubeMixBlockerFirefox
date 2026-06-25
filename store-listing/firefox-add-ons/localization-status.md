@@ -31,7 +31,7 @@ npm run verify:locales
 
 ## AMO Listing Metadata
 
-Status: localized source generated for all Firefox listing locales; machine translations need review before AMO upload.
+Status: localized source generated for all Firefox listing locales; AMO-supported subset published.
 
 AMO listing source:
 
@@ -90,34 +90,53 @@ Default locale:
 en-US
 ```
 
-Live name locales: 27.
+Live name locales: 29.
 
 ```text
-cs, de, el, en-US, es-ES, fi, fr, he, hr, hu, it, ja, ko, nl, pl,
-pt-BR, pt-PT, ro, ru, sk, sl, sv-SE, tr, uk, vi, zh-CN, zh-TW
+cs, de, el, en-US, es-ES, fi, fr, he, hr, hu, it, ja, ko, nb-NO, nl,
+pl, pt-BR, pt-PT, ro, ru, sk, sl, sr, sv-SE, tr, uk, vi, zh-CN, zh-TW
 ```
 
-Live summary locales: 27.
+Live summary locales: 29.
 
 ```text
-cs, de, el, en-US, es-ES, fi, fr, he, hr, hu, it, ja, ko, nl, pl,
-pt-BR, pt-PT, ro, ru, sk, sl, sv-SE, tr, uk, vi, zh-CN, zh-TW
+cs, de, el, en-US, es-ES, fi, fr, he, hr, hu, it, ja, ko, nb-NO, nl,
+pl, pt-BR, pt-PT, ro, ru, sk, sl, sr, sv-SE, tr, uk, vi, zh-CN, zh-TW
 ```
 
-Live description locales: 1.
+Live description locales: 29.
 
 ```text
-en-US
+cs, de, el, en-US, es-ES, fi, fr, he, hr, hu, it, ja, ko, nb-NO, nl,
+pl, pt-BR, pt-PT, ro, ru, sk, sl, sr, sv-SE, tr, uk, vi, zh-CN, zh-TW
 ```
 
-Runtime UI locales not currently present in live AMO name/summary metadata before publishing this batch: 23.
+Runtime UI locales with generated source that AMO does not currently accept for listing metadata: 21.
 
 ```text
 ar, bg, bn, ca, da, es-419, et, fil, gu, hi, id, kn, lt, lv, ml, mr,
-ms, no, sr, sw, ta, te, th
+ms, sw, ta, te, th
 ```
 
-These locales exist in `src/_locales/`, and source AMO listing files now exist in `store-listing/firefox-add-ons/amo-listing/`. AMO listing metadata is separate from the installed extension's runtime UI localization, so the generated payload still needs to be published through the AMO API before the live listing reaches parity.
+These locales exist in `src/_locales/`, and source AMO listing files exist in `store-listing/firefox-add-ons/amo-listing/`. AMO listing metadata is separate from the installed extension's runtime UI localization, and AMO currently accepts a different set of storefront locale codes than the extension runtime supports.
+
+AMO API publish support checked on 2026-06-25: AMO rejected unsupported locale codes such as `ar` for listing metadata. The publish script therefore sends the intersection of generated source locales and AMO-supported locale codes.
+
+AMO-supported source locales currently published:
+
+```text
+cs, de, el, en-US, es-ES, fi, fr, he, hr, hu, it, ja, ko, nb-NO, nl,
+pl, pt-BR, pt-PT, ro, ru, sk, sl, sr, sv-SE, tr, uk, vi, zh-CN, zh-TW
+```
+
+AMO-supported locale codes shown by DevHub but not generated from the Firefox runtime locale set:
+
+```text
+dsb, en-CA, en-GB, es-AR, es-CL, es-MX, fur, fy-NL, hsb, ia, ka, kab,
+nn-NO, sq
+```
+
+The remaining generated source locales stay in the repository so they can be published if AMO adds support for those locale codes later. The AMO-only locale codes above should only be added if we intentionally create and review listing-only translations for them.
 
 AMO locale-code notes:
 
@@ -131,13 +150,13 @@ Runtime zh_CN -> AMO zh-CN
 Runtime zh_TW -> AMO zh-TW
 ```
 
-`es-419` is generated as a source locale because it exists in the Firefox runtime UI. As of the 2026-06-25 AMO route check, `addons.mozilla.org/es-419/...` redirects to `en-US`, so AMO may not display it as a separate storefront locale even if the API accepts the metadata.
+`es-419` is generated as a source locale because it exists in the Firefox runtime UI. As of the 2026-06-25 AMO route check, `addons.mozilla.org/es-419/...` redirects to `en-US`, and the AMO API rejects unsupported locale codes when publishing listing metadata.
 
 ## Next Steps
 
-1. Review representative machine-translated descriptions, especially locales with product-specific phrasing around YouTube Mix and Mix watch URLs.
-2. Run `npm run amo:listing:build` and inspect `amo-listing.generated.json`.
-3. Publish only after loading local credentials from `secret/amo-env.ps1`.
-4. Re-check live AMO state after publishing.
+1. Review additional machine-translated descriptions over time, especially locales with product-specific phrasing around YouTube Mix and Mix watch URLs.
+2. Keep generated source locales that AMO does not currently accept, so they can be published if AMO adds support later.
+3. Consider AMO-only listing locales separately from Firefox runtime UI locales.
+4. Re-check live AMO state after future publishing runs.
 
-Do not upload generated localized AMO descriptions until the generated translations have had a review pass.
+Use `npm run amo:listing:publish` after loading `secret/amo-env.ps1` to republish the AMO-supported listing subset.

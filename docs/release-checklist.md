@@ -29,6 +29,8 @@ npm run lint
 - Run `npm run amo:listing:preview` before building or publishing listing metadata.
 - Run `npm run amo:listing:build` to regenerate `store-listing/firefox-add-ons/amo-listing.generated.json`.
 - Run `npm run verify:amo-listing` to confirm the generated source and payload cover all 50 AMO listing locales.
+- Load local AMO credentials from `secret/amo-env.ps1`, then run `npm run amo:listing:publish:dry-run`.
+- Publish listing metadata with `npm run amo:listing:publish`. The local source keeps 50 Firefox-runtime-derived locales; the publish script sends the intersection of generated source locales and AMO-supported listing locale codes.
 - Keep local AMO credentials under `secret/`; they must never be committed or included in release artifacts.
 
 ## Manual Firefox Checks
