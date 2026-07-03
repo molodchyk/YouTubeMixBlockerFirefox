@@ -9,8 +9,8 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const failures = [];
-const latestFirefoxZip = "youtube-mix-blocker-firefox-1.5.1.zip";
-const latestFirefoxSourceZip = "youtube-mix-blocker-firefox-1.5.1-source.zip";
+const latestFirefoxZip = "youtube-mix-blocker-firefox-1.5.2.zip";
+const latestFirefoxSourceZip = "youtube-mix-blocker-firefox-1.5.2-source.zip";
 const artifactsDirectory = path.join(root, "artifacts");
 const sourceArtifactsDirectory = path.join(artifactsDirectory, "source");
 
@@ -142,6 +142,7 @@ function verifyNoSecretArtifacts() {
 runNodeScript("verify-locales.mjs");
 runNodeScript("verify-manifest.mjs");
 runNodeScript("verify-amo-listing.mjs");
+runNodeScript("verify-amo-screenshot-captions.mjs");
 verifyReleaseZips();
 verifyNoSecretArtifacts();
 
@@ -161,6 +162,12 @@ for (const relativePath of [
   "AMO_SOURCE_README.md",
   "docs/amo-submission.md",
   "docs/release-checklist.md",
+  "store-listing/firefox-add-ons/media/screenshots/01-hide-youtube-mix-cards-1280x800.png",
+  "store-listing/firefox-add-ons/media/screenshots/02-popup-current-page-counters-1280x800.png",
+  "store-listing/firefox-add-ons/media/screenshots/03-mix-badge-example-1280x800.png",
+  "store-listing/firefox-add-ons/media/screenshots/README.md",
+  "store-listing/firefox-add-ons/media/screenshots/captions.en-US.json",
+  "store-listing/firefox-add-ons/media/screenshots/captions.json",
   "store-listing/firefox-add-ons/amo-listing/en-US/description.md",
   "store-listing/firefox-add-ons/amo-listing/en-US/metadata.json",
   "store-listing/firefox-add-ons/localization-status.md"
@@ -174,11 +181,17 @@ assertIncludes("README.md", "GPL-3.0-only");
 assertIncludes("PRIVACY.md", "activeTab");
 assertIncludes("PRIVACY.md", "storage");
 assertIncludes("PRIVACY.md", "https://www.youtube.com/*");
-assertIncludes("PRIVACY.md", "does not make network requests");
+assertIncludes("PRIVACY.md", "During normal use");
+assertIncludes("PRIVACY.md", "source (`firefox`)");
+assertIncludes("src/background.js", "chrome.runtime.setUninstallURL");
+assertIncludes("src/background.js", "url.searchParams.set(\"source\", \"firefox\")");
 assertIncludes("AMO_SOURCE_README.md", "dist/");
 assertIncludes("AMO_SOURCE_README.md", "artifacts/");
-assertIncludes("docs/amo-submission.md", "artifacts/youtube-mix-blocker-firefox-1.5.1.zip");
-assertIncludes("docs/amo-submission.md", "artifacts/source/youtube-mix-blocker-firefox-1.5.1-source.zip");
+assertIncludes("docs/amo-submission.md", "artifacts/youtube-mix-blocker-firefox-1.5.2.zip");
+assertIncludes("docs/amo-submission.md", "artifacts/source/youtube-mix-blocker-firefox-1.5.2-source.zip");
+assertIncludes("docs/amo-submission.md", "store-listing/firefox-add-ons/media/screenshots/02-popup-current-page-counters-1280x800.png");
+assertIncludes("store-listing/firefox-add-ons/media/screenshots/README.md", "AMO supports one shared screenshot image set");
+assertIncludes("store-listing/firefox-add-ons/media/screenshots/README.md", "captions.json");
 assertIncludes("store-listing/firefox-add-ons/amo-listing/en-US/description.md", "GPL-3.0");
 assertIncludes("store-listing/firefox-add-ons/amo-listing/en-US/description.md", "https://github.com/molodchyk/YouTubeMixBlockerFirefox");
 assertIncludes("store-listing/firefox-add-ons/submission-checklist.md", "https://github.com/molodchyk/YouTubeMixBlockerFirefox/issues");

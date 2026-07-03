@@ -14,6 +14,33 @@ const firefoxLocales = [
   "no", "pl", "pt_BR", "pt_PT", "ro", "ru", "sk", "sl", "sr", "sv", "sw", "ta", "te", "th", "tr",
   "uk", "vi", "zh_CN", "zh_TW"
 ];
+const translatedPopupKeys = [
+  "popupStatus",
+  "popupCurrentPage",
+  "popupAllTime",
+  "popupAllTimeByArea",
+  "popupMixCardsBlocked",
+  "popupMixUrlsCleaned",
+  "popupThisPage",
+  "popupBlockedPlacements",
+  "popupPageEvidence",
+  "popupUniqueMixLists",
+  "popupRecommendations",
+  "popupSearchResults",
+  "popupWatchSidebar",
+  "popupEndScreen",
+  "popupShowBadge",
+  "popupTheme",
+  "popupThemeLight",
+  "popupThemeDark",
+  "popupShowDetails",
+  "popupResetCounters",
+  "popupCopyPageLog",
+  "popupCopied",
+  "popupCopyFailed",
+  "popupResetConfirm",
+  "popupStatsUnavailable"
+];
 
 const failures = [];
 
@@ -75,6 +102,14 @@ function verifyMessages(localeDirectory, expectedLocales) {
 
       if (typeof messages[key].message !== "string" || messages[key].message.trim() === "") {
         fail(`Firefox ${locale}.${key} has an empty message`);
+      }
+    }
+
+    if (locale !== "en") {
+      for (const key of translatedPopupKeys) {
+        if (messages[key]?.message === base[key]?.message) {
+          fail(`Firefox ${locale}.${key} still matches the English popup string: ${base[key].message}`);
+        }
       }
     }
   }

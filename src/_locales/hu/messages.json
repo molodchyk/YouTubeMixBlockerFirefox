@@ -15,6 +15,18 @@
     "message": "Csendesen aktív",
     "description": "Popup status text."
   },
+  "popupCurrentPage": {
+    "message": "Jelenlegi oldal",
+    "description": "Current page section heading."
+  },
+  "popupAllTime": {
+    "message": "Összesen",
+    "description": "All-time counter section heading."
+  },
+  "popupAllTimeByArea": {
+    "message": "Összesen terület szerint",
+    "description": "All-time surface breakdown section heading."
+  },
   "popupMixCardsBlocked": {
     "message": "Mix kártyák blokkolva",
     "description": "Total blocked Mix card counter label."
@@ -24,8 +36,20 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupThisPage": {
-    "message": "Ez az oldal",
+    "message": "Elrejtett Mix-listák",
     "description": "Current page counter label."
+  },
+  "popupBlockedPlacements": {
+    "message": "Elrejtett Mix-kártyák",
+    "description": "Counts every Mix card hidden on the current page, including repeat appearances of the same Mix list."
+  },
+  "popupPageEvidence": {
+    "message": "Ezen az oldalon elrejtve",
+    "description": "Expandable current page evidence section label."
+  },
+  "popupUniqueMixLists": {
+    "message": "Elrejtett Mix-listák",
+    "description": "Short label for distinct Mix playlist IDs hidden on the current page."
   },
   "popupRecommendations": {
     "message": "Ajánlások",
@@ -36,8 +60,12 @@
     "description": "Search results counter label."
   },
   "popupWatchSidebar": {
-    "message": "Watch sidebar",
+    "message": "Megtekintési oldalsáv",
     "description": "Watch page sidebar counter label."
+  },
+  "popupEndScreen": {
+    "message": "Záróképernyő",
+    "description": "End-of-video player suggestions counter label."
   },
   "popupShowBadge": {
     "message": "Az oldal jelvényszámának megjelenítése",
@@ -60,12 +88,24 @@
     "description": "Use dark theme."
   },
   "popupShowDetails": {
-    "message": "Részletes lebontás megjelenítése",
+    "message": "Területi bontás megjelenítése",
     "description": "Setting label for detailed counters."
   },
   "popupResetCounters": {
     "message": "Számlálók nullázása",
     "description": "Button label for resetting all counters."
+  },
+  "popupCopyPageLog": {
+    "message": "Oldalnapló másolása",
+    "description": "Button label for copying the current page debug log."
+  },
+  "popupCopied": {
+    "message": "Másolva",
+    "description": "Temporary button label after copying the current page debug log."
+  },
+  "popupCopyFailed": {
+    "message": "A másolás sikertelen",
+    "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
     "message": "Visszaállítja az összes YouTube Mix Blocker számlálót?",

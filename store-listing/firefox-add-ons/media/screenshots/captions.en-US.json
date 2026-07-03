@@ -1,0 +1,14 @@
+{
+  "01-hide-youtube-mix-cards-1280x800.png": {
+    "position": 0,
+    "caption": "YouTube Mix recommendation cards are removed while normal videos and the rest of YouTube stay unchanged."
+  },
+  "02-popup-current-page-counters-1280x800.png": {
+    "position": 1,
+    "caption": "The popup shows what happened on the current page, all-time totals, and which YouTube areas had Mix cards hidden."
+  },
+  "03-mix-badge-example-1280x800.png": {
+    "position": 2,
+    "caption": "The blocker targets YouTube Mix cards and badges like this, including Mix suggestions in recommendations, search, sidebars, and end screens."
+  }
+}

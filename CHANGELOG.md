@@ -2,11 +2,16 @@
 
 ## Unreleased
 
+## Version 1.5.2
+
 - Splits the Firefox extension into a Firefox-only project.
 - Moves Firefox runtime locales to `src/_locales/`.
 - Uses `dist/` as the single Firefox build output.
 - Adds structured AMO listing metadata source and localization status tracking.
 - Adds AMO release artifacts for the upload zip, source zip, and copy-paste submission notes.
+- Adds end-of-video player Mix blocking and the redesigned popup from the parent project.
+- Adds a Firefox-tagged optional uninstall feedback URL.
+- Adds AMO-ready screenshots for the Firefox listing.
 
 ## Version 1.5.1
 

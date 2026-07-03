@@ -1,6 +1,6 @@
 # Firefox Add-ons Reviewer Notes
 
-YouTube Mix Blocker runs only on `https://www.youtube.com/*`. It removes YouTube Mix cards from YouTube surfaces and removes Mix playlist parameters from YouTube watch URLs.
+YouTube Mix Blocker runs only on `https://www.youtube.com/*`. It removes YouTube Mix cards from YouTube home, search, watch-sidebar, and end-screen surfaces, and removes Mix playlist parameters from YouTube watch URLs.
 
 ## Permissions
 
@@ -10,16 +10,19 @@ YouTube Mix Blocker runs only on `https://www.youtube.com/*`. It removes YouTube
 
 ## Privacy
 
-The extension does not collect, transmit, sell, or share personal data or browsing data. It has no analytics, tracking, remote code, or external server calls. The Firefox manifest declares `browser_specific_settings.gecko.data_collection_permissions.required` as `["none"]`.
+The extension does not collect, transmit, sell, or share personal data or browsing data. It has no analytics, tracking, or remote code. During normal use it does not make external server calls. The Firefox manifest declares `browser_specific_settings.gecko.data_collection_permissions.required` as `["none"]`.
+
+If the extension is uninstalled, Firefox may open the optional feedback page at `https://molodchyk.com/youtube-mix-blocker/uninstall/` with `source=firefox`, extension version, and browser UI language query parameters. No browsing history, settings, counters, blocked Mix details, or page URLs are sent to that feedback page.
 
 ## Testing
 
 1. Install the submitted package temporarily in Firefox.
 2. Open YouTube home, search results, or a watch page with YouTube Mix recommendations.
 3. Confirm Mix cards with URLs containing `list=RD...` are removed while regular video cards remain.
-4. Open a Mix watch URL such as `https://www.youtube.com/watch?v=VIDEO_ID&list=RD...&start_radio=1`.
-5. Confirm the URL is cleaned to a regular watch URL without `list` or `start_radio`.
-6. Open the extension popup and confirm counters/settings render and remain local.
+4. On a watch page, let the video reach the end screen and confirm Mix suggestions in the player wall are hidden.
+5. Open a Mix watch URL such as `https://www.youtube.com/watch?v=VIDEO_ID&list=RD...&start_radio=1`.
+6. Confirm the URL is cleaned to a regular watch URL without `list` or `start_radio`.
+7. Open the extension popup and confirm current-page counters, all-time totals, area breakdown, settings, and the page log copy action render and remain local.
 
 ## Build
 
@@ -29,6 +32,6 @@ Install dependencies with `npm install`, then run:
 npm run package
 ```
 
-The Firefox package is generated at `artifacts/youtube-mix-blocker-firefox-1.5.1.zip`.
+The Firefox package is generated at `artifacts/youtube-mix-blocker-firefox-1.5.2.zip`.
 
-If AMO requests source code, upload `artifacts/source/youtube-mix-blocker-firefox-1.5.1-source.zip`.
+If AMO requests source code, upload `artifacts/source/youtube-mix-blocker-firefox-1.5.2-source.zip`.

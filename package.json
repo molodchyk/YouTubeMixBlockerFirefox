@@ -9,13 +9,17 @@
     "amo:listing:build": "node scripts/build-amo-listing.mjs --write",
     "amo:listing:publish": "node scripts/publish-amo-listing.mjs",
     "amo:listing:publish:dry-run": "node scripts/publish-amo-listing.mjs --dry-run",
+    "amo:screenshot-captions:publish": "node scripts/publish-amo-screenshot-captions.mjs",
+    "amo:screenshot-captions:publish:dry-run": "node scripts/publish-amo-screenshot-captions.mjs --dry-run",
+    "render:amo-screenshots": "node scripts/render-amo-screenshots.mjs",
     "verify:amo-listing": "node scripts/verify-amo-listing.mjs",
+    "verify:amo-screenshot-captions": "node scripts/verify-amo-screenshot-captions.mjs",
     "verify:locales": "node scripts/verify-locales.mjs",
     "verify:manifest": "node scripts/verify-manifest.mjs",
     "verify:release": "node scripts/verify-release.mjs",
     "package": "node scripts/package-amo-release.mjs",
     "lint": "npm run build && npx web-ext lint --source-dir dist",
-    "check": "npm run build && npm run amo:listing:build && npm run verify:locales && npm run verify:manifest && npm run verify:amo-listing && npm run verify:release && node --check scripts/build-content.mjs && node --check scripts/build-amo-listing.mjs && node --check scripts/generate-amo-locales.mjs && node --check scripts/package-amo-release.mjs && node --check scripts/publish-amo-listing.mjs && node --check scripts/verify-amo-listing.mjs && node --check scripts/verify-locales.mjs && node --check scripts/verify-manifest.mjs && node --check scripts/verify-release.mjs && node --check dist/content.js && node --check dist/background.js && node --check dist/popup/popup.js"
+    "check": "npm run build && npm run amo:listing:build && npm run verify:locales && npm run verify:manifest && npm run verify:amo-listing && npm run verify:amo-screenshot-captions && npm run verify:release && node --check scripts/build-content.mjs && node --check scripts/build-amo-listing.mjs && node --check scripts/generate-amo-locales.mjs && node --check scripts/package-amo-release.mjs && node --check scripts/publish-amo-listing.mjs && node --check scripts/publish-amo-screenshot-captions.mjs && node --check scripts/render-amo-screenshots.mjs && node --check scripts/verify-amo-listing.mjs && node --check scripts/verify-amo-screenshot-captions.mjs && node --check scripts/verify-locales.mjs && node --check scripts/verify-manifest.mjs && node --check scripts/verify-release.mjs && node --check dist/content.js && node --check dist/background.js && node --check dist/popup/popup.js"
   },
   "devDependencies": {
     "web-ext": "^10.4.0"

@@ -2,11 +2,11 @@
 
 Upload package:
 
-`artifacts/youtube-mix-blocker-firefox-1.5.1.zip`
+`artifacts/youtube-mix-blocker-firefox-1.5.2.zip`
 
 Upload source code:
 
-`artifacts/source/youtube-mix-blocker-firefox-1.5.1-source.zip`
+`artifacts/source/youtube-mix-blocker-firefox-1.5.2-source.zip`
 
 AMO path:
 
@@ -22,6 +22,7 @@ Recommended choices:
 - Support email: `molodchykr@gmail.com`.
 - Support website: `https://github.com/molodchyk/YouTubeMixBlockerFirefox/issues`.
 - Categories: Photos, Music & Videos; Search Tools; Privacy & Security.
+- Screenshots: upload the three files under `store-listing/firefox-add-ons/media/screenshots/` in filename order. AMO uses one shared image set for the listing; captions can be localized separately.
 - Current version release notes and reviewer notes: `docs/amo-submission.md`.
 - Full field-by-field listing copy: `amo-listing-fields.md`.
 - Source code question: Yes, because `scripts/build-content.mjs` combines/processes source files into the submitted Firefox build.

@@ -16,6 +16,7 @@ A small Firefox extension that removes YouTube Mix recommendations from YouTube 
 - Blocks YouTube Mix cards in recommendations.
 - Blocks YouTube Mix cards in search results.
 - Blocks YouTube Mix cards in watch-page sidebar recommendations.
+- Blocks YouTube Mix cards in YouTube player end screens.
 - Removes empty home-grid spaces left behind after Mix cards are blocked.
 - Cleans Mix watch URLs by removing Mix playlist parameters.
 - Includes an optional popup with counters for blocked Mixes and cleaned URLs.
@@ -103,7 +104,7 @@ Local AMO credentials belong in `secret/`, which is ignored by Git and excluded 
 
 YouTube Mix Blocker does not collect, transmit, sell, or share personal data or browsing data. Settings and counters are stored locally in the browser and are used only to provide the extension's features.
 
-The extension uses `activeTab`, `storage`, and the `https://www.youtube.com/*` host permission. It does not make network requests and does not use analytics, ads, tracking, content scripts on non-YouTube sites, or remote code.
+The extension uses `activeTab`, `storage`, and the `https://www.youtube.com/*` host permission. During normal use it does not make network requests and does not use analytics, ads, tracking, content scripts on non-YouTube sites, or remote code. Firefox may open an optional feedback page after uninstall with `source=firefox`, version, and UI language parameters.
 
 See [PRIVACY.md](PRIVACY.md) for the full privacy policy.
 

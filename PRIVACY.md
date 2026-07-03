@@ -7,13 +7,19 @@ The extension runs only on YouTube pages. It detects and removes YouTube Mix rec
 ## Permissions
 
 - `activeTab` - used only when the user opens the extension popup for the current YouTube tab, so the popup can show page-specific counters and status.
-- `storage` - used to save local extension settings and counters, such as whether the badge counter is enabled and how many Mix cards or Mix URLs were handled.
+- `storage` - used to save local extension settings, counters, and current-tab Mix blocking details used by the popup.
 - `https://www.youtube.com/*` - used because the extension's single purpose is to detect and remove YouTube Mix recommendations and clean Mix watch URLs on YouTube pages.
 
 ## Stored Data
 
-Settings and counters are stored in local browser extension storage. This data stays on the user's device and is used only to provide the extension's features.
+Settings and counters are stored in local browser extension storage. Current-tab blocking details, such as the blocked Mix list ID, video ID, YouTube page title, and YouTube URL, may be kept in browser-managed session extension storage so the popup can show what was hidden on the current page.
+
+This data stays on the user's device and is used only to provide the extension's features. The popup copies a current-page debug log to the clipboard only when the user clicks the copy button.
+
+## Uninstall Feedback
+
+If the extension is uninstalled, Firefox may open an optional feedback page at `https://molodchyk.com/youtube-mix-blocker/uninstall/`. The uninstall URL includes only the extension source (`firefox`), extension version, and browser UI language so feedback can be grouped correctly. The extension does not send browsing history, settings, counters, blocked Mix details, or page URLs to that feedback page.
 
 ## Network Behavior
 
-YouTube Mix Blocker does not make network requests. It does not use analytics, ads, tracking, remote code, external servers, or content scripts on non-YouTube sites.
+During normal use, YouTube Mix Blocker does not make network requests. It does not use analytics, ads, tracking, remote code, or content scripts on non-YouTube sites.
