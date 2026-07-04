@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## Version 1.5.2.1
+
+- Hides the popup's current-page counter panel on non-YouTube tabs.
+
 ## Version 1.5.2
 
 - Splits the Firefox extension into a Firefox-only project.

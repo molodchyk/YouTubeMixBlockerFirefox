@@ -30,10 +30,6 @@ https://github.com/molodchyk/YouTubeMixBlockerFirefox
 Support email
 molodchykr@gmail.com
 
-What's new in version 1.5.2
+What's new in version 1.5.2.1
 
-- Adds blocking for YouTube Mix suggestions shown in the end-of-video player wall.
-- Redesigns the popup with current-page counts, all-time totals, per-area breakdowns, and a local page log copy action.
-- Localizes the new popup labels across all 50 packaged Firefox runtime UI locales.
-- Adds an optional Firefox-tagged uninstall feedback URL. Normal use still makes no external server calls.
-- Prepares the Firefox-only release workflow with AMO upload/source artifacts, reviewer notes, and listing screenshots.
+- Hides the current-page counter panel when the popup is opened on non-YouTube tabs, because page-specific Mix blocking only applies to supported YouTube pages.

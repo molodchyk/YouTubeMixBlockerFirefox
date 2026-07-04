@@ -7,7 +7,7 @@ These instructions are for Mozilla Add-ons reviewers.
 Submitted add-on package:
 
 ```text
-artifacts/youtube-mix-blocker-firefox-1.5.2.zip
+artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip
 ```
 
 Generated output directory:
@@ -45,8 +45,8 @@ npm run package
 This command runs the Firefox build and creates:
 
 ```text
-artifacts/youtube-mix-blocker-firefox-1.5.2.zip
-artifacts/source/youtube-mix-blocker-firefox-1.5.2-source.zip
+artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip
+artifacts/source/youtube-mix-blocker-firefox-1.5.2.1-source.zip
 ```
 
 Validation command:

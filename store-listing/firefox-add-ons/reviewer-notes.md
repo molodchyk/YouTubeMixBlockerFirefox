@@ -22,7 +22,8 @@ If the extension is uninstalled, Firefox may open the optional feedback page at 
 4. On a watch page, let the video reach the end screen and confirm Mix suggestions in the player wall are hidden.
 5. Open a Mix watch URL such as `https://www.youtube.com/watch?v=VIDEO_ID&list=RD...&start_radio=1`.
 6. Confirm the URL is cleaned to a regular watch URL without `list` or `start_radio`.
-7. Open the extension popup and confirm current-page counters, all-time totals, area breakdown, settings, and the page log copy action render and remain local.
+7. Open the extension popup on YouTube and confirm current-page counters, all-time totals, area breakdown, settings, and the page log copy action render and remain local.
+8. Open the extension popup on a non-YouTube page and confirm the current-page counter panel is hidden while all-time totals and settings remain visible.
 
 ## Build
 
@@ -32,6 +33,6 @@ Install dependencies with `npm install`, then run:
 npm run package
 ```
 
-The Firefox package is generated at `artifacts/youtube-mix-blocker-firefox-1.5.2.zip`.
+The Firefox package is generated at `artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip`.
 
-If AMO requests source code, upload `artifacts/source/youtube-mix-blocker-firefox-1.5.2-source.zip`.
+If AMO requests source code, upload `artifacts/source/youtube-mix-blocker-firefox-1.5.2.1-source.zip`.

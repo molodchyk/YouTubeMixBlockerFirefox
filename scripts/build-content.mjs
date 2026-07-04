@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const outputDirectory = "dist";
-const version = "1.5.2";
+const version = "1.5.2.1";
 
 const entryFile = "src/content/index.js";
 const featureFiles = [

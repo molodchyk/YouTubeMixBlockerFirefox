@@ -158,11 +158,11 @@ If the extension is uninstalled, Firefox may open the optional feedback page at 
 
 Suggested review checks:
 
-Install the submitted package temporarily in Firefox. Open YouTube home, search results, or a watch page that has YouTube Mix recommendations. Mix cards with URLs containing list=RD should be removed while normal video cards remain. On a watch page, let the video reach the end screen and confirm Mix suggestions in the player wall are hidden. Open a Mix watch URL such as https://www.youtube.com/watch?v=VIDEO_ID&list=RD...&start_radio=1 and confirm it is cleaned to a normal watch URL without list or start_radio. Open the extension popup and confirm the current-page counters, all-time totals, area breakdown, settings, and local page log copy action render.
+Install the submitted package temporarily in Firefox. Open YouTube home, search results, or a watch page that has YouTube Mix recommendations. Mix cards with URLs containing list=RD should be removed while normal video cards remain. On a watch page, let the video reach the end screen and confirm Mix suggestions in the player wall are hidden. Open a Mix watch URL such as https://www.youtube.com/watch?v=VIDEO_ID&list=RD...&start_radio=1 and confirm it is cleaned to a normal watch URL without list or start_radio. Open the extension popup on YouTube and confirm the current-page counters, all-time totals, area breakdown, settings, and local page log copy action render. Open the popup on a non-YouTube page and confirm the current-page counter panel is hidden while all-time totals and settings remain visible.
 
 Build instructions:
 
-Install dependencies with npm install, then run npm run package. The Firefox package is generated at artifacts/youtube-mix-blocker-firefox-1.5.2.zip. If AMO requests source code, upload artifacts/source/youtube-mix-blocker-firefox-1.5.2-source.zip.
+Install dependencies with npm install, then run npm run package. The Firefox package is generated at artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip. If AMO requests source code, upload artifacts/source/youtube-mix-blocker-firefox-1.5.2.1-source.zip.
 ```
 
 ## What's New
@@ -170,35 +170,31 @@ Install dependencies with npm install, then run npm run package. The Firefox pac
 Version:
 
 ```text
-1.5.2
+1.5.2.1
 ```
 
 Release notes:
 
 ```text
-- Adds blocking for YouTube Mix suggestions shown in the end-of-video player wall.
-- Redesigns the popup with current-page counts, all-time totals, per-area breakdowns, and a local page log copy action.
-- Localizes the new popup labels across all 50 packaged Firefox runtime UI locales.
-- Adds an optional Firefox-tagged uninstall feedback URL. Normal use still makes no external server calls.
-- Prepares the Firefox-only release workflow with AMO upload/source artifacts, reviewer notes, and listing screenshots.
+- Hides the current-page counter panel when the popup is opened on non-YouTube tabs, because page-specific Mix blocking only applies to supported YouTube pages.
 ```
 
 ## Upload Package
 
 ```text
-artifacts/youtube-mix-blocker-firefox-1.5.2.zip
+artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip
 ```
 
 Upload source code:
 
 ```text
-artifacts/source/youtube-mix-blocker-firefox-1.5.2-source.zip
+artifacts/source/youtube-mix-blocker-firefox-1.5.2.1-source.zip
 ```
 
 GitHub release:
 
 ```text
-https://github.com/molodchyk/YouTubeMixBlockerFirefox/releases/tag/v1.5.2
+https://github.com/molodchyk/YouTubeMixBlockerFirefox/releases/tag/v1.5.2.1
 ```
 
 ## Additional Details
@@ -294,7 +290,7 @@ From the repository root, run:
 npm install
 npm run package
 
-This generates artifacts/youtube-mix-blocker-firefox-1.5.2.zip and artifacts/source/youtube-mix-blocker-firefox-1.5.2-source.zip from the source tree.
+This generates artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip and artifacts/source/youtube-mix-blocker-firefox-1.5.2.1-source.zip from the source tree.
 
 The relevant build script is scripts/build-content.mjs. The generated JavaScript is readable and not minified or obfuscated.
 

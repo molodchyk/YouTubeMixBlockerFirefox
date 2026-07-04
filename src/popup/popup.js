@@ -9,6 +9,7 @@ const elements = {
   totalBlocked: document.getElementById("totalBlocked"),
   urlsCleaned: document.getElementById("urlsCleaned"),
   currentPageBlocked: document.getElementById("currentPageBlocked"),
+  currentPagePanel: document.getElementById("currentPagePanel"),
   currentPageDetails: document.getElementById("currentPageDetails"),
   currentPageItems: document.getElementById("currentPageItems"),
   pageBlockedPlacements: document.getElementById("pageBlockedPlacements"),
@@ -81,6 +82,17 @@ function sendMessage(message) {
 
 function formatNumber(value) {
   return new Intl.NumberFormat().format(value || 0);
+}
+
+function isSupportedYouTubeTab(tab) {
+  if (!tab || !tab.url) return false;
+
+  try {
+    const url = new URL(tab.url);
+    return url.hostname === "www.youtube.com";
+  } catch (_error) {
+    return false;
+  }
 }
 
 function getSurfaceLabel(surface) {
@@ -331,6 +343,7 @@ function render(state) {
 
   const stats = state.stats || {};
   const settings = state.settings || {};
+  const supportsCurrentPageCounters = isSupportedYouTubeTab(activeTab);
   const blockedBySurface = stats.blockedBySurface || {};
   const currentPageBlockedBySurface = state.currentPageBlockedBySurface || {};
   const currentPageBlockedPlacements = state.currentPageBlockedPlacements || 0;
@@ -351,13 +364,14 @@ function render(state) {
   elements.showDetailedCounters.checked = Boolean(settings.showDetailedCounters);
   elements.theme.value = settings.theme || "system";
   applyTheme(settings.theme);
+  elements.currentPagePanel.classList.toggle("hidden", !supportsCurrentPageCounters);
   elements.details.classList.toggle("hidden", !settings.showDetailedCounters);
   elements.currentPageDetails.classList.toggle(
     "hidden",
-    !currentPageItems.length
+    !supportsCurrentPageCounters || !currentPageItems.length
   );
-  renderSurfaceBreakdown(currentPageBlockedBySurface);
-  renderCurrentPageItems(currentPageItems);
+  renderSurfaceBreakdown(supportsCurrentPageCounters ? currentPageBlockedBySurface : {});
+  renderCurrentPageItems(supportsCurrentPageCounters ? currentPageItems : []);
 }
 
 async function refresh() {
