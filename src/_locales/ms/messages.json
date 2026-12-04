@@ -5,7 +5,11 @@
   },
   "appDescription": {
     "message": "Menyekat YouTube Mix dan membersihkan URL tontonan Mix.",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "ms",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "Penyekat Campuran YouTube",
@@ -28,16 +32,20 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "Kad campuran disekat",
+    "message": "Kad Mix disembunyikan",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "URL campuran dibersihkan",
     "description": "Cleaned Mix URL counter label."
   },
+  "popupCleanedWatchLink": {
+    "message": "Mix dialih keluar daripada pautan video",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
   "popupThisPage": {
     "message": "Senarai Mix disembunyikan",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "Kad Mix disembunyikan",
@@ -89,7 +97,7 @@
   },
   "popupShowDetails": {
     "message": "Tunjukkan pecahan mengikut kawasan",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "Tetapkan semula kaunter",
@@ -98,6 +106,87 @@
   "popupCopyPageLog": {
     "message": "Salin log halaman",
     "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "Hantar maklum balas melalui e-mel",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "Maklum balas tentang $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "Apakah yang berlaku?\r\n\r\nJika mahu menyertakan log halaman, semak dahulu dan tampalkannya di sini.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "Belum ada kad Mix yang disembunyikan pada halaman ini.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "Laporan mengandungi pautan YouTube, teks kad yang kelihatan, sebahagian struktur halaman, butiran penyemak imbas dan versi, kiraan serta tetapan. Semak sebelum berkongsi.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "kedudukan",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Ringkasan",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Pecahan",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Tetapan",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "Kad ini tidak sepatutnya disembunyikan",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "Mix yang kelihatan tidak disembunyikan",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Sedang mengumpul maklumat yang kelihatan…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Maklumat tentang kad yang mungkin Mix telah disimpan dalam log halaman.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "Konteks kad yang kelihatan telah disimpan dalam log halaman.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "Tiada kad yang kelihatan dirakam. Tatal sehingga Mix kelihatan dan cuba lagi.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "Halaman tidak dapat diperiksa. Muat semula YouTube dan cuba lagi.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "Maklumat tidak dapat dikumpulkan. Cuba lagi.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "Halaman YouTube telah berubah. Tatal sehingga Mix kelihatan dan cuba lagi.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Ditandakan untuk laporan",
+    "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
     "message": "Disalin",
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "Statistik tidak tersedia",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "Tetapan sekatan"
+  },
+  "blockingWhere": {
+    "message": "Sembunyikan kad Mix"
+  },
+  "blockingHome": {
+    "message": "Laman utama dan cadangan lain"
+  },
+  "blockingCleanLinks": {
+    "message": "Buka video yang dipilih tanpa Mix"
+  },
+  "blockingCleanLinksHint": {
+    "message": "Juga terpakai pada pautan Mix yang anda buka secara langsung."
+  },
+  "blockingRestoreStrict": {
+    "message": "Pulihkan tetapan lalai mod ketat"
+  },
+  "blockingManaged": {
+    "message": "Pemasangan terurus"
+  },
+  "blockingLockWhenForced": {
+    "message": "Kunci tetapan sekatan apabila dipasang secara paksa"
+  },
+  "blockingLockHint": {
+    "message": "Tetapan akan dikunci apabila pentadbir memasang sambungan secara paksa dalam profil pelayar ini."
+  },
+  "blockingPreparedHint": {
+    "message": "Sedia untuk dikunci. Pilihan terakhir yang disimpan akan dikunci apabila sambungan dipasang secara paksa dalam profil ini."
+  },
+  "blockingLockedHint": {
+    "message": "Tetapan sekatan dikunci. Pentadbir pelayar boleh mengubahnya melalui dasar."
+  },
+  "blockingForceInstalledHint": {
+    "message": "Sambungan dipasang secara paksa. Pentadbir pelayar boleh mengunci tetapan ini melalui dasar."
+  },
+  "blockingExportPolicy": {
+    "message": "Eksport dasar sekatan"
+  },
+  "blockingExportHint": {
+    "message": "Muat turun peraturan aktif supaya pentadbir boleh menggunakannya sebagai tetapan terkunci dalam profil atau peranti lain."
+  },
+  "blockingLoadError": {
+    "message": "Tetapan sekatan tidak dapat dimuatkan. Buka semula halaman ini."
+  },
+  "blockingSaveError": {
+    "message": "Perubahan tidak dapat disimpan. Cuba lagi."
+  },
+  "blockingModeStrict": {
+    "message": "Ketat"
+  },
+  "blockingModeCustom": {
+    "message": "Tersuai"
+  },
+  "blockingModeLocked": {
+    "message": "Dikunci"
+  },
+  "blockingPause": {
+    "message": "Jeda selama 15 minit"
+  },
+  "blockingResume": {
+    "message": "Sambung sekarang"
+  },
+  "blockingPausedUntil": {
+    "message": "Sekatan dijeda hingga $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "Sekatan dijeda. Perubahan berkuat kuasa apabila sekatan disambung semula."
+  },
+  "popupOpenVideo": {
+    "message": "Buka video"
+  },
+  "popupPreviouslyHidden": {
+    "message": "Kad Mix yang disembunyikan sebelum ini"
+  },
+  "blockingPresets": {
+    "message": "Mod sekatan"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Bersihkan pautan sahaja"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Pautan sahaja"
+  },
+  "playbackHeading": {
+    "message": "Main balik"
+  },
+  "playbackAutoplayOff": {
+    "message": "Kekalkan Automain YouTube dimatikan"
+  },
+  "playbackAutoplayHint": {
+    "message": "Menggunakan suis YouTube pada video berasingan. Anda boleh menghidupkan semula Automain di YouTube selepas mematikan pilihan ini."
+  },
+  "browsingImagesHeading": {
+    "message": "Imej semasa menyemak imbas"
+  },
+  "browsingImagesShow": {
+    "message": "Papar"
+  },
+  "browsingImagesBlur": {
+    "message": "Kaburkan"
+  },
+  "browsingImagesHide": {
+    "message": "Sembunyikan"
+  },
+  "browsingImagesHint": {
+    "message": "Digunakan pada lakaran kecil video, pratonton dan imej permainan YouTube."
+  },
+  "blockingPauseManual": {
+    "message": "Jeda"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Jeda sekatan sehingga anda menyambungnya semula"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "Lagi pilihan jeda"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Sekatan dijeda sehingga anda menyambungnya semula"
+  },
+  "blockingPlaylistCards": {
+    "message": "Sembunyikan kad senarai main juga"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Menggunakan pilihan di atas untuk laman utama, carian dan bar sisi."
   }
 }

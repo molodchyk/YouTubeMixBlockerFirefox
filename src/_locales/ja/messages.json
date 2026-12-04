@@ -4,8 +4,12 @@
     "description": "Extension name."
   },
   "appDescription": {
-    "message": "YouTube Mixes をブロックし、Mix の視聴 URL を整理します。",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "message": "YouTube Mix をブロックし、Mix の視聴 URL を整理します。",
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "ja",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
@@ -24,20 +28,24 @@
     "description": "All-time counter section heading."
   },
   "popupAllTimeByArea": {
-    "message": "全期間の場所別",
+    "message": "全期間の場所別内訳",
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "ブロックした Mix カード",
+    "message": "非表示にした Mix カード",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
-    "message": "整理した Mix URL",
+    "message": "整理済みの Mix URL",
     "description": "Cleaned Mix URL counter label."
+  },
+  "popupCleanedWatchLink": {
+    "message": "動画リンクからミックスを削除しました",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
     "message": "非表示にした Mix リスト",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "非表示にした Mix カード",
@@ -60,7 +68,7 @@
     "description": "Search results counter label."
   },
   "popupWatchSidebar": {
-    "message": "視聴ページのサイドバー",
+    "message": "視聴サイドバー",
     "description": "Watch page sidebar counter label."
   },
   "popupEndScreen": {
@@ -89,7 +97,7 @@
   },
   "popupShowDetails": {
     "message": "場所別の内訳を表示",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "カウンターをリセット",
@@ -98,6 +106,87 @@
   "popupCopyPageLog": {
     "message": "ページログをコピー",
     "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "メールでフィードバック",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ へのフィードバック",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "何が起きましたか？\r\n\r\nページログを添える場合は、内容を確認してからここに貼り付けてください。\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "このページで非表示にしたミックスのカードはまだありません。",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "レポートには YouTube の URL、カードの表示テキスト、ページ構造の一部、ブラウザとビルドの情報、カウンター、設定が含まれます。共有前に内容をご確認ください。",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "位置",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "概要",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "内訳",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "設定",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "このカードは表示されるべきでした",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "表示中のミックスが見逃されました",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "画面に表示された情報を取得中…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "ミックスとみられる項目の情報がページログに追加されました。",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "表示中のカードの情報がページログに追加されました。",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "表示中のカードは取得できませんでした。対象のミックスが見える位置までスクロールして再試行してください。",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "ページを確認できませんでした。YouTube を再読み込みして再試行してください。",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "情報を取得できませんでした。再試行してください。",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "YouTube のページが変わりました。対象のミックスを表示して再試行してください。",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "レポート用にマーク済み",
+    "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
     "message": "コピーしました",
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "統計を利用できません",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "ブロック設定"
+  },
+  "blockingWhere": {
+    "message": "ミックスのカードを非表示"
+  },
+  "blockingHome": {
+    "message": "ホームとその他のおすすめ"
+  },
+  "blockingCleanLinks": {
+    "message": "選択した動画をミックスから外して開く"
+  },
+  "blockingCleanLinksHint": {
+    "message": "ミックスのリンクを直接開いた場合にも適用されます。"
+  },
+  "blockingRestoreStrict": {
+    "message": "厳格モードの初期設定に戻す"
+  },
+  "blockingManaged": {
+    "message": "管理対象のインストール"
+  },
+  "blockingLockWhenForced": {
+    "message": "強制インストール時にブロック設定をロックする"
+  },
+  "blockingLockHint": {
+    "message": "管理者がこのブラウザ プロファイルに拡張機能を強制インストールすると、ロックが有効になります。"
+  },
+  "blockingPreparedHint": {
+    "message": "ロックの準備ができています。このプロファイルに強制インストールされると、最後に保存した設定がロックされます。"
+  },
+  "blockingLockedHint": {
+    "message": "ブロック設定はロックされています。ブラウザの管理者はポリシーを使って変更できます。"
+  },
+  "blockingForceInstalledHint": {
+    "message": "この拡張機能は強制インストールされています。ブラウザの管理者はポリシーで設定をロックできます。"
+  },
+  "blockingExportPolicy": {
+    "message": "ブロック ポリシーをエクスポート"
+  },
+  "blockingExportHint": {
+    "message": "管理者が別のプロファイルや端末にロック済みの設定を適用できるよう、現在のルールをダウンロードします。"
+  },
+  "blockingLoadError": {
+    "message": "ブロック設定を読み込めませんでした。このページを開き直してください。"
+  },
+  "blockingSaveError": {
+    "message": "変更を保存できませんでした。もう一度お試しください。"
+  },
+  "blockingModeStrict": {
+    "message": "厳格"
+  },
+  "blockingModeCustom": {
+    "message": "カスタム"
+  },
+  "blockingModeLocked": {
+    "message": "ロック中"
+  },
+  "blockingPause": {
+    "message": "15 分間一時停止"
+  },
+  "blockingResume": {
+    "message": "今すぐ再開"
+  },
+  "blockingPausedUntil": {
+    "message": "$TIME$ までブロックを一時停止中",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "ブロックは一時停止中です。変更はブロックの再開後に反映されます。"
+  },
+  "popupOpenVideo": {
+    "message": "動画を開く"
+  },
+  "popupPreviouslyHidden": {
+    "message": "以前に非表示にしたミックスのカード"
+  },
+  "blockingPresets": {
+    "message": "ブロックのプリセット"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "リンクの整理のみ"
+  },
+  "blockingModeLinksOnly": {
+    "message": "リンクのみ"
+  },
+  "playbackHeading": {
+    "message": "再生"
+  },
+  "playbackAutoplayOff": {
+    "message": "YouTube の自動再生をオフに保つ"
+  },
+  "playbackAutoplayHint": {
+    "message": "単体の動画にある YouTube の自動再生スイッチを使います。この設定をオフにすると、YouTube で自動再生を再度オンにできます。"
+  },
+  "browsingImagesHeading": {
+    "message": "閲覧中の画像"
+  },
+  "browsingImagesShow": {
+    "message": "表示"
+  },
+  "browsingImagesBlur": {
+    "message": "ぼかす"
+  },
+  "browsingImagesHide": {
+    "message": "非表示"
+  },
+  "browsingImagesHint": {
+    "message": "動画のサムネイル、閲覧中のプレビュー、YouTube のゲーム画像が対象です。"
+  },
+  "blockingPauseManual": {
+    "message": "一時停止"
+  },
+  "blockingPauseManualLabel": {
+    "message": "手動で再開するまでブロックを一時停止"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "その他の一時停止オプション"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "手動で再開するまでブロックを一時停止中"
+  },
+  "blockingPlaylistCards": {
+    "message": "再生リストのカードも非表示"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "上のホーム、検索、サイドバーの設定に従います。"
   }
 }

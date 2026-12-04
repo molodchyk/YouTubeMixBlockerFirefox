@@ -5,7 +5,11 @@
   },
   "appDescription": {
     "message": "Blokuoja „YouTube“ rinkinius ir išvalo „Mix“ žiūrėjimo URL.",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "lt",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "„YouTube“ rinkinių blokatorius",
@@ -28,16 +32,20 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "Mišinių kortelės užblokuotos",
+    "message": "Paslėptos Mix kortelės",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "Mišinio URL išvalyti",
     "description": "Cleaned Mix URL counter label."
   },
+  "popupCleanedWatchLink": {
+    "message": "„Mix“ pašalintas iš vaizdo įrašo nuorodos",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
   "popupThisPage": {
     "message": "Paslėpti Mix sąrašai",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "Paslėptos Mix kortelės",
@@ -89,7 +97,7 @@
   },
   "popupShowDetails": {
     "message": "Rodyti suskirstymą pagal sritį",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "Nustatyti skaitiklius iš naujo",
@@ -99,12 +107,93 @@
     "message": "Kopijuoti puslapio žurnalą",
     "description": "Button label for copying the current page debug log."
   },
+  "popupEmailFeedback": {
+    "message": "Siųsti atsiliepimą el. paštu",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "Atsiliepimas apie „$PRODUCT$“",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "Kas nutiko?\r\n\r\nJei norite pridėti puslapio žurnalą, pirmiausia jį peržiūrėkite ir įklijuokite čia.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "Šiame puslapyje dar nepaslėpta nė viena „Mix“ kortelė.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "Ataskaitoje yra „YouTube“ nuorodų, matomas kortelių tekstas, dalis puslapio struktūros, naršyklės ir versijos informacija, skaitikliai bei nustatymai. Peržiūrėkite prieš bendrindami.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "vieta",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Suvestinė",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Suskirstymas",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Nustatymai",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "Šios kortelės nereikėjo paslėpti",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "Matomas „Mix“ liko nepaslėptas",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Renkami matomi duomenys…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Informacija apie galimą „Mix“ įrašyta į puslapio žurnalą.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "Matomos kortelės duomenys įrašyti į puslapio žurnalą.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "Nepavyko užfiksuoti matomos kortelės. Slinkite, kol pamatysite „Mix“, ir bandykite dar kartą.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "Nepavyko patikrinti puslapio. Įkelkite „YouTube“ iš naujo ir bandykite dar kartą.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "Nepavyko užfiksuoti duomenų. Bandykite dar kartą.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "„YouTube“ puslapis pasikeitė. Slinkite iki „Mix“ ir bandykite dar kartą.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Pažymėta ataskaitai",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
   "popupCopied": {
     "message": "Nukopijuota",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Kopijuoti nepavyko",
+    "message": "Nepavyko nukopijuoti",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "Statistika nepasiekiama",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "Blokavimo nustatymai"
+  },
+  "blockingWhere": {
+    "message": "Slėpti „Mix“ korteles"
+  },
+  "blockingHome": {
+    "message": "Pagrindinis puslapis ir kitos rekomendacijos"
+  },
+  "blockingCleanLinks": {
+    "message": "Atidaryti pasirinktus vaizdo įrašus be „Mix“"
+  },
+  "blockingCleanLinksHint": {
+    "message": "Taikoma ir tiesiogiai atidarytoms „Mix“ nuorodoms."
+  },
+  "blockingRestoreStrict": {
+    "message": "Atkurti griežto režimo numatytuosius nustatymus"
+  },
+  "blockingManaged": {
+    "message": "Valdomas diegimas"
+  },
+  "blockingLockWhenForced": {
+    "message": "Užrakinti blokavimo nustatymus priverstinai įdiegus"
+  },
+  "blockingLockHint": {
+    "message": "Nustatymai užrakinami, kai administratorius priverstinai įdiegia plėtinį šiame naršyklės profilyje."
+  },
+  "blockingPreparedHint": {
+    "message": "Paruošta užrakinti. Paskutiniai išsaugoti pasirinkimai bus užrakinti priverstinai įdiegus plėtinį šiame profilyje."
+  },
+  "blockingLockedHint": {
+    "message": "Blokavimo nustatymai užrakinti. Naršyklės administratorius gali juos pakeisti taikydamas politiką."
+  },
+  "blockingForceInstalledHint": {
+    "message": "Plėtinys įdiegtas priverstinai. Naršyklės administratorius gali užrakinti šiuos nustatymus taikydamas politiką."
+  },
+  "blockingExportPolicy": {
+    "message": "Eksportuoti blokavimo politiką"
+  },
+  "blockingExportHint": {
+    "message": "Atsisiųskite aktyvias taisykles, kad administratorius galėtų pritaikyti jas kaip užrakintą konfigūraciją kitame profilyje ar įrenginyje."
+  },
+  "blockingLoadError": {
+    "message": "Nepavyko įkelti blokavimo nustatymų. Atidarykite šį puslapį iš naujo."
+  },
+  "blockingSaveError": {
+    "message": "Nepavyko išsaugoti pakeitimo. Bandykite dar kartą."
+  },
+  "blockingModeStrict": {
+    "message": "Griežtas"
+  },
+  "blockingModeCustom": {
+    "message": "Pasirinktinis"
+  },
+  "blockingModeLocked": {
+    "message": "Užrakintas"
+  },
+  "blockingPause": {
+    "message": "Pristabdyti 15 min."
+  },
+  "blockingResume": {
+    "message": "Tęsti dabar"
+  },
+  "blockingPausedUntil": {
+    "message": "Blokavimas pristabdytas iki $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "Blokavimas pristabdytas. Pakeitimai įsigalios jį atnaujinus."
+  },
+  "popupOpenVideo": {
+    "message": "Atidaryti vaizdo įrašą"
+  },
+  "popupPreviouslyHidden": {
+    "message": "Anksčiau paslėptos „Mix“ kortelės"
+  },
+  "blockingPresets": {
+    "message": "Blokavimo režimai"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Tik valyti nuorodas"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Tik nuorodos"
+  },
+  "playbackHeading": {
+    "message": "Atkūrimas"
+  },
+  "playbackAutoplayOff": {
+    "message": "Laikyti išjungtą automatinį atkūrimą „YouTube“"
+  },
+  "playbackAutoplayHint": {
+    "message": "Naudojamas „YouTube“ jungiklis prie atskirų vaizdo įrašų. Išjungę šią parinktį galite vėl įjungti automatinį atkūrimą „YouTube“."
+  },
+  "browsingImagesHeading": {
+    "message": "Vaizdai naršant"
+  },
+  "browsingImagesShow": {
+    "message": "Rodyti"
+  },
+  "browsingImagesBlur": {
+    "message": "Sulieti"
+  },
+  "browsingImagesHide": {
+    "message": "Slėpti"
+  },
+  "browsingImagesHint": {
+    "message": "Taikoma vaizdo įrašų miniatiūroms, naršymo peržiūroms ir „YouTube“ žaidimų vaizdams."
+  },
+  "blockingPauseManual": {
+    "message": "Pristabdyti"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Pristabdyti blokavimą, kol patys jį atnaujinsite"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "Daugiau pristabdymo parinkčių"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Blokavimas pristabdytas, kol patys jį atnaujinsite"
+  },
+  "blockingPlaylistCards": {
+    "message": "Slėpti ir grojaraščių korteles"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Taikomi anksčiau pasirinkti pagrindinio puslapio, paieškos ir šoninės juostos nustatymai."
   }
 }

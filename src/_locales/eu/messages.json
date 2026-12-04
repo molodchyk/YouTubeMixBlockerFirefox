@@ -1,0 +1,338 @@
+{
+  "appName": {
+    "message": "YouTube Mix Blocker",
+    "description": "Extension name."
+  },
+  "appDescription": {
+    "message": "YouTube Mixak blokeatzen ditu eta Mix ikusteko URLak garbitzen ditu.",
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "eu",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
+  "popupTitle": {
+    "message": "YouTube Mix Blocker",
+    "description": "Popup heading."
+  },
+  "popupStatus": {
+    "message": "Isilik aktibo",
+    "description": "Popup status text."
+  },
+  "popupCurrentPage": {
+    "message": "Uneko orria",
+    "description": "Current page section heading."
+  },
+  "popupAllTime": {
+    "message": "Guztira",
+    "description": "All-time counter section heading."
+  },
+  "popupAllTimeByArea": {
+    "message": "Guztira eremuaren arabera",
+    "description": "All-time surface breakdown section heading."
+  },
+  "popupMixCardsBlocked": {
+    "message": "Ezkutatutako Mix txartelak",
+    "description": "Total blocked Mix card counter label."
+  },
+  "popupMixUrlsCleaned": {
+    "message": "Garbitutako Mix URLak",
+    "description": "Cleaned Mix URL counter label."
+  },
+  "popupCleanedWatchLink": {
+    "message": "Mix kendu da bideoaren estekatik",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
+  "popupThisPage": {
+    "message": "Ezkutatutako Mix zerrendak",
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupBlockedPlacements": {
+    "message": "Ezkutatutako Mix txartelak",
+    "description": "Counts every Mix card hidden on the current page, including repeat appearances of the same Mix list."
+  },
+  "popupPageEvidence": {
+    "message": "Orrialde honetan ezkutatua",
+    "description": "Expandable current page evidence section label."
+  },
+  "popupUniqueMixLists": {
+    "message": "Ezkutatutako Mix zerrendak",
+    "description": "Short label for distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupRecommendations": {
+    "message": "Gomendioak",
+    "description": "Recommendations counter label."
+  },
+  "popupSearchResults": {
+    "message": "Bilaketa-emaitzak",
+    "description": "Search results counter label."
+  },
+  "popupWatchSidebar": {
+    "message": "Ikusteko alboko barra",
+    "description": "Watch page sidebar counter label."
+  },
+  "popupEndScreen": {
+    "message": "Amaierako pantaila",
+    "description": "End-of-video player suggestions counter label."
+  },
+  "popupShowBadge": {
+    "message": "Erakutsi orrialde honetako bereizgarri-kontagailua",
+    "description": "Setting label for optional badge counter."
+  },
+  "popupTheme": {
+    "message": "Gaia",
+    "description": "Theme setting label."
+  },
+  "popupThemeSystem": {
+    "message": "Sistema",
+    "description": "Use the system theme."
+  },
+  "popupThemeLight": {
+    "message": "Argia",
+    "description": "Use light theme."
+  },
+  "popupThemeDark": {
+    "message": "Iluna",
+    "description": "Use dark theme."
+  },
+  "popupShowDetails": {
+    "message": "Erakutsi eremukako banaketa",
+    "description": "Setting label for the optional all-time area breakdown."
+  },
+  "popupResetCounters": {
+    "message": "Berrezarri kontagailuak",
+    "description": "Button label for resetting all counters."
+  },
+  "popupCopyPageLog": {
+    "message": "Kopiatu orriaren erregistroa",
+    "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "Bidali iritzia posta elektronikoz",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ luzapenari buruzko iritzia",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "Zer gertatu da?\r\n\r\nOrriaren erregistroa erantsi nahi baduzu, berrikusi lehenik eta itsatsi hemen.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "Orri honetan ez da Mix txartelik ezkutatu oraindik.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "Txostenak YouTubeko estekak, txarteletan ikusgai dagoen testua, orriaren egituraren zati bat, nabigatzaileari eta bertsioari buruzko datuak, kontagailuak eta ezarpenak ditu. Begiratu partekatu aurretik.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "kokapena",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Laburpena",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Banakapena",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Ezarpenak",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "Hau ez zen ezkutatu behar",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "Ikusgai zegoen Mix bat ez da ezkutatu",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Ikusgai dauden datuak biltzen…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Mix izan daitekeen elementu baten datuak gorde dira orriaren erregistroan.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "Ikusgai dagoen txartelaren testuingurua gorde da orriaren erregistroan.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "Ez da ikusgai zegoen txartelik jaso. Mugitu orria Mix-a ikusi arte eta saiatu berriro.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "Ezin izan da orria aztertu. Birkargatu YouTube eta saiatu berriro.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "Ezin izan dira datuak bildu. Saiatu berriro.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "YouTube-ko orria aldatu da. Mugitu Mix-a pantailan agertu arte eta saiatu berriro.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Txostenerako markatuta",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
+  "popupCopied": {
+    "message": "Kopiatuta",
+    "description": "Temporary button label after copying the current page debug log."
+  },
+  "popupCopyFailed": {
+    "message": "Ezin izan da kopiatu",
+    "description": "Temporary button label when copying the current page debug log fails."
+  },
+  "popupResetConfirm": {
+    "message": "YouTube Mix Blocker kontagailu guztiak berrezarri?",
+    "description": "Confirmation message before resetting counters."
+  },
+  "popupStatsUnavailable": {
+    "message": "Estatistikak ez daude erabilgarri",
+    "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "Blokeo-ezarpenak"
+  },
+  "blockingWhere": {
+    "message": "Ezkutatu Mix txartelak"
+  },
+  "blockingHome": {
+    "message": "Hasiera eta beste gomendio batzuk"
+  },
+  "blockingCleanLinks": {
+    "message": "Ireki hautatutako bideoak Mix gabe"
+  },
+  "blockingCleanLinksHint": {
+    "message": "Zuzenean irekitzen dituzun Mix estekei ere aplikatzen zaie."
+  },
+  "blockingRestoreStrict": {
+    "message": "Berrezarri modu zorrotzaren ezarpen lehenetsiak"
+  },
+  "blockingManaged": {
+    "message": "Instalazio kudeatua"
+  },
+  "blockingLockWhenForced": {
+    "message": "Blokeatu ezarpenak behartutako instalazioan"
+  },
+  "blockingLockHint": {
+    "message": "Ezarpenak blokeatuko dira administratzaile batek luzapena arakatzailearen profil honetan behartuta instalatzen duenean."
+  },
+  "blockingPreparedHint": {
+    "message": "Blokeatzeko prest. Gordetako azken aukerak blokeatuko dira luzapena profil honetan behartuta instalatzen denean."
+  },
+  "blockingLockedHint": {
+    "message": "Blokeo-ezarpenak blokeatuta daude. Arakatzailearen administratzaileak politika bidez alda ditzake."
+  },
+  "blockingForceInstalledHint": {
+    "message": "Luzapena behartuta instalatu da. Arakatzailearen administratzaileak politika bidez blokea ditzake ezarpen hauek."
+  },
+  "blockingExportPolicy": {
+    "message": "Esportatu blokeo-politika"
+  },
+  "blockingExportHint": {
+    "message": "Deskargatu arau aktiboak, administratzaileak beste profil edo gailu batean ezarpen blokeatu gisa aplika ditzan."
+  },
+  "blockingLoadError": {
+    "message": "Ezin izan dira blokeo-ezarpenak kargatu. Ireki berriro orri hau."
+  },
+  "blockingSaveError": {
+    "message": "Ezin izan da aldaketa gorde. Saiatu berriro."
+  },
+  "blockingModeStrict": {
+    "message": "Zorrotza"
+  },
+  "blockingModeCustom": {
+    "message": "Pertsonalizatua"
+  },
+  "blockingModeLocked": {
+    "message": "Blokeatuta"
+  },
+  "blockingPause": {
+    "message": "Eten 15 minutuz"
+  },
+  "blockingResume": {
+    "message": "Jarraitu orain"
+  },
+  "blockingPausedUntil": {
+    "message": "Blokeoa etenda dago $TIME$ arte",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "Blokeoa etenda dago. Berriro hasten denean aplikatuko dira aldaketak."
+  },
+  "popupOpenVideo": {
+    "message": "Ireki bideoa"
+  },
+  "popupPreviouslyHidden": {
+    "message": "Lehen ezkutatutako Mix txartelak"
+  },
+  "blockingPresets": {
+    "message": "Blokeo-moduak"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Garbitu estekak soilik"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Estekak soilik"
+  },
+  "playbackHeading": {
+    "message": "Erreprodukzioa"
+  },
+  "playbackAutoplayOff": {
+    "message": "Mantendu desgaituta YouTube-ko erreprodukzio automatikoa"
+  },
+  "playbackAutoplayHint": {
+    "message": "YouTube-ren kontrola erabiltzen du bideo solteetan. Aukera hau desgaitu ondoren, erreprodukzio automatikoa berriro gaitu dezakezu YouTube-n."
+  },
+  "browsingImagesHeading": {
+    "message": "Nabigazioko irudiak"
+  },
+  "browsingImagesShow": {
+    "message": "Erakutsi"
+  },
+  "browsingImagesBlur": {
+    "message": "Lausotu"
+  },
+  "browsingImagesHide": {
+    "message": "Ezkutatu"
+  },
+  "browsingImagesHint": {
+    "message": "Bideoen miniaturei, nabigazioko aurrebistei eta YouTubeko jokoen irudiei aplikatzen zaie."
+  },
+  "blockingPauseManual": {
+    "message": "Eten"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Eten blokeoa zuk berriro hasi arte"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "Eteteko aukera gehiago"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Blokeoa etenda dago zuk berriro hasi arte"
+  },
+  "blockingPlaylistCards": {
+    "message": "Ezkutatu erreprodukzio-zerrenden txartelak ere"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Goiko orri nagusiaren, bilaketaren eta alboko barraren aukerak erabiltzen ditu."
+  }
+}

@@ -2,27 +2,23 @@
 
 ## Automated Checks
 
-Run these commands before preparing an AMO package:
+Build and verify the release artifacts.
 
 ```powershell
-npm run build
-npm run verify:locales
-npm run verify:manifest
-npm run verify:release
+npm ci
+npm run package
 npm run check
-npm run lint
 ```
 
 ## Firefox Package
 
 - Build from `dist/`.
-- Confirm `dist/_locales/` contains exactly the 50 Firefox runtime locales tracked in `scripts/verify-locales.mjs`.
-- Upload `artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip` only after rebuilding it with `npm run package`.
-- Upload `artifacts/source/youtube-mix-blocker-firefox-1.5.2.1-source.zip` if AMO asks for source code.
-- `npm run package` removes older AMO add-on upload/source zips before writing the latest AMO artifacts.
+- Confirm `dist/_locales/` contains the 69 current Firefox runtime catalogs tracked in `scripts/firefox-locales.mjs`.
+- Use only the add-on ZIP and reviewer source ZIP named for the version in `package.json`.
+- Rebuild the extracted reviewer source with `npm ci` and `npm run build` and compare its `dist/` with the upload ZIP.
 - Use the Firefox Add-ons notes under `store-listing/firefox-add-ons/` for AMO-specific metadata.
 - Use `docs/amo-submission.md` for the current version, release notes, notes to reviewer, and upload paths.
-- Upload the screenshots from `store-listing/firefox-add-ons/media/screenshots/` in filename order. AMO supports one shared screenshot image set; localize captions, not separate image files per locale.
+- Upload the screenshots from `store-listing/firefox-add-ons/media/screenshots/` in filename order. AMO uses a shared image set with localized captions.
 - Run `npm run verify:amo-screenshot-captions`, then publish localized screenshot captions with `npm run amo:screenshot-captions:publish` after loading `secret/amo-env.ps1`.
 
 ## AMO Listing Metadata
@@ -46,3 +42,7 @@ npm run lint
 - Confirm Mix watch URLs are cleaned.
 - Confirm localized Firefox name, description, and popup strings with at least one Latin, one CJK, and one RTL locale.
 - For `ar` and `he`, confirm the popup root has the matching `lang` value and `dir="rtl"`.
+- Verify that the current signed AMO release keeps its counters and preferences when upgraded with the same add-on ID.
+- Exercise the manual and timed pauses, Blur and Hide, and the standalone Autoplay switch.
+- Verify a prepared settings lock after a force-install and a new force-install with administrator-supplied values.
+- Exercise the mobile popup and settings on Firefox for Android.

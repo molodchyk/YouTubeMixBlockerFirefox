@@ -1,0 +1,338 @@
+{
+  "appName": {
+    "message": "YouTube Mix Blocker",
+    "description": "Extension name."
+  },
+  "appDescription": {
+    "message": "YouTube Mixes کو بلاک کرتا ہے اور Mix watch URLs کو صاف کرتا ہے۔",
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "ur",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
+  "popupTitle": {
+    "message": "YouTube Mix Blocker",
+    "description": "Popup heading."
+  },
+  "popupStatus": {
+    "message": "خاموشی سے فعال",
+    "description": "Popup status text."
+  },
+  "popupCurrentPage": {
+    "message": "موجودہ صفحہ",
+    "description": "Current page section heading."
+  },
+  "popupAllTime": {
+    "message": "کل",
+    "description": "All-time counter section heading."
+  },
+  "popupAllTimeByArea": {
+    "message": "کل، علاقے کے لحاظ سے",
+    "description": "All-time surface breakdown section heading."
+  },
+  "popupMixCardsBlocked": {
+    "message": "چھپائے گئے Mix کارڈز",
+    "description": "Total blocked Mix card counter label."
+  },
+  "popupMixUrlsCleaned": {
+    "message": "صاف کیے گئے Mix URLs",
+    "description": "Cleaned Mix URL counter label."
+  },
+  "popupCleanedWatchLink": {
+    "message": "ویڈیو کے لنک سے مکس ہٹا دیا گیا",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
+  "popupThisPage": {
+    "message": "چھپائی گئی Mix فہرستیں",
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupBlockedPlacements": {
+    "message": "چھپائے گئے Mix کارڈز",
+    "description": "Counts every Mix card hidden on the current page, including repeat appearances of the same Mix list."
+  },
+  "popupPageEvidence": {
+    "message": "اس صفحے پر چھپایا گیا",
+    "description": "Expandable current page evidence section label."
+  },
+  "popupUniqueMixLists": {
+    "message": "چھپائی گئی Mix فہرستیں",
+    "description": "Short label for distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupRecommendations": {
+    "message": "تجاویز",
+    "description": "Recommendations counter label."
+  },
+  "popupSearchResults": {
+    "message": "تلاش کے نتائج",
+    "description": "Search results counter label."
+  },
+  "popupWatchSidebar": {
+    "message": "واچ سائیڈ بار",
+    "description": "Watch page sidebar counter label."
+  },
+  "popupEndScreen": {
+    "message": "اختتامی اسکرین",
+    "description": "End-of-video player suggestions counter label."
+  },
+  "popupShowBadge": {
+    "message": "اس صفحے کے لیے بیج کاؤنٹ دکھائیں",
+    "description": "Setting label for optional badge counter."
+  },
+  "popupTheme": {
+    "message": "تھیم",
+    "description": "Theme setting label."
+  },
+  "popupThemeSystem": {
+    "message": "سسٹم",
+    "description": "Use the system theme."
+  },
+  "popupThemeLight": {
+    "message": "لائٹ",
+    "description": "Use light theme."
+  },
+  "popupThemeDark": {
+    "message": "ڈارک",
+    "description": "Use dark theme."
+  },
+  "popupShowDetails": {
+    "message": "علاقے کے لحاظ سے تفصیل دکھائیں",
+    "description": "Setting label for the optional all-time area breakdown."
+  },
+  "popupResetCounters": {
+    "message": "کاؤنٹرز ری سیٹ کریں",
+    "description": "Button label for resetting all counters."
+  },
+  "popupCopyPageLog": {
+    "message": "صفحے کا لاگ کاپی کریں",
+    "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "ای میل سے رائے بھیجیں",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ کے بارے میں رائے",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "کیا ہوا؟\r\n\r\nاگر آپ صفحے کا لاگ شامل کرنا چاہتے ہیں تو پہلے اسے دیکھ لیں، پھر یہاں چسپاں کریں۔\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "اس صفحے پر ابھی تک کوئی Mix کارڈ نہیں چھپایا گیا۔",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "رپورٹ میں YouTube لنکس، کارڈز کا نظر آنے والا متن، صفحے کی ساخت کا ایک حصہ، براؤزر اور ورژن کی معلومات، شمار اور ترتیبات شامل ہیں۔ شیئر کرنے سے پہلے اسے دیکھ لیں۔",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "جگہ",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "خلاصہ",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "تفصیل",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "ترتیبات",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "یہ کارڈ نظر آنا چاہیے تھا",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "ایک نظر آنے والا Mix نہیں چھپایا گیا",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "نظر آنے والی معلومات ریکارڈ کی جا رہی ہیں…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "ممکنہ Mix کی معلومات صفحے کے لاگ میں شامل کر دی گئی ہیں۔",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "نظر آنے والے کارڈ کی معلومات صفحے کے لاگ میں شامل کر دی گئی ہیں۔",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "کوئی نظر آنے والا کارڈ ریکارڈ نہیں ہوا۔ اسکرول کر کے Mix کو نظر میں لائیں اور دوبارہ کوشش کریں۔",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "صفحے کی جانچ نہیں ہو سکی۔ YouTube کو ریفریش کر کے دوبارہ کوشش کریں۔",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "معلومات ریکارڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "YouTube کا صفحہ بدل گیا ہے۔ Mix کو نظر میں لائیں اور دوبارہ کوشش کریں۔",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "رپورٹ کے لیے نشان زد",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
+  "popupCopied": {
+    "message": "کاپی ہو گیا",
+    "description": "Temporary button label after copying the current page debug log."
+  },
+  "popupCopyFailed": {
+    "message": "کاپی نہیں ہو سکا",
+    "description": "Temporary button label when copying the current page debug log fails."
+  },
+  "popupResetConfirm": {
+    "message": "کیا YouTube Mix Blocker کے تمام کاؤنٹرز ری سیٹ کر دیے جائیں؟",
+    "description": "Confirmation message before resetting counters."
+  },
+  "popupStatsUnavailable": {
+    "message": "اعداد و شمار دستیاب نہیں",
+    "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "بلاک کرنے کی ترتیبات"
+  },
+  "blockingWhere": {
+    "message": "Mix کارڈ چھپائیں"
+  },
+  "blockingHome": {
+    "message": "ہوم اور دیگر تجاویز"
+  },
+  "blockingCleanLinks": {
+    "message": "منتخب ویڈیوز Mix کے بغیر کھولیں"
+  },
+  "blockingCleanLinksHint": {
+    "message": "یہ براہ راست کھولے گئے Mix لنکس پر بھی لاگو ہوتا ہے۔"
+  },
+  "blockingRestoreStrict": {
+    "message": "سخت بلاکنگ کی ابتدائی ترتیبات بحال کریں"
+  },
+  "blockingManaged": {
+    "message": "منتظم کے زیر انتظام تنصیب"
+  },
+  "blockingLockWhenForced": {
+    "message": "لازمی تنصیب پر بلاک کرنے کی ترتیبات مقفل کریں"
+  },
+  "blockingLockHint": {
+    "message": "جب منتظم اس براؤزر پروفائل میں ایکسٹینشن کی تنصیب لازم کرے گا تو ترتیبات مقفل ہو جائیں گی۔"
+  },
+  "blockingPreparedHint": {
+    "message": "لاک کے لیے تیار ہے۔ اس پروفائل میں ایکسٹینشن کی لازمی تنصیب ہونے پر آخری محفوظ کردہ ترتیبات مقفل ہو جائیں گی۔"
+  },
+  "blockingLockedHint": {
+    "message": "بلاک کرنے کی ترتیبات مقفل ہیں۔ براؤزر کا منتظم انہیں پالیسی کے ذریعے بدل سکتا ہے۔"
+  },
+  "blockingForceInstalledHint": {
+    "message": "یہ ایکسٹینشن لازمی طور پر نصب کی گئی ہے۔ براؤزر کا منتظم پالیسی کے ذریعے ان ترتیبات کو مقفل کر سکتا ہے۔"
+  },
+  "blockingExportPolicy": {
+    "message": "بلاک کرنے کی پالیسی برآمد کریں"
+  },
+  "blockingExportHint": {
+    "message": "موجودہ قواعد ڈاؤن لوڈ کریں تاکہ منتظم کسی دوسرے پروفائل یا آلے پر انہیں مقفل ترتیبات کے طور پر لاگو کر سکے۔"
+  },
+  "blockingLoadError": {
+    "message": "بلاک کرنے کی ترتیبات لوڈ نہیں ہو سکیں۔ یہ صفحہ دوبارہ کھولیں۔"
+  },
+  "blockingSaveError": {
+    "message": "تبدیلی محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔"
+  },
+  "blockingModeStrict": {
+    "message": "سخت"
+  },
+  "blockingModeCustom": {
+    "message": "حسبِ ضرورت"
+  },
+  "blockingModeLocked": {
+    "message": "مقفل"
+  },
+  "blockingPause": {
+    "message": "15 منٹ کا وقفہ"
+  },
+  "blockingResume": {
+    "message": "ابھی بحال کریں"
+  },
+  "blockingPausedUntil": {
+    "message": "بلاک کرنا $TIME$ تک موقوف ہے",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "بلاک کرنا عارضی طور پر موقوف ہے۔ اسے بحال کرنے پر تبدیلیاں لاگو ہوں گی۔"
+  },
+  "popupOpenVideo": {
+    "message": "ویڈیو کھولیں"
+  },
+  "popupPreviouslyHidden": {
+    "message": "پہلے چھپائے گئے Mix کارڈ"
+  },
+  "blockingPresets": {
+    "message": "بلاک کرنے کے پہلے سے طے شدہ طریقے"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "صرف لنکس صاف کریں"
+  },
+  "blockingModeLinksOnly": {
+    "message": "صرف لنکس"
+  },
+  "playbackHeading": {
+    "message": "ویڈیو پلے بیک"
+  },
+  "playbackAutoplayOff": {
+    "message": "YouTube کا آٹو پلے بند رکھیں"
+  },
+  "playbackAutoplayHint": {
+    "message": "یہ انفرادی ویڈیوز میں YouTube کا سوئچ استعمال کرتا ہے۔ اس اختیار کو بند کرنے کے بعد آپ YouTube میں آٹو پلے دوبارہ آن کر سکتے ہیں۔"
+  },
+  "browsingImagesHeading": {
+    "message": "براؤزنگ کے دوران تصاویر"
+  },
+  "browsingImagesShow": {
+    "message": "دکھائیں"
+  },
+  "browsingImagesBlur": {
+    "message": "دھندلا کریں"
+  },
+  "browsingImagesHide": {
+    "message": "چھپائیں"
+  },
+  "browsingImagesHint": {
+    "message": "ویڈیو تھمب نیلز، براؤزنگ کے پیش منظر اور YouTube گیمز کی تصاویر پر لاگو ہوتا ہے۔"
+  },
+  "blockingPauseManual": {
+    "message": "وقفہ"
+  },
+  "blockingPauseManualLabel": {
+    "message": "بحال کرنے تک بلاک کرنا موقوف کریں"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "وقفے کے مزید اختیارات"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "آپ کے بحال کرنے تک بلاک کرنا موقوف ہے"
+  },
+  "blockingPlaylistCards": {
+    "message": "پلے لسٹ کارڈ بھی چھپائیں"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "اوپر منتخب کردہ ہوم، تلاش اور سائیڈ بار کی ترتیبات استعمال ہوتی ہیں۔"
+  }
+}

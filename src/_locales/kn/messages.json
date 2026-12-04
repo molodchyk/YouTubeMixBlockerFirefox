@@ -5,7 +5,11 @@
   },
   "appDescription": {
     "message": "YouTube ಮಿಕ್ಸ್‌ಗಳನ್ನು ನಿರ್ಬಂಧಿಸುತ್ತದೆ ಮತ್ತು ಮಿಕ್ಸ್ ವಾಚ್ URL ಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸುತ್ತದೆ.",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "kn",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "YouTube ಮಿಕ್ಸ್ ಬ್ಲಾಕರ್",
@@ -28,16 +32,20 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "ಮಿಕ್ಸ್ ಕಾರ್ಡ್‌ಗಳನ್ನು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ",
+    "message": "ಮರೆಮಾಡಿದ Mix ಕಾರ್ಡ್‌ಗಳು",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "ಮಿಕ್ಸ್ URL ಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಲಾಗಿದೆ",
     "description": "Cleaned Mix URL counter label."
   },
+  "popupCleanedWatchLink": {
+    "message": "ವೀಡಿಯೊ ಲಿಂಕ್‌ನಿಂದ Mix ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
   "popupThisPage": {
     "message": "ಮರೆಮಾಡಿದ Mix ಪಟ್ಟಿಗಳು",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "ಮರೆಮಾಡಿದ Mix ಕಾರ್ಡ್‌ಗಳು",
@@ -89,7 +97,7 @@
   },
   "popupShowDetails": {
     "message": "ಪ್ರದೇಶವಾರು ವಿಭಜನೆಯನ್ನು ತೋರಿಸು",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "ಕೌಂಟರ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸಿ",
@@ -99,12 +107,93 @@
     "message": "ಪುಟದ ಲಾಗ್ ನಕಲಿಸಿ",
     "description": "Button label for copying the current page debug log."
   },
+  "popupEmailFeedback": {
+    "message": "ಇಮೇಲ್ ಮೂಲಕ ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ ಕುರಿತು ಪ್ರತಿಕ್ರಿಯೆ",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "ಏನಾಯಿತು?\r\n\r\nಪುಟದ ಲಾಗ್ ಸೇರಿಸಲು ಬಯಸಿದರೆ ಮೊದಲು ಅದನ್ನು ಪರಿಶೀಲಿಸಿ, ನಂತರ ಇಲ್ಲಿ ಅಂಟಿಸಿ.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "ಈ ಪುಟದಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ Mix ಕಾರ್ಡ್ ಮರೆಮಾಡಲಾಗಿಲ್ಲ.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "ವರದಿಯಲ್ಲಿ YouTube ಲಿಂಕ್‌ಗಳು, ಕಾರ್ಡ್‌ಗಳಲ್ಲಿ ಕಾಣುವ ಪಠ್ಯ, ಪುಟದ ರಚನೆಯ ಒಂದು ಭಾಗ, ಬ್ರೌಸರ್ ಮತ್ತು ಆವೃತ್ತಿಯ ವಿವರಗಳು, ಎಣಿಕೆಗಳು ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಇರುತ್ತವೆ. ಹಂಚುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "ಸ್ಥಾನ",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "ಸಾರಾಂಶ",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "ವಿವರಗಳು",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "ಇದನ್ನು ಮರೆಮಾಡಬಾರದಿತ್ತು",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "ಕಾಣಿಸುತ್ತಿದ್ದ ಒಂದು Mix ಮರೆಮಾಡಲಾಗಿಲ್ಲ",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "ಕಾಣುವ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸಲಾಗುತ್ತಿದೆ…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Mix ಆಗಿರಬಹುದಾದ ಕಾರ್ಡ್‌ನ ಮಾಹಿತಿಯನ್ನು ಪುಟದ ಲಾಗ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "ಕಾಣುವ ಕಾರ್ಡ್‌ನ ಮಾಹಿತಿಯನ್ನು ಪುಟದ ಲಾಗ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "ಕಾಣುವ ಯಾವುದೇ ಕಾರ್ಡ್ ದಾಖಲಾಗಿಲ್ಲ. Mix ಕಾಣುವವರೆಗೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "ಪುಟವನ್ನು ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ. YouTube ಅನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "YouTube ಪುಟ ಬದಲಾಗಿದೆ. Mix ಕಾಣುವವರೆಗೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "ವರದಿಗಾಗಿ ಗುರುತಿಸಲಾಗಿದೆ",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
   "popupCopied": {
     "message": "ನಕಲಿಸಲಾಗಿದೆ",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "ನಕಲಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "message": "ನಕಲಿಸಲಾಗಲಿಲ್ಲ",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "ಅಂಕಿಅಂಶಗಳು ಲಭ್ಯವಿಲ್ಲ",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "ನಿರ್ಬಂಧ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  },
+  "blockingWhere": {
+    "message": "Mix ಕಾರ್ಡ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ"
+  },
+  "blockingHome": {
+    "message": "ಮುಖಪುಟ ಮತ್ತು ಇತರ ಶಿಫಾರಸುಗಳು"
+  },
+  "blockingCleanLinks": {
+    "message": "ಆಯ್ಕೆ ಮಾಡಿದ ವೀಡಿಯೊಗಳನ್ನು Mix ಇಲ್ಲದೆ ತೆರೆಯಿರಿ"
+  },
+  "blockingCleanLinksHint": {
+    "message": "ನೇರವಾಗಿ ತೆರೆಯುವ Mix ಲಿಂಕ್‌ಗಳಿಗೂ ಇದು ಅನ್ವಯಿಸುತ್ತದೆ."
+  },
+  "blockingRestoreStrict": {
+    "message": "ಕಟ್ಟುನಿಟ್ಟಿನ ಮೋಡ್‌ನ ಡೀಫಾಲ್ಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ"
+  },
+  "blockingManaged": {
+    "message": "ನಿರ್ವಹಿಸಿದ ಸ್ಥಾಪನೆ"
+  },
+  "blockingLockWhenForced": {
+    "message": "ಕಡ್ಡಾಯ ಸ್ಥಾಪನೆಯಾದಾಗ ನಿರ್ಬಂಧ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಲಾಕ್ ಮಾಡಿ"
+  },
+  "blockingLockHint": {
+    "message": "ನಿರ್ವಾಹಕರು ಈ ಬ್ರೌಸರ್ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ವಿಸ್ತರಣೆಯನ್ನು ಕಡ್ಡಾಯವಾಗಿ ಸ್ಥಾಪಿಸಿದಾಗ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಲಾಕ್ ಆಗುತ್ತವೆ."
+  },
+  "blockingPreparedHint": {
+    "message": "ಲಾಕ್ ಮಾಡಲು ಸಿದ್ಧವಾಗಿದೆ. ಈ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ವಿಸ್ತರಣೆಯನ್ನು ಕಡ್ಡಾಯವಾಗಿ ಸ್ಥಾಪಿಸಿದಾಗ ಕೊನೆಯದಾಗಿ ಉಳಿಸಿದ ಆಯ್ಕೆಗಳು ಲಾಕ್ ಆಗುತ್ತವೆ."
+  },
+  "blockingLockedHint": {
+    "message": "ನಿರ್ಬಂಧ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಲಾಕ್ ಆಗಿವೆ. ಬ್ರೌಸರ್ ನಿರ್ವಾಹಕರು ನೀತಿಯ ಮೂಲಕ ಅವುಗಳನ್ನು ಬದಲಾಯಿಸಬಹುದು."
+  },
+  "blockingForceInstalledHint": {
+    "message": "ವಿಸ್ತರಣೆಯನ್ನು ಕಡ್ಡಾಯವಾಗಿ ಸ್ಥಾಪಿಸಲಾಗಿದೆ. ಬ್ರೌಸರ್ ನಿರ್ವಾಹಕರು ನೀತಿಯ ಮೂಲಕ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಲಾಕ್ ಮಾಡಬಹುದು."
+  },
+  "blockingExportPolicy": {
+    "message": "ನಿರ್ಬಂಧ ನೀತಿಯನ್ನು ರಫ್ತು ಮಾಡಿ"
+  },
+  "blockingExportHint": {
+    "message": "ಸಕ್ರಿಯ ನಿಯಮಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ನಿರ್ವಾಹಕರು ಅವನ್ನು ಇನ್ನೊಂದು ಪ್ರೊಫೈಲ್ ಅಥವಾ ಸಾಧನದಲ್ಲಿ ಲಾಕ್ ಮಾಡಿದ ಸೆಟ್ಟಿಂಗ್‌ಗಳಾಗಿ ಅನ್ವಯಿಸಬಹುದು."
+  },
+  "blockingLoadError": {
+    "message": "ನಿರ್ಬಂಧ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಈ ಪುಟವನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ."
+  },
+  "blockingSaveError": {
+    "message": "ಬದಲಾವಣೆಯನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "blockingModeStrict": {
+    "message": "ಕಟ್ಟುನಿಟ್ಟಿನ"
+  },
+  "blockingModeCustom": {
+    "message": "ಕಸ್ಟಮ್"
+  },
+  "blockingModeLocked": {
+    "message": "ಲಾಕ್ ಆಗಿದೆ"
+  },
+  "blockingPause": {
+    "message": "೧೫ ನಿಮಿಷ ವಿರಾಮ ನೀಡಿ"
+  },
+  "blockingResume": {
+    "message": "ಈಗ ಮುಂದುವರಿಸಿ"
+  },
+  "blockingPausedUntil": {
+    "message": "ನಿರ್ಬಂಧವನ್ನು $TIME$ ವರೆಗೆ ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಲ್ಲಿಸಲಾಗಿದೆ",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "ನಿರ್ಬಂಧ ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಂತಿದೆ. ಅದು ಮುಂದುವರಿದಾಗ ಬದಲಾವಣೆಗಳು ಅನ್ವಯಿಸುತ್ತವೆ."
+  },
+  "popupOpenVideo": {
+    "message": "ವೀಡಿಯೊ ತೆರೆಯಿರಿ"
+  },
+  "popupPreviouslyHidden": {
+    "message": "ಈ ಹಿಂದೆ ಮರೆಮಾಡಿದ Mix ಕಾರ್ಡ್‌ಗಳು"
+  },
+  "blockingPresets": {
+    "message": "ನಿರ್ಬಂಧ ಮೋಡ್‌ಗಳು"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "ಲಿಂಕ್‌ಗಳನ್ನು ಮಾತ್ರ ಸ್ವಚ್ಛಗೊಳಿಸಿ"
+  },
+  "blockingModeLinksOnly": {
+    "message": "ಲಿಂಕ್‌ಗಳು ಮಾತ್ರ"
+  },
+  "playbackHeading": {
+    "message": "ಪ್ಲೇಬ್ಯಾಕ್"
+  },
+  "playbackAutoplayOff": {
+    "message": "YouTube ಆಟೋಪ್ಲೇ ಆಫ್ ಆಗಿಯೇ ಇರಲಿ"
+  },
+  "playbackAutoplayHint": {
+    "message": "ಪ್ರತ್ಯೇಕ ವೀಡಿಯೊಗಳಲ್ಲಿ YouTube ಸ್ವಿಚ್ ಅನ್ನು ಬಳಸುತ್ತದೆ. ಈ ಆಯ್ಕೆಯನ್ನು ಆಫ್ ಮಾಡಿದ ನಂತರ YouTube ನಲ್ಲಿ ಆಟೋಪ್ಲೇ ಅನ್ನು ಮತ್ತೆ ಆನ್ ಮಾಡಬಹುದು."
+  },
+  "browsingImagesHeading": {
+    "message": "ಬ್ರೌಸ್ ಮಾಡುವಾಗ ಚಿತ್ರಗಳು"
+  },
+  "browsingImagesShow": {
+    "message": "ತೋರಿಸಿ"
+  },
+  "browsingImagesBlur": {
+    "message": "ಮಸುಕಾಗಿಸಿ"
+  },
+  "browsingImagesHide": {
+    "message": "ಮರೆಮಾಡಿ"
+  },
+  "browsingImagesHint": {
+    "message": "ವೀಡಿಯೊ ಥಂಬ್‌ನೇಲ್‌ಗಳು, ಬ್ರೌಸಿಂಗ್ ಪೂರ್ವವೀಕ್ಷಣೆಗಳು ಮತ್ತು YouTube ಆಟಗಳ ಚಿತ್ರಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ."
+  },
+  "blockingPauseManual": {
+    "message": "ವಿರಾಮ ನೀಡಿ"
+  },
+  "blockingPauseManualLabel": {
+    "message": "ನೀವು ಮತ್ತೆ ಮುಂದುವರಿಸುವವರೆಗೆ ನಿರ್ಬಂಧವನ್ನು ನಿಲ್ಲಿಸಿ"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "ಇನ್ನಷ್ಟು ವಿರಾಮ ಆಯ್ಕೆಗಳು"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "ನೀವು ಮತ್ತೆ ಮುಂದುವರಿಸುವವರೆಗೆ ನಿರ್ಬಂಧಕ್ಕೆ ವಿರಾಮ ನೀಡಲಾಗಿದೆ"
+  },
+  "blockingPlaylistCards": {
+    "message": "ಪ್ಲೇಪಟ್ಟಿ ಕಾರ್ಡ್‌ಗಳನ್ನೂ ಮರೆಮಾಡಿ"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "ಮುಖಪುಟ, ಹುಡುಕಾಟ ಮತ್ತು ಪಕ್ಕಪಟ್ಟಿಗಾಗಿ ಮೇಲಿನ ಆಯ್ಕೆಗಳನ್ನು ಬಳಸುತ್ತದೆ."
   }
 }

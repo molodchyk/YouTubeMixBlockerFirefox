@@ -1,0 +1,338 @@
+{
+  "appName": {
+    "message": "YouTube Mix Blocker",
+    "description": "Extension name."
+  },
+  "appDescription": {
+    "message": "Blocks YouTube Mixes and cleans Mix watch URLs.",
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "en-AU",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
+  "popupTitle": {
+    "message": "YouTube Mix Blocker",
+    "description": "Popup heading."
+  },
+  "popupStatus": {
+    "message": "Quietly active",
+    "description": "Popup status text."
+  },
+  "popupCurrentPage": {
+    "message": "Current page",
+    "description": "Current page section heading."
+  },
+  "popupAllTime": {
+    "message": "All time",
+    "description": "All-time counter section heading."
+  },
+  "popupAllTimeByArea": {
+    "message": "All time by area",
+    "description": "All-time surface breakdown section heading."
+  },
+  "popupMixCardsBlocked": {
+    "message": "Mix cards hidden",
+    "description": "Total blocked Mix card counter label."
+  },
+  "popupMixUrlsCleaned": {
+    "message": "Mix URLs cleaned",
+    "description": "Cleaned Mix URL counter label."
+  },
+  "popupCleanedWatchLink": {
+    "message": "Mix removed from the video link",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
+  "popupThisPage": {
+    "message": "Mix lists hidden",
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupBlockedPlacements": {
+    "message": "Mix cards hidden",
+    "description": "Counts every Mix card hidden on the current page, including repeat appearances of the same Mix list."
+  },
+  "popupPageEvidence": {
+    "message": "Hidden on this page",
+    "description": "Expandable current page evidence section label."
+  },
+  "popupUniqueMixLists": {
+    "message": "Mix lists hidden",
+    "description": "Short label for distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupRecommendations": {
+    "message": "Recommendations",
+    "description": "Recommendations counter label."
+  },
+  "popupSearchResults": {
+    "message": "Search results",
+    "description": "Search results counter label."
+  },
+  "popupWatchSidebar": {
+    "message": "Watch sidebar",
+    "description": "Watch page sidebar counter label."
+  },
+  "popupEndScreen": {
+    "message": "End screen",
+    "description": "End-of-video player suggestions counter label."
+  },
+  "popupShowBadge": {
+    "message": "Show badge count for this page",
+    "description": "Setting label for optional badge counter."
+  },
+  "popupTheme": {
+    "message": "Theme",
+    "description": "Theme setting label."
+  },
+  "popupThemeSystem": {
+    "message": "System",
+    "description": "Use the system theme."
+  },
+  "popupThemeLight": {
+    "message": "Light",
+    "description": "Use light theme."
+  },
+  "popupThemeDark": {
+    "message": "Dark",
+    "description": "Use dark theme."
+  },
+  "popupShowDetails": {
+    "message": "Show area breakdown",
+    "description": "Setting label for the optional all-time area breakdown."
+  },
+  "popupResetCounters": {
+    "message": "Reset counters",
+    "description": "Button label for resetting all counters."
+  },
+  "popupCopyPageLog": {
+    "message": "Copy page log",
+    "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "Email feedback",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ feedback",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "No Mix cards have been hidden on this page yet.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "The copied report contains YouTube URLs, visible card text, bounded page structure, browser/build details, counters, and settings. Review it before sharing.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "slot",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Summary",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Breakdown",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Settings",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "This should not have been hidden",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "A visible Mix was missed",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Capturing visible evidence…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Likely Mix evidence was captured for the page log.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "Visible card context was captured for the page log.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "Evidence capture failed. Try again.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Marked for report",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
+  "popupCopied": {
+    "message": "Copied",
+    "description": "Temporary button label after copying the current page debug log."
+  },
+  "popupCopyFailed": {
+    "message": "Copy failed",
+    "description": "Temporary button label when copying the current page debug log fails."
+  },
+  "popupResetConfirm": {
+    "message": "Reset all YouTube Mix Blocker counters?",
+    "description": "Confirmation message before resetting counters."
+  },
+  "popupStatsUnavailable": {
+    "message": "Stats unavailable",
+    "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "Blocking settings"
+  },
+  "blockingWhere": {
+    "message": "Hide Mix cards"
+  },
+  "blockingHome": {
+    "message": "Home and other recommendations"
+  },
+  "blockingCleanLinks": {
+    "message": "Open selected videos without a Mix"
+  },
+  "blockingCleanLinksHint": {
+    "message": "This also applies to Mix links you open directly."
+  },
+  "blockingRestoreStrict": {
+    "message": "Restore Strict defaults"
+  },
+  "blockingManaged": {
+    "message": "Managed installation"
+  },
+  "blockingLockWhenForced": {
+    "message": "Lock blocking settings when force-installed"
+  },
+  "blockingLockHint": {
+    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+  },
+  "blockingPreparedHint": {
+    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+  },
+  "blockingLockedHint": {
+    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+  },
+  "blockingForceInstalledHint": {
+    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+  },
+  "blockingExportPolicy": {
+    "message": "Export blocking policy"
+  },
+  "blockingExportHint": {
+    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+  },
+  "blockingLoadError": {
+    "message": "Couldn't load blocking settings. Try reopening this page."
+  },
+  "blockingSaveError": {
+    "message": "Couldn't save the change. Try again."
+  },
+  "blockingModeStrict": {
+    "message": "Strict"
+  },
+  "blockingModeCustom": {
+    "message": "Custom"
+  },
+  "blockingModeLocked": {
+    "message": "Locked"
+  },
+  "blockingPause": {
+    "message": "Pause 15 min"
+  },
+  "blockingResume": {
+    "message": "Resume now"
+  },
+  "blockingPausedUntil": {
+    "message": "Blocking paused until $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "Blocking is paused. Changes take effect when blocking resumes."
+  },
+  "popupOpenVideo": {
+    "message": "Open video"
+  },
+  "popupPreviouslyHidden": {
+    "message": "Mix cards hidden earlier"
+  },
+  "blockingPresets": {
+    "message": "Blocking presets"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Clean links only"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Links only"
+  },
+  "playbackHeading": {
+    "message": "Playback"
+  },
+  "playbackAutoplayOff": {
+    "message": "Keep YouTube Autoplay off"
+  },
+  "playbackAutoplayHint": {
+    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+  },
+  "browsingImagesHeading": {
+    "message": "Browsing images"
+  },
+  "browsingImagesShow": {
+    "message": "Show"
+  },
+  "browsingImagesBlur": {
+    "message": "Blur"
+  },
+  "browsingImagesHide": {
+    "message": "Hide"
+  },
+  "browsingImagesHint": {
+    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+  },
+  "blockingPauseManual": {
+    "message": "Pause"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Pause blocking until you resume"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "More pause options"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Blocking paused until you resume"
+  },
+  "blockingPlaylistCards": {
+    "message": "Hide playlist cards too"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Uses the Home, search and sidebar choices above."
+  }
+}

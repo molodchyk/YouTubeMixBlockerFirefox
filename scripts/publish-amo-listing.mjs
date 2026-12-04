@@ -35,7 +35,7 @@ const staticListingMetadata = {
     "en-US": [
       "YouTube Mix Blocker is open source and intentionally minimal. It only runs on YouTube pages, does not use remote code, and does not collect or transmit browsing data.",
       "",
-      "The Firefox build uses scripts/build-content.mjs to combine readable source files from src/content/ into dist/content.js, apply Firefox-specific compatibility adjustments, and copy Firefox runtime locales from src/_locales/. The generated JavaScript is not minified or obfuscated."
+      "The Firefox build uses scripts/build-content.mjs to bundle the readable source files with esbuild and copy the Firefox runtime locales from src/_locales/. The generated JavaScript is readable and unminified."
     ].join("\n")
   }
 };

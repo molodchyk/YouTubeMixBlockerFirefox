@@ -4,13 +4,13 @@ These instructions are for Mozilla Add-ons reviewers.
 
 ## Add-on Package
 
-Submitted add-on package:
+Add-on package for review
 
 ```text
-artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip
+artifacts/youtube-mix-blocker-firefox-1.6.1.zip
 ```
 
-Generated output directory:
+Generated output directory
 
 ```text
 dist/
@@ -18,38 +18,25 @@ dist/
 
 ## Build Environment
 
-The submitted Firefox package was built on Windows with:
+The Firefox package was built on Windows with the following versions.
 
 ```text
-Node.js v24.16.0
-npm 10.5.0
+Node.js v26.14.0
+npm 12.2.3
 ```
 
-Node.js can be installed from:
-
-```text
-https://nodejs.org/
-```
-
-The project uses npm and the checked-in `package-lock.json` file for dependency resolution.
+The project installs pinned dependencies from `package-lock.json`. [Node.js downloads](https://nodejs.org/)
 
 ## Build Steps
 
-From the repository root:
+From the extracted source directory, run the following commands.
 
 ```powershell
-npm install
-npm run package
+npm ci
+npm run build
 ```
 
-This command runs the Firefox build and creates:
-
-```text
-artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip
-artifacts/source/youtube-mix-blocker-firefox-1.5.2.1-source.zip
-```
-
-Validation command:
+The files in `dist/` are the contents of the add-on ZIP. Validate them with Mozilla's linter.
 
 ```powershell
 npm run lint
@@ -57,21 +44,9 @@ npm run lint
 
 ## Build Script
 
-The relevant build script is:
+The entry point is `scripts/build-content.mjs`.
 
-```text
-scripts/build-content.mjs
-```
-
-It performs these steps:
-
-1. Reads the readable content-script source files in `src/content/`.
-2. Combines them into `dist/content.js`.
-3. Applies Firefox-specific compatibility adjustments.
-4. Writes `dist/manifest.json`.
-5. Copies static files from `src/background.js`, `src/popup/`, `src/icons/`, and `src/_locales/`.
-
-The generated JavaScript is readable and is not minified or obfuscated.
+It bundles the Firefox entry points under `src/app/` and the document-start image script with esbuild. It generates `dist/manifest.json` and copies the HTML, CSS, icons, and message catalogs into `dist/`. The generated JavaScript is readable and unminified.
 
 ## Source Package Contents
 

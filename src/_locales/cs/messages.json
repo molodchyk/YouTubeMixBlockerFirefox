@@ -5,7 +5,11 @@
   },
   "appDescription": {
     "message": "Blokuje mixy YouTube a čistí adresy URL sledování mixů.",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "cs",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
@@ -28,16 +32,20 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "Mix karty jsou zablokovány",
+    "message": "Skryté karty Mix",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "Mix URL vyčištěn",
     "description": "Cleaned Mix URL counter label."
   },
+  "popupCleanedWatchLink": {
+    "message": "Mix byl odstraněn z odkazu na video",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
   "popupThisPage": {
     "message": "Skryté seznamy Mix",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "Skryté karty Mix",
@@ -89,22 +97,103 @@
   },
   "popupShowDetails": {
     "message": "Zobrazit rozdělení podle místa",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "Vynulujte počítadla",
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Kopírovat protokol stránky",
+    "message": "Zkopírovat protokol stránky",
     "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "Poslat zpětnou vazbu e-mailem",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "Zpětná vazba k rozšíření $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "Co se stalo?\r\n\r\nPokud chcete přiložit protokol stránky, nejdřív ho zkontrolujte a pak ho vložte sem.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "Na této stránce zatím nebyly skryty žádné karty mixů.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "Hlášení obsahuje odkazy YouTube, viditelný text karet, část struktury stránky, údaje o prohlížeči a verzi, počty a nastavení. Před sdílením jej zkontrolujte.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "pozice",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Přehled",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Podrobnosti",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Nastavení",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "Tato karta měla zůstat viditelná",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "Viditelný mix nebyl skryt",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Zaznamenávají se viditelné údaje…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Údaje o možném mixu byly přidány do protokolu stránky.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "Údaje o viditelné kartě byly přidány do protokolu stránky.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "Žádná viditelná karta nebyla zaznamenána. Přejděte na mix a zkuste to znovu.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "Stránku se nepodařilo prozkoumat. Obnovte YouTube a zkuste to znovu.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "Záznam údajů se nezdařil. Zkuste to znovu.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "Stránka YouTube se změnila. Přejděte na mix a zkuste to znovu.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Označeno pro hlášení",
+    "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
     "message": "Zkopírováno",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Kopírování selhalo",
+    "message": "Kopírování se nezdařilo",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "Statistiky nejsou k dispozici",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "Nastavení blokování"
+  },
+  "blockingWhere": {
+    "message": "Skrýt karty mixů"
+  },
+  "blockingHome": {
+    "message": "Domovská stránka a další doporučení"
+  },
+  "blockingCleanLinks": {
+    "message": "Otevírat vybraná videa mimo mix"
+  },
+  "blockingCleanLinksHint": {
+    "message": "Platí i pro přímo otevřené odkazy na mixy."
+  },
+  "blockingRestoreStrict": {
+    "message": "Obnovit výchozí přísné nastavení"
+  },
+  "blockingManaged": {
+    "message": "Spravovaná instalace"
+  },
+  "blockingLockWhenForced": {
+    "message": "Uzamknout nastavení při vynucené instalaci"
+  },
+  "blockingLockHint": {
+    "message": "Zámek se aktivuje, když správce vynutí instalaci rozšíření v tomto profilu prohlížeče."
+  },
+  "blockingPreparedHint": {
+    "message": "Připraveno k uzamčení. Při vynucené instalaci v tomto profilu se uzamkne naposledy uložené nastavení."
+  },
+  "blockingLockedHint": {
+    "message": "Nastavení blokování je uzamčeno. Správce prohlížeče jej může změnit pomocí zásad."
+  },
+  "blockingForceInstalledHint": {
+    "message": "Instalace tohoto rozšíření je vynucená. Správce prohlížeče může nastavení uzamknout pomocí zásad."
+  },
+  "blockingExportPolicy": {
+    "message": "Exportovat zásady blokování"
+  },
+  "blockingExportHint": {
+    "message": "Stáhněte aktuální pravidla, aby je správce mohl použít jako uzamčené nastavení v jiném profilu nebo zařízení."
+  },
+  "blockingLoadError": {
+    "message": "Nastavení blokování se nepodařilo načíst. Otevřete tuto stránku znovu."
+  },
+  "blockingSaveError": {
+    "message": "Změnu se nepodařilo uložit. Zkuste to znovu."
+  },
+  "blockingModeStrict": {
+    "message": "Přísné"
+  },
+  "blockingModeCustom": {
+    "message": "Vlastní"
+  },
+  "blockingModeLocked": {
+    "message": "Uzamčené"
+  },
+  "blockingPause": {
+    "message": "Pozastavit na 15 min"
+  },
+  "blockingResume": {
+    "message": "Obnovit teď"
+  },
+  "blockingPausedUntil": {
+    "message": "Blokování pozastaveno do $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "Blokování je pozastaveno. Změny se projeví po obnovení blokování."
+  },
+  "popupOpenVideo": {
+    "message": "Otevřít video"
+  },
+  "popupPreviouslyHidden": {
+    "message": "Dříve skryté karty mixů"
+  },
+  "blockingPresets": {
+    "message": "Předvolby blokování"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Pouze čistit odkazy"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Pouze odkazy"
+  },
+  "playbackHeading": {
+    "message": "Přehrávání"
+  },
+  "playbackAutoplayOff": {
+    "message": "Ponechat automatické přehrávání YouTube vypnuté"
+  },
+  "playbackAutoplayHint": {
+    "message": "Používá přepínač YouTube u jednotlivých videí. Po vypnutí této volby můžete automatické přehrávání na YouTube znovu zapnout."
+  },
+  "browsingImagesHeading": {
+    "message": "Obrázky při procházení"
+  },
+  "browsingImagesShow": {
+    "message": "Zobrazit"
+  },
+  "browsingImagesBlur": {
+    "message": "Rozmazat"
+  },
+  "browsingImagesHide": {
+    "message": "Skrýt"
+  },
+  "browsingImagesHint": {
+    "message": "Platí pro miniatury videí, náhledy při procházení a obrázky her na YouTube."
+  },
+  "blockingPauseManual": {
+    "message": "Pozastavit"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Pozastavit blokování do ručního obnovení"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "Další možnosti pozastavení"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Blokování pozastaveno do ručního obnovení"
+  },
+  "blockingPlaylistCards": {
+    "message": "Skrýt i karty playlistů"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Použije volby výše pro domovskou stránku, vyhledávání a postranní panel."
   }
 }

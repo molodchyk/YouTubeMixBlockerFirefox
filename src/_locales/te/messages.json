@@ -5,7 +5,11 @@
   },
   "appDescription": {
     "message": "YouTube మిక్స్‌లను బ్లాక్ చేస్తుంది మరియు మిక్స్ వాచ్ URLలను క్లీన్ చేస్తుంది.",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "te",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "YouTube మిక్స్ బ్లాకర్",
@@ -28,16 +32,20 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "మిక్స్ కార్డ్‌లు బ్లాక్ చేయబడ్డాయి",
+    "message": "దాచిన Mix కార్డులు",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "మిక్స్ URLలు శుభ్రం చేయబడ్డాయి",
     "description": "Cleaned Mix URL counter label."
   },
+  "popupCleanedWatchLink": {
+    "message": "వీడియో లింక్ నుంచి Mix తొలగించబడింది",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
   "popupThisPage": {
     "message": "దాచిన Mix జాబితాలు",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "దాచిన Mix కార్డులు",
@@ -89,7 +97,7 @@
   },
   "popupShowDetails": {
     "message": "ప్రాంతాల వారీ విభజన చూపించు",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "కౌంటర్లను రీసెట్ చేయండి",
@@ -99,12 +107,93 @@
     "message": "పేజీ లాగ్‌ను కాపీ చేయండి",
     "description": "Button label for copying the current page debug log."
   },
+  "popupEmailFeedback": {
+    "message": "ఇమెయిల్ ద్వారా అభిప్రాయం పంపండి",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ గురించి అభిప్రాయం",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "ఏం జరిగింది?\r\n\r\nపేజీ లాగ్‌ను చేర్చాలనుకుంటే ముందుగా దాన్ని పరిశీలించి, తర్వాత ఇక్కడ అతికించండి.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "ఈ పేజీలో ఇప్పటివరకు Mix కార్డులు ఏవీ దాచలేదు.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "నివేదికలో YouTube లింక్‌లు, కార్డ్‌లపై కనిపించే వచనం, పేజీ నిర్మాణంలో కొంత భాగం, బ్రౌజర్, వెర్షన్ వివరాలు, గణనలు, సెట్టింగ్‌లు ఉంటాయి. షేర్ చేసే ముందు చూడండి.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "స్థానం",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "సారాంశం",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "వివరాలు",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "సెట్టింగ్‌లు",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "దీన్ని దాచి ఉండకూడదు",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "కనిపించిన ఒక Mix దాచబడలేదు",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "కనిపించే సమాచారాన్ని సేకరిస్తోంది…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Mix అయి ఉండవచ్చని గుర్తించిన కార్డు సమాచారం పేజీ లాగ్‌లో నిల్వ అయింది.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "కనిపిస్తున్న కార్డు సమాచారం పేజీ లాగ్‌లో నిల్వ అయింది.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "కనిపించే కార్డు ఏదీ నమోదు కాలేదు. Mix కనిపించే వరకు స్క్రోల్ చేసి మళ్లీ ప్రయత్నించండి.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "పేజీని పరిశీలించడం సాధ్యం కాలేదు. YouTubeను రీలోడ్ చేసి మళ్లీ ప్రయత్నించండి.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "సమాచారాన్ని సేకరించలేకపోయింది. మళ్లీ ప్రయత్నించండి.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "YouTube పేజీ మారింది. Mix కనిపించే వరకు స్క్రోల్ చేసి మళ్లీ ప్రయత్నించండి.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "నివేదిక కోసం గుర్తించబడింది",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
   "popupCopied": {
-    "message": "కాపీ చేయబడింది",
+    "message": "కాపీ అయింది",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "కాపీ విఫలమైంది",
+    "message": "కాపీ చేయడం సాధ్యం కాలేదు",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "గణాంకాలు అందుబాటులో లేవు",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "బ్లాకింగ్ సెట్టింగ్‌లు"
+  },
+  "blockingWhere": {
+    "message": "Mix కార్డులను దాచండి"
+  },
+  "blockingHome": {
+    "message": "హోమ్ మరియు ఇతర సిఫార్సులు"
+  },
+  "blockingCleanLinks": {
+    "message": "ఎంచుకున్న వీడియోలను Mix లేకుండా తెరవండి"
+  },
+  "blockingCleanLinksHint": {
+    "message": "మీరు నేరుగా తెరిచే Mix లింక్‌లకూ ఇది వర్తిస్తుంది."
+  },
+  "blockingRestoreStrict": {
+    "message": "కఠిన మోడ్ డిఫాల్ట్‌లను పునరుద్ధరించండి"
+  },
+  "blockingManaged": {
+    "message": "నిర్వహిత ఇన్‌స్టాలేషన్"
+  },
+  "blockingLockWhenForced": {
+    "message": "తప్పనిసరిగా ఇన్‌స్టాల్ చేసినప్పుడు బ్లాకింగ్ సెట్టింగ్‌లను లాక్ చేయండి"
+  },
+  "blockingLockHint": {
+    "message": "నిర్వాహకుడు ఈ బ్రౌజర్ ప్రొఫైల్‌లో ఎక్స్‌టెన్షన్‌ను తప్పనిసరిగా ఇన్‌స్టాల్ చేసినప్పుడు సెట్టింగ్‌లు లాక్ అవుతాయి."
+  },
+  "blockingPreparedHint": {
+    "message": "లాక్ చేయడానికి సిద్ధంగా ఉంది. ఈ ప్రొఫైల్‌లో ఎక్స్‌టెన్షన్ తప్పనిసరిగా ఇన్‌స్టాల్ అయినప్పుడు మీరు చివరిగా సేవ్ చేసిన ఎంపికలు లాక్ అవుతాయి."
+  },
+  "blockingLockedHint": {
+    "message": "బ్లాకింగ్ సెట్టింగ్‌లు లాక్ అయ్యాయి. బ్రౌజర్ నిర్వాహకుడు పాలసీ ద్వారా వాటిని మార్చవచ్చు."
+  },
+  "blockingForceInstalledHint": {
+    "message": "ఎక్స్‌టెన్షన్ తప్పనిసరిగా ఇన్‌స్టాల్ అయింది. బ్రౌజర్ నిర్వాహకుడు పాలసీ ద్వారా సెట్టింగ్‌లను లాక్ చేయవచ్చు."
+  },
+  "blockingExportPolicy": {
+    "message": "బ్లాకింగ్ పాలసీని ఎగుమతి చేయండి"
+  },
+  "blockingExportHint": {
+    "message": "క్రియాశీల నియమాలను డౌన్‌లోడ్ చేయండి. నిర్వాహకుడు వాటిని మరో ప్రొఫైల్ లేదా పరికరంలో లాక్ చేసిన సెట్టింగ్‌లుగా అమలు చేయవచ్చు."
+  },
+  "blockingLoadError": {
+    "message": "బ్లాకింగ్ సెట్టింగ్‌లు లోడ్ కాలేదు. ఈ పేజీని మళ్లీ తెరవండి."
+  },
+  "blockingSaveError": {
+    "message": "మార్పును సేవ్ చేయలేకపోయింది. మళ్లీ ప్రయత్నించండి."
+  },
+  "blockingModeStrict": {
+    "message": "కఠినమైనది"
+  },
+  "blockingModeCustom": {
+    "message": "అనుకూలం"
+  },
+  "blockingModeLocked": {
+    "message": "లాక్ అయింది"
+  },
+  "blockingPause": {
+    "message": "15 నిమిషాలు పాజ్ చేయండి"
+  },
+  "blockingResume": {
+    "message": "ఇప్పుడే కొనసాగించండి"
+  },
+  "blockingPausedUntil": {
+    "message": "బ్లాకింగ్ $TIME$ వరకు పాజ్ అయింది",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "బ్లాకింగ్ పాజ్ అయింది. తిరిగి ప్రారంభమైనప్పుడు మార్పులు అమలవుతాయి."
+  },
+  "popupOpenVideo": {
+    "message": "వీడియోను తెరవండి"
+  },
+  "popupPreviouslyHidden": {
+    "message": "ఇంతకు ముందు దాచిన Mix కార్డులు"
+  },
+  "blockingPresets": {
+    "message": "బ్లాకింగ్ మోడ్‌లు"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "లింక్‌లను మాత్రమే శుభ్రం చేయండి"
+  },
+  "blockingModeLinksOnly": {
+    "message": "లింక్‌లు మాత్రమే"
+  },
+  "playbackHeading": {
+    "message": "ప్లేబ్యాక్"
+  },
+  "playbackAutoplayOff": {
+    "message": "YouTube ఆటోప్లే ఆఫ్‌లో ఉంచండి"
+  },
+  "playbackAutoplayHint": {
+    "message": "విడిగా చూసే వీడియోల్లో YouTube స్విచ్‌ను ఉపయోగిస్తుంది. ఈ ఎంపికను ఆఫ్ చేశాక YouTubeలో ఆటోప్లేను తిరిగి ఆన్ చేయవచ్చు."
+  },
+  "browsingImagesHeading": {
+    "message": "బ్రౌజ్ చేసేటప్పుడు చిత్రాలు"
+  },
+  "browsingImagesShow": {
+    "message": "చూపించండి"
+  },
+  "browsingImagesBlur": {
+    "message": "మసకబార్చండి"
+  },
+  "browsingImagesHide": {
+    "message": "దాచండి"
+  },
+  "browsingImagesHint": {
+    "message": "వీడియో థంబ్‌నెయిల్‌లు, బ్రౌజింగ్ ప్రివ్యూలు, YouTube గేమ్‌ల చిత్రాలకు వర్తిస్తుంది."
+  },
+  "blockingPauseManual": {
+    "message": "పాజ్ చేయండి"
+  },
+  "blockingPauseManualLabel": {
+    "message": "మీరు కొనసాగించే వరకు బ్లాకింగ్‌ను పాజ్ చేయండి"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "మరిన్ని పాజ్ ఎంపికలు"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "మీరు కొనసాగించే వరకు బ్లాకింగ్ పాజ్‌లో ఉంది"
+  },
+  "blockingPlaylistCards": {
+    "message": "ప్లేలిస్ట్ కార్డులను కూడా దాచండి"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "హోమ్, శోధన మరియు సైడ్‌బార్ కోసం పైన చేసిన ఎంపికలను ఉపయోగిస్తుంది."
   }
 }

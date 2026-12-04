@@ -13,15 +13,13 @@ A small Firefox extension that removes YouTube Mix recommendations from YouTube 
 
 ## Features
 
-- Blocks YouTube Mix cards in recommendations.
-- Blocks YouTube Mix cards in search results.
-- Blocks YouTube Mix cards in watch-page sidebar recommendations.
-- Blocks YouTube Mix cards in YouTube player end screens.
-- Removes empty home-grid spaces left behind after Mix cards are blocked.
-- Cleans Mix watch URLs by removing Mix playlist parameters.
-- Includes an optional popup with counters for blocked Mixes and cleaned URLs.
-- Keeps the badge counter disabled by default.
-- Supports 50 localized Firefox extension UI languages.
+- Hides Mix cards on Home, search, watch sidebars, and end screens, with individual controls for each surface.
+- Cleans Mix watch links while preserving the selected video and timestamp.
+- Offers manual and 15-minute pauses, a Clean links only preset, and an opt-in rule for ordinary playlist cards.
+- Offers Show, Blur, or Hide for browsing thumbnails, inline previews, and Playables artwork.
+- Can keep YouTube Autoplay off on standalone videos.
+- Shows the current page and all-time counters in the popup. The toolbar badge is off by default.
+- Supports 69 localized extension interfaces.
 
 ## Install
 
@@ -29,19 +27,25 @@ Install the published extension from [Firefox Add-ons](https://addons.mozilla.or
 
 ## From Source
 
-1. Install dependencies:
+1. Install the pinned dependencies.
 
    ```powershell
-   npm install
+   npm ci
    ```
 
-2. Build the Firefox extension:
+2. Build the Firefox extension.
 
    ```powershell
    npm run build
    ```
 
 3. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `dist/manifest.json`.
+
+## Managed installations
+
+Choose the blocking rules in **Blocking settings** and turn on **Lock blocking settings when force-installed** while the add-on is editable. Firefox locks those rules in the same profile when an administrator force-installs the add-on. The lock ends any active pause.
+
+**Export blocking policy** downloads a `policies.json` that an administrator can use to apply the selected rules to a fresh profile or another device. Firefox reads policy files at startup. [Mozilla policy configuration guide](https://firefox-admin-docs.mozilla.org/guides/policies-configuration/)
 
 ## Development
 
@@ -61,22 +65,23 @@ npm run package
 npm run check
 ```
 
-`npm run check` builds the extension and runs syntax checks on generated JavaScript files.
-`npm run verify:locales` confirms Firefox has exactly the 50 supported runtime locale folders.
+`npm run check` runs the unit tests, Mozilla's linter, and the release checks.
+`npm run verify:locales` checks the message keys, placeholders, and language tags in all 69 runtime locale folders.
 `npm run verify:manifest` checks generated manifest paths.
 `npm run verify:release` runs release-facing metadata, privacy, and package-shape checks.
 `npm run lint` validates the generated extension with Mozilla's `web-ext` linter.
 
 ## Project Structure
 
-- `src/` - extension source files.
-- `src/content/` - YouTube page detection, blocking, URL cleanup, and SPA event handling.
-- `src/popup/` - extension popup UI.
-- `src/_locales/` - Firefox runtime localization messages.
-- `dist/` - generated Firefox build.
-- `docs/` - release checklist and project notes.
-- `store-listing/firefox-add-ons/` - AMO listing text, reviewer notes, localization status, and AMO metadata source.
-- `artifacts/` - locally generated AMO upload and source packages.
+- `src/app/` contains the background, content, popup, and settings entry points.
+- `src/features/` contains blocking, playback, images, diagnostics, and settings.
+- `src/platform/firefox/` contains Firefox WebExtensions and policy integration.
+- `src/_locales/` contains the extension's message catalogs.
+- `dist/` contains the generated Firefox build.
+- `store-listing/firefox-add-ons/` contains AMO listing text and screenshot assets.
+- `artifacts/` contains local AMO upload and reviewer source ZIPs.
+
+See [Project status](PROJECT_STATUS.md) for the Firefox verification record.
 
 ## AMO Listing
 

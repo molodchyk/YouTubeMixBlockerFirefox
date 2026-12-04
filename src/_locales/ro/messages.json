@@ -5,7 +5,11 @@
   },
   "appDescription": {
     "message": "Blochează YouTube Mixes și curăță URL-urile de vizionare Mix.",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "ro",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
@@ -28,16 +32,20 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "Carduri Mix blocate",
+    "message": "Carduri Mix ascunse",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "URL-uri Mix curățate",
     "description": "Cleaned Mix URL counter label."
   },
+  "popupCleanedWatchLink": {
+    "message": "Mixul a fost eliminat din linkul videoclipului",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
   "popupThisPage": {
     "message": "Liste Mix ascunse",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "Carduri Mix ascunse",
@@ -89,7 +97,7 @@
   },
   "popupShowDetails": {
     "message": "Afișează defalcarea pe zone",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "Resetează contoarele",
@@ -98,6 +106,87 @@
   "popupCopyPageLog": {
     "message": "Copiază jurnalul paginii",
     "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "Trimite feedback prin e-mail",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "Feedback despre $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "Ce s-a întâmplat?\r\n\r\nDacă vrei să incluzi jurnalul paginii, verifică-l înainte și lipește-l aici.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "Încă nu a fost ascuns niciun card Mix pe această pagină.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "Raportul include linkuri YouTube, text vizibil de pe carduri, o parte din structura paginii, date despre browser și versiune, contoare și setări. Verifică-l înainte de a-l distribui.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "poziție",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Rezumat",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Detaliere",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Setări",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "Acest element nu trebuia ascuns",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "Un Mix vizibil nu a fost ascuns",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Se colectează informațiile vizibile…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "În jurnalul paginii au fost înregistrate informații despre un posibil Mix.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "În jurnalul paginii a fost înregistrat contextul cardului vizibil.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "Nu s-a capturat niciun card vizibil. Derulează până când Mixul apare pe ecran și încearcă din nou.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "Pagina nu a putut fi inspectată. Reîncarcă YouTube și încearcă din nou.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "Capturarea informațiilor a eșuat. Încearcă din nou.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "Pagina YouTube s-a schimbat. Adu Mixul în zona vizibilă și încearcă din nou.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Marcat pentru raport",
+    "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
     "message": "Copiat",
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "Statisticile nu sunt disponibile",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "Setări de blocare"
+  },
+  "blockingWhere": {
+    "message": "Ascunde cardurile Mix"
+  },
+  "blockingHome": {
+    "message": "Pagina principală și alte recomandări"
+  },
+  "blockingCleanLinks": {
+    "message": "Deschide videoclipurile selectate fără Mix"
+  },
+  "blockingCleanLinksHint": {
+    "message": "Se aplică și linkurilor Mix pe care le deschizi direct."
+  },
+  "blockingRestoreStrict": {
+    "message": "Restabilește setările modului strict"
+  },
+  "blockingManaged": {
+    "message": "Instalare gestionată"
+  },
+  "blockingLockWhenForced": {
+    "message": "Blochează modificarea setărilor la instalarea forțată"
+  },
+  "blockingLockHint": {
+    "message": "Blocarea setărilor se activează când un administrator instalează forțat extensia în acest profil de browser."
+  },
+  "blockingPreparedHint": {
+    "message": "Setările sunt pregătite. Ultimele opțiuni salvate vor fi blocate la instalarea forțată a extensiei în acest profil."
+  },
+  "blockingLockedHint": {
+    "message": "Setările de blocare sunt blocate. Administratorul browserului le poate modifica printr-o politică."
+  },
+  "blockingForceInstalledHint": {
+    "message": "Extensia este instalată forțat. Administratorul browserului poate bloca setările printr-o politică."
+  },
+  "blockingExportPolicy": {
+    "message": "Exportă politica de blocare"
+  },
+  "blockingExportHint": {
+    "message": "Descarcă regulile active pentru ca un administrator să le poată aplica drept configurație blocată pe alt profil sau dispozitiv."
+  },
+  "blockingLoadError": {
+    "message": "Setările de blocare nu s-au încărcat. Încearcă să redeschizi pagina."
+  },
+  "blockingSaveError": {
+    "message": "Modificarea nu s-a salvat. Încearcă din nou."
+  },
+  "blockingModeStrict": {
+    "message": "Strict"
+  },
+  "blockingModeCustom": {
+    "message": "Personalizat"
+  },
+  "blockingModeLocked": {
+    "message": "Blocat"
+  },
+  "blockingPause": {
+    "message": "Pauză de 15 min"
+  },
+  "blockingResume": {
+    "message": "Reia acum"
+  },
+  "blockingPausedUntil": {
+    "message": "Blocare în pauză până la $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "Blocarea este în pauză. Modificările se aplică la reluare."
+  },
+  "popupOpenVideo": {
+    "message": "Deschide videoclipul"
+  },
+  "popupPreviouslyHidden": {
+    "message": "Carduri Mix ascunse anterior"
+  },
+  "blockingPresets": {
+    "message": "Moduri de blocare"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Doar curățarea linkurilor"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Doar linkuri"
+  },
+  "playbackHeading": {
+    "message": "Redare"
+  },
+  "playbackAutoplayOff": {
+    "message": "Menține redarea automată dezactivată pe YouTube"
+  },
+  "playbackAutoplayHint": {
+    "message": "Folosește comutatorul YouTube la videoclipurile independente. După dezactivarea acestei opțiuni, poți reporni redarea automată pe YouTube."
+  },
+  "browsingImagesHeading": {
+    "message": "Imagini în timpul navigării"
+  },
+  "browsingImagesShow": {
+    "message": "Afișează"
+  },
+  "browsingImagesBlur": {
+    "message": "Estompează"
+  },
+  "browsingImagesHide": {
+    "message": "Ascunde"
+  },
+  "browsingImagesHint": {
+    "message": "Se aplică miniaturilor, previzualizărilor și imaginilor din jocurile pe YouTube."
+  },
+  "blockingPauseManual": {
+    "message": "Pune în pauză"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Pune blocarea în pauză până la reluare"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "Mai multe opțiuni de pauză"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Blocarea rămâne în pauză până când o reiei"
+  },
+  "blockingPlaylistCards": {
+    "message": "Ascunde și cardurile listelor de redare"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Folosește opțiunile de mai sus pentru pagina principală, căutare și bara laterală."
   }
 }

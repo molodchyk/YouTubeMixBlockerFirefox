@@ -1,8 +1,11 @@
 {
   "name": "youtube-mix-blocker-firefox",
+  "version": "1.6.1",
   "license": "GPL-3.0-only",
+  "type": "module",
   "scripts": {
     "build": "node scripts/build-content.mjs",
+    "test": "node --test \"src/**/*.test.js\"",
     "amo:locales:generate": "node scripts/generate-amo-locales.mjs",
     "amo:locales:regenerate": "node scripts/generate-amo-locales.mjs --overwrite",
     "amo:listing:preview": "node scripts/build-amo-listing.mjs --locale en-US",
@@ -18,10 +21,12 @@
     "verify:manifest": "node scripts/verify-manifest.mjs",
     "verify:release": "node scripts/verify-release.mjs",
     "package": "node scripts/package-amo-release.mjs",
-    "lint": "npm run build && npx web-ext lint --source-dir dist",
-    "check": "npm run build && npm run amo:listing:build && npm run verify:locales && npm run verify:manifest && npm run verify:amo-listing && npm run verify:amo-screenshot-captions && npm run verify:release && node --check scripts/build-content.mjs && node --check scripts/build-amo-listing.mjs && node --check scripts/generate-amo-locales.mjs && node --check scripts/package-amo-release.mjs && node --check scripts/publish-amo-listing.mjs && node --check scripts/publish-amo-screenshot-captions.mjs && node --check scripts/render-amo-screenshots.mjs && node --check scripts/verify-amo-listing.mjs && node --check scripts/verify-amo-screenshot-captions.mjs && node --check scripts/verify-locales.mjs && node --check scripts/verify-manifest.mjs && node --check scripts/verify-release.mjs && node --check dist/content.js && node --check dist/background.js && node --check dist/popup/popup.js"
+    "lint": "npm run build && web-ext lint --source-dir dist",
+    "check": "npm run test && npm run lint && npm run amo:listing:build && npm run verify:release && node --check dist/browsing-images.js && node --check dist/content.js && node --check dist/background.js && node --check dist/popup/popup.js && node --check dist/options/options.js"
   },
   "devDependencies": {
+    "esbuild": "0.28.1",
+    "jszip": "3.10.1",
     "web-ext": "^10.4.0"
   }
 }

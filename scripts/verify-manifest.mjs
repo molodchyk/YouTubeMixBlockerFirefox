@@ -2,8 +2,10 @@
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
 import { existsSync, readFileSync, statSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { FIREFOX_ADDON_ID } from "../src/platform/firefox/managedSettings.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -57,10 +59,21 @@ if (manifest) {
   }
 
   for (const [index, contentScript] of (manifest.content_scripts || []).entries()) {
-    for (const scriptPath of contentScript.js || []) {
-      assertFile(scriptPath, `Firefox content script ${index}`);
+    for (const asset of [...(contentScript.js || []), ...(contentScript.css || [])]) {
+      assertFile(asset, `Firefox content asset ${index}`);
     }
   }
+
+  const imageProtection = manifest.content_scripts?.find(script => script.js?.includes("browsing-images.js"));
+  if (imageProtection?.run_at !== "document_start" || !imageProtection.css?.includes("browsing-images.css")) {
+    fail("Browsing image protection must load its script and styles at document_start");
+  }
+  if (manifest.options_ui?.page) {
+    assertFile(manifest.options_ui.page, "Firefox blocking settings");
+  } else {
+    fail("Firefox manifest is missing options_ui.page");
+  }
+  assertFile("icon-64.png", "Popup and settings brand icon");
 
   if (!manifest.background || !Array.isArray(manifest.background.scripts)) {
     fail("Firefox manifest must use background.scripts");
@@ -70,8 +83,16 @@ if (manifest) {
     }
   }
 
-  if (!manifest.browser_specific_settings?.gecko?.id) {
-    fail("Firefox manifest must include browser_specific_settings.gecko.id");
+  const { gecko } = manifest.browser_specific_settings || {};
+  if (gecko?.id !== FIREFOX_ADDON_ID) {
+    fail("Firefox manifest must preserve the published add-on ID");
+  }
+  if (!isDeepStrictEqual(gecko?.data_collection_permissions?.required, ["none"])) {
+    fail("Firefox manifest must declare no required data collection");
+  }
+  if (!isDeepStrictEqual(manifest.permissions, ["activeTab", "storage"]) ||
+      !isDeepStrictEqual(manifest.host_permissions, ["https://www.youtube.com/*"])) {
+    fail("Firefox manifest contains unexpected permissions");
   }
 }
 

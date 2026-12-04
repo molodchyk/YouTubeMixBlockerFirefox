@@ -1,0 +1,338 @@
+{
+  "appName": {
+    "message": "YouTube Mix Blocker",
+    "description": "Extension name."
+  },
+  "appDescription": {
+    "message": "Արգելափակում է YouTube Mix-երը և մաքրում Mix դիտման URL-ները։",
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "hy",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
+  "popupTitle": {
+    "message": "YouTube Mix Blocker",
+    "description": "Popup heading."
+  },
+  "popupStatus": {
+    "message": "Լուռ ակտիվ է",
+    "description": "Popup status text."
+  },
+  "popupCurrentPage": {
+    "message": "Ընթացիկ էջ",
+    "description": "Current page section heading."
+  },
+  "popupAllTime": {
+    "message": "Ընդհանուր",
+    "description": "All-time counter section heading."
+  },
+  "popupAllTimeByArea": {
+    "message": "Ընդհանուր ըստ հատվածի",
+    "description": "All-time surface breakdown section heading."
+  },
+  "popupMixCardsBlocked": {
+    "message": "Թաքցված Mix քարտեր",
+    "description": "Total blocked Mix card counter label."
+  },
+  "popupMixUrlsCleaned": {
+    "message": "Մաքրված Mix URL-ներ",
+    "description": "Cleaned Mix URL counter label."
+  },
+  "popupCleanedWatchLink": {
+    "message": "Mix-ը հեռացվել է տեսանյութի հղումից",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
+  "popupThisPage": {
+    "message": "Թաքցված Mix ցանկեր",
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupBlockedPlacements": {
+    "message": "Թաքցված Mix քարտեր",
+    "description": "Counts every Mix card hidden on the current page, including repeat appearances of the same Mix list."
+  },
+  "popupPageEvidence": {
+    "message": "Թաքցված է այս էջում",
+    "description": "Expandable current page evidence section label."
+  },
+  "popupUniqueMixLists": {
+    "message": "Թաքցված Mix ցանկեր",
+    "description": "Short label for distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupRecommendations": {
+    "message": "Առաջարկություններ",
+    "description": "Recommendations counter label."
+  },
+  "popupSearchResults": {
+    "message": "Որոնման արդյունքներ",
+    "description": "Search results counter label."
+  },
+  "popupWatchSidebar": {
+    "message": "Դիտման կողային վահանակ",
+    "description": "Watch page sidebar counter label."
+  },
+  "popupEndScreen": {
+    "message": "Վերջնական էկրան",
+    "description": "End-of-video player suggestions counter label."
+  },
+  "popupShowBadge": {
+    "message": "Ցույց տալ նշանի հաշվիչը այս էջի համար",
+    "description": "Setting label for optional badge counter."
+  },
+  "popupTheme": {
+    "message": "Թեմա",
+    "description": "Theme setting label."
+  },
+  "popupThemeSystem": {
+    "message": "Համակարգ",
+    "description": "Use the system theme."
+  },
+  "popupThemeLight": {
+    "message": "Բաց",
+    "description": "Use light theme."
+  },
+  "popupThemeDark": {
+    "message": "Մուգ",
+    "description": "Use dark theme."
+  },
+  "popupShowDetails": {
+    "message": "Ցույց տալ բաժանումը ըստ հատվածի",
+    "description": "Setting label for the optional all-time area breakdown."
+  },
+  "popupResetCounters": {
+    "message": "Վերակայել հաշվիչները",
+    "description": "Button label for resetting all counters."
+  },
+  "popupCopyPageLog": {
+    "message": "Պատճենել էջի մատյանը",
+    "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "Կարծիք ուղարկել էլ. փոստով",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "Կարծիք $PRODUCT$-ի մասին",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "Ի՞նչ է պատահել։\r\n\r\nԵթե ցանկանում եք կցել էջի մատյանը, նախ ստուգեք այն, ապա տեղադրեք այստեղ։\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "Այս էջում դեռևս ոչ մի Mix քարտ չի թաքցվել։",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "Զեկույցը ներառում է YouTube-ի հղումներ, քարտերի տեսանելի տեքստը, էջի կառուցվածքի մի մասը, դիտարկիչի ու տարբերակի տվյալները, հաշվիչները և կարգավորումները։ Դիտեք այն տարածելուց առաջ։",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "դիրք",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Ամփոփում",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Բաշխում",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Կարգավորումներ",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "Սա չպետք է թաքցվեր",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "Տեսանելի Mix-ը չի թաքցվել",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Հավաքվում են տեսանելի տվյալները…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Էջի մատյանում պահվել են հավանական Mix-ի տվյալները։",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "Էջի մատյանում պահվել են տեսանելի քարտի տվյալները։",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "Տեսանելի քարտ չի գրանցվել։ Ոլորեք էջը մինչև Mix-ը և նորից փորձեք։",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "Չհաջողվեց ուսումնասիրել էջը։ Վերբեռնեք YouTube-ը և նորից փորձեք։",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "Չհաջողվեց հավաքել տվյալները։ Նորից փորձեք։",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "YouTube-ի էջը փոխվել է։ Ոլորեք մինչև Mix-ը և նորից փորձեք։",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Նշված է զեկույցի համար",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
+  "popupCopied": {
+    "message": "Պատճենված է",
+    "description": "Temporary button label after copying the current page debug log."
+  },
+  "popupCopyFailed": {
+    "message": "Չհաջողվեց պատճենել",
+    "description": "Temporary button label when copying the current page debug log fails."
+  },
+  "popupResetConfirm": {
+    "message": "Վերակայե՞լ YouTube Mix Blocker-ի բոլոր հաշվիչները։",
+    "description": "Confirmation message before resetting counters."
+  },
+  "popupStatsUnavailable": {
+    "message": "Վիճակագրությունը հասանելի չէ",
+    "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "Արգելափակման կարգավորումներ"
+  },
+  "blockingWhere": {
+    "message": "Թաքցնել Mix քարտերը"
+  },
+  "blockingHome": {
+    "message": "Գլխավոր էջ և այլ առաջարկներ"
+  },
+  "blockingCleanLinks": {
+    "message": "Բացել ընտրված տեսանյութերը առանց Mix-ի"
+  },
+  "blockingCleanLinksHint": {
+    "message": "Կիրառվում է նաև անմիջապես բացված Mix հղումների համար։"
+  },
+  "blockingRestoreStrict": {
+    "message": "Վերականգնել խիստ ռեժիմի կանխադրված կարգավորումները"
+  },
+  "blockingManaged": {
+    "message": "Կառավարվող տեղադրում"
+  },
+  "blockingLockWhenForced": {
+    "message": "Կողպել արգելափակման կարգավորումները պարտադիր տեղադրման դեպքում"
+  },
+  "blockingLockHint": {
+    "message": "Կարգավորումները կկողպվեն, երբ ադմինիստրատորը պարտադիր տեղադրի ընդլայնումը զննարկչի այս պրոֆիլում։"
+  },
+  "blockingPreparedHint": {
+    "message": "Պատրաստ է կողպման։ Վերջին պահված ընտրությունները կկողպվեն, երբ ընդլայնումը պարտադիր տեղադրվի այս պրոֆիլում։"
+  },
+  "blockingLockedHint": {
+    "message": "Արգելափակման կարգավորումները կողպված են։ Զննարկչի ադմինիստրատորը կարող է փոխել դրանք քաղաքականության միջոցով։"
+  },
+  "blockingForceInstalledHint": {
+    "message": "Ընդլայնումը պարտադիր է տեղադրված։ Զննարկչի ադմինիստրատորը կարող է քաղաքականությամբ կողպել կարգավորումները։"
+  },
+  "blockingExportPolicy": {
+    "message": "Արտահանել արգելափակման քաղաքականությունը"
+  },
+  "blockingExportHint": {
+    "message": "Ներբեռնեք գործող կանոնները, որպեսզի ադմինիստրատորը կիրառի դրանք որպես կողպված կարգավորումներ մեկ այլ պրոֆիլում կամ սարքում։"
+  },
+  "blockingLoadError": {
+    "message": "Չհաջողվեց բեռնել արգելափակման կարգավորումները։ Նորից բացեք էջը։"
+  },
+  "blockingSaveError": {
+    "message": "Չհաջողվեց պահել փոփոխությունը։ Նորից փորձեք։"
+  },
+  "blockingModeStrict": {
+    "message": "Խիստ"
+  },
+  "blockingModeCustom": {
+    "message": "Անհատականացված"
+  },
+  "blockingModeLocked": {
+    "message": "Կողպված"
+  },
+  "blockingPause": {
+    "message": "Դադարեցնել 15 րոպեով"
+  },
+  "blockingResume": {
+    "message": "Վերսկսել հիմա"
+  },
+  "blockingPausedUntil": {
+    "message": "Արգելափակումը դադարեցված է մինչև $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "Արգելափակումը դադարեցված է։ Փոփոխությունները կկիրառվեն այն վերսկսելուց հետո։"
+  },
+  "popupOpenVideo": {
+    "message": "Բացել տեսանյութը"
+  },
+  "popupPreviouslyHidden": {
+    "message": "Ավելի վաղ թաքցված Mix քարտեր"
+  },
+  "blockingPresets": {
+    "message": "Արգելափակման ռեժիմներ"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Միայն մաքրել հղումները"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Միայն հղումներ"
+  },
+  "playbackHeading": {
+    "message": "Նվագարկում"
+  },
+  "playbackAutoplayOff": {
+    "message": "YouTube-ի ավտոմատ նվագարկումը պահել անջատված"
+  },
+  "playbackAutoplayHint": {
+    "message": "Առանձին տեսանյութերի համար օգտագործում է YouTube-ի փոխանջատիչը։ Այս ընտրանքն անջատելուց հետո կարող եք նորից միացնել ավտոմատ նվագարկումը YouTube-ում։"
+  },
+  "browsingImagesHeading": {
+    "message": "Պատկերներ դիտելիս"
+  },
+  "browsingImagesShow": {
+    "message": "Ցուցադրել"
+  },
+  "browsingImagesBlur": {
+    "message": "Պղտորել"
+  },
+  "browsingImagesHide": {
+    "message": "Թաքցնել"
+  },
+  "browsingImagesHint": {
+    "message": "Վերաբերում է տեսանյութերի մանրապատկերներին, նախադիտումներին և YouTube-ի խաղերի պատկերներին։"
+  },
+  "blockingPauseManual": {
+    "message": "Դադարեցնել"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Դադարեցնել արգելափակումը մինչև այն ձեռքով վերսկսելը"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "Դադարի այլ ընտրանքներ"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Արգելափակումը դադարեցված է մինչև այն ձեռքով վերսկսելը"
+  },
+  "blockingPlaylistCards": {
+    "message": "Թաքցնել նաև տեսացանկերի քարտերը"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Օգտագործում է վերևում ընտրված գլխավոր էջի, որոնման և կողագոտու կարգավորումները։"
+  }
+}

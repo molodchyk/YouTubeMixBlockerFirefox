@@ -1,213 +1,66 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
+import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import JSZip from "jszip";
+import { getSourceFiles } from "./release/source-files.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(__dirname, "..");
-const failures = [];
-const latestFirefoxZip = "youtube-mix-blocker-firefox-1.5.2.1.zip";
-const latestFirefoxSourceZip = "youtube-mix-blocker-firefox-1.5.2.1-source.zip";
-const artifactsDirectory = path.join(root, "artifacts");
-const sourceArtifactsDirectory = path.join(artifactsDirectory, "source");
+const root = fileURLToPath(new URL("../", import.meta.url));
+const read = file => readFileSync(path.join(root, file));
+const { name, version, license } = JSON.parse(read("package.json"));
+const stem = `youtube-mix-blocker-firefox-${version}`;
 
-function fail(message) {
-  failures.push(message);
-}
-
-function runNodeScript(scriptName) {
-  execFileSync(process.execPath, [path.join(root, "scripts", scriptName)], {
-    cwd: root,
-    stdio: "inherit"
+for (const script of ["verify-locales", "verify-manifest", "verify-amo-listing", "verify-amo-screenshot-captions"]) {
+  execFileSync(process.execPath, [path.join(root, "scripts", script + ".mjs")], {
+    cwd: root, stdio: "inherit"
   });
 }
 
-function readText(relativePath) {
-  return readFileSync(path.join(root, relativePath), "utf8");
+assert.equal(name, "youtube-mix-blocker-firefox");
+assert.equal(license, "GPL-3.0-only");
+assert.match(version, /^\d+\.\d+\.\d+(?:\.\d+)?$/);
+assert.equal(JSON.parse(read("dist/manifest.json")).version, version);
+
+function assertIncludes(file, ...expected) {
+  const content = read(file).toString("utf8");
+  for (const value of expected) assert.ok(content.includes(value), `${file} must include ${value}`);
 }
 
-function assertIncludes(relativePath, expected) {
-  const content = readText(relativePath);
+assertIncludes("README.md", "Firefox", "src/_locales", "GPL-3.0-only");
+assertIncludes("PRIVACY.md", "activeTab", "storage", "https://www.youtube.com/*", "During normal use", "source (`firefox`)");
+assertIncludes("src/features/uninstall-feedback/background/runtime.js", "browser.runtime.setUninstallURL", 'url.searchParams.set("source", "firefox")');
+assertIncludes("AMO_SOURCE_README.md", "dist/", `artifacts/${stem}.zip`);
+assertIncludes("docs/amo-submission.md", `artifacts/${stem}.zip`, `artifacts/source/${stem}-source.zip`);
 
-  if (!content.includes(expected)) {
-    fail(`${relativePath} must include: ${expected}`);
+async function verifyZip(file, base, expected) {
+  const zip = await JSZip.loadAsync(read(file), { checkCRC32: true });
+  const entries = Object.values(zip.files).filter(entry => !entry.dir);
+  assert.deepEqual(entries.map(entry => entry.name).sort(), expected, `${file} contains unexpected or missing files`);
+  for (const entry of entries) {
+    assert.equal(entry.unsafeOriginalName.replaceAll("\\", "/"), entry.name, `${file} contains an unsafe path`);
+    const data = await entry.async("nodebuffer");
+    assert.ok(data.equals(read(path.join(base, entry.name))), `${file} is stale at ${entry.name}`);
   }
 }
 
-function assertExists(relativePath) {
-  if (!existsSync(path.join(root, relativePath))) {
-    fail(`${relativePath} is required`);
-  }
-}
-
-function listFiles(directory) {
-  if (!existsSync(directory)) return [];
-
-  return readdirSync(directory)
-    .filter(name => statSync(path.join(directory, name)).isFile())
+const runtimeZip = `artifacts/${stem}.zip`;
+const sourceZip = `artifacts/source/${stem}-source.zip`;
+if (existsSync(path.join(root, runtimeZip)) || existsSync(path.join(root, sourceZip))) {
+  const builtFiles = readdirSync(path.join(root, "dist"), { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile())
+    .map(entry => path.relative(path.join(root, "dist"), path.join(entry.parentPath, entry.name)).replaceAll("\\", "/"))
     .sort();
-}
-
-function walkFiles(directory) {
-  if (!existsSync(directory)) return [];
-
-  const results = [];
-
-  for (const name of readdirSync(directory)) {
-    const filePath = path.join(directory, name);
-    const stats = statSync(filePath);
-
-    if (stats.isDirectory()) {
-      results.push(...walkFiles(filePath));
-    } else if (stats.isFile()) {
-      results.push(filePath);
-    }
+  await verifyZip(runtimeZip, "dist", builtFiles);
+  const sourceFiles = getSourceFiles(root);
+  for (const required of ["package-lock.json", "scripts/build-content.mjs", "scripts/release/build-id.mjs", "src/platform/firefox/managedSettings.js"]) {
+    assert.ok(sourceFiles.includes(required), `Reviewer source must include ${required}`);
   }
-
-  return results.sort();
-}
-
-function listZipEntryNames(zipPath) {
-  const buffer = readFileSync(zipPath);
-  const entries = [];
-
-  for (let offset = 0; offset <= buffer.length - 46; offset += 1) {
-    if (buffer.readUInt32LE(offset) !== 0x02014b50) continue;
-
-    const fileNameLength = buffer.readUInt16LE(offset + 28);
-    const extraFieldLength = buffer.readUInt16LE(offset + 30);
-    const fileCommentLength = buffer.readUInt16LE(offset + 32);
-    const fileNameStart = offset + 46;
-    const fileNameEnd = fileNameStart + fileNameLength;
-
-    if (fileNameEnd > buffer.length) break;
-
-    entries.push(buffer.toString("utf8", fileNameStart, fileNameEnd));
-    offset = fileNameEnd + extraFieldLength + fileCommentLength - 1;
-  }
-
-  return entries;
-}
-
-function isSecretPath(relativePath) {
-  const normalizedPath = relativePath.replace(/\\/g, "/");
-
-  return normalizedPath === "secret" ||
-    normalizedPath.startsWith("secret/") ||
-    normalizedPath.endsWith("/secret") ||
-    normalizedPath.includes("/secret/") ||
-    normalizedPath.endsWith("/amo-env.ps1") ||
-    normalizedPath === "amo-env.ps1";
-}
-
-function verifyReleaseZips() {
-  if (!existsSync(artifactsDirectory)) return;
-
-  for (const fileName of listFiles(artifactsDirectory)) {
-    if (/^youtube-mix-blocker-firefox-[0-9]+(\.[0-9]+)*\.zip$/.test(fileName) && fileName !== latestFirefoxZip) {
-      fail(`artifacts/${fileName} is stale; latest AMO package is ${latestFirefoxZip}`);
-    }
-  }
-
-  for (const fileName of listFiles(sourceArtifactsDirectory)) {
-    if (/^youtube-mix-blocker-firefox-[0-9]+(\.[0-9]+)*-source\.zip$/.test(fileName) && fileName !== latestFirefoxSourceZip) {
-      fail(`artifacts/source/${fileName} is stale; latest AMO source package is ${latestFirefoxSourceZip}`);
-    }
-  }
-}
-
-function verifyNoSecretArtifacts() {
-  for (const filePath of walkFiles(path.join(root, "dist"))) {
-    const relativePath = path.relative(path.join(root, "dist"), filePath);
-
-    if (isSecretPath(relativePath)) {
-      fail(`dist/${relativePath} must not be included in build output`);
-    }
-  }
-
-  for (const filePath of walkFiles(artifactsDirectory).filter(name => name.endsWith(".zip"))) {
-    const relativeZipPath = path.relative(root, filePath).replace(/\\/g, "/");
-
-    for (const entryName of listZipEntryNames(filePath)) {
-      if (isSecretPath(entryName)) {
-        fail(`${relativeZipPath} must not include secret file: ${entryName}`);
-      }
-    }
-  }
-}
-
-runNodeScript("verify-locales.mjs");
-runNodeScript("verify-manifest.mjs");
-runNodeScript("verify-amo-listing.mjs");
-runNodeScript("verify-amo-screenshot-captions.mjs");
-verifyReleaseZips();
-verifyNoSecretArtifacts();
-
-const packageJSON = JSON.parse(readText("package.json"));
-if (packageJSON.name !== "youtube-mix-blocker-firefox") {
-  fail("package.json name must be youtube-mix-blocker-firefox");
-}
-
-if (packageJSON.license !== "GPL-3.0-only") {
-  fail("package.json license must be GPL-3.0-only");
-}
-
-for (const relativePath of [
-  "LICENSE",
-  "README.md",
-  "PRIVACY.md",
-  "AMO_SOURCE_README.md",
-  "docs/amo-submission.md",
-  "docs/release-checklist.md",
-  "store-listing/firefox-add-ons/media/screenshots/01-hide-youtube-mix-cards-1280x800.png",
-  "store-listing/firefox-add-ons/media/screenshots/02-popup-current-page-counters-1280x800.png",
-  "store-listing/firefox-add-ons/media/screenshots/03-mix-badge-example-1280x800.png",
-  "store-listing/firefox-add-ons/media/screenshots/README.md",
-  "store-listing/firefox-add-ons/media/screenshots/captions.en-US.json",
-  "store-listing/firefox-add-ons/media/screenshots/captions.json",
-  "store-listing/firefox-add-ons/amo-listing/en-US/description.md",
-  "store-listing/firefox-add-ons/amo-listing/en-US/metadata.json",
-  "store-listing/firefox-add-ons/localization-status.md"
-]) {
-  assertExists(relativePath);
-}
-
-assertIncludes("README.md", "Firefox");
-assertIncludes("README.md", "src/_locales");
-assertIncludes("README.md", "GPL-3.0-only");
-assertIncludes("PRIVACY.md", "activeTab");
-assertIncludes("PRIVACY.md", "storage");
-assertIncludes("PRIVACY.md", "https://www.youtube.com/*");
-assertIncludes("PRIVACY.md", "During normal use");
-assertIncludes("PRIVACY.md", "source (`firefox`)");
-assertIncludes("src/background.js", "chrome.runtime.setUninstallURL");
-assertIncludes("src/background.js", "url.searchParams.set(\"source\", \"firefox\")");
-assertIncludes("AMO_SOURCE_README.md", "dist/");
-assertIncludes("AMO_SOURCE_README.md", "artifacts/");
-assertIncludes("docs/amo-submission.md", "artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip");
-assertIncludes("docs/amo-submission.md", "artifacts/source/youtube-mix-blocker-firefox-1.5.2.1-source.zip");
-assertIncludes("docs/amo-submission.md", "store-listing/firefox-add-ons/media/screenshots/02-popup-current-page-counters-1280x800.png");
-assertIncludes("store-listing/firefox-add-ons/media/screenshots/README.md", "AMO supports one shared screenshot image set");
-assertIncludes("store-listing/firefox-add-ons/media/screenshots/README.md", "captions.json");
-assertIncludes("store-listing/firefox-add-ons/amo-listing/en-US/description.md", "GPL-3.0");
-assertIncludes("store-listing/firefox-add-ons/amo-listing/en-US/description.md", "https://github.com/molodchyk/YouTubeMixBlockerFirefox");
-assertIncludes("store-listing/firefox-add-ons/submission-checklist.md", "https://github.com/molodchyk/YouTubeMixBlockerFirefox/issues");
-
-for (const filePath of walkFiles(path.join(root, "store-listing"))) {
-  const relativePath = path.relative(root, filePath);
-  const content = readFileSync(filePath, "utf8");
-
-  if (content.includes("YouTubeMixBlockerFirefoxFirefox")) {
-    fail(`${relativePath} must not include duplicated Firefox repository names`);
-  }
-}
-
-if (failures.length > 0) {
-  console.error(failures.map(message => `- ${message}`).join("\n"));
-  process.exit(1);
+  await verifyZip(sourceZip, ".", sourceFiles);
+  console.log("The current AMO upload and reviewer source ZIPs match the project files.");
 }
 
 console.log("Release verification passed.");

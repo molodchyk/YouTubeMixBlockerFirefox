@@ -4,45 +4,20 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { firefoxLocales } from "./firefox-locales.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 
-const firefoxLocales = [
-  "ar", "bg", "bn", "ca", "cs", "da", "de", "el", "en", "es", "es_419", "et", "fi", "fil", "fr",
-  "gu", "he", "hi", "hr", "hu", "id", "it", "ja", "kn", "ko", "lt", "lv", "ml", "mr", "ms", "nl",
-  "no", "pl", "pt_BR", "pt_PT", "ro", "ru", "sk", "sl", "sr", "sv", "sw", "ta", "te", "th", "tr",
-  "uk", "vi", "zh_CN", "zh_TW"
-];
-const translatedPopupKeys = [
-  "popupStatus",
-  "popupCurrentPage",
-  "popupAllTime",
-  "popupAllTimeByArea",
-  "popupMixCardsBlocked",
-  "popupMixUrlsCleaned",
-  "popupThisPage",
-  "popupBlockedPlacements",
-  "popupPageEvidence",
-  "popupUniqueMixLists",
-  "popupRecommendations",
-  "popupSearchResults",
-  "popupWatchSidebar",
-  "popupEndScreen",
-  "popupShowBadge",
-  "popupTheme",
-  "popupThemeLight",
-  "popupThemeDark",
-  "popupShowDetails",
-  "popupResetCounters",
-  "popupCopyPageLog",
-  "popupCopied",
-  "popupCopyFailed",
-  "popupResetConfirm",
-  "popupStatsUnavailable"
-];
-
 const failures = [];
+const englishLocales = new Set(["en", "en_AU", "en_GB", "en_US"]);
+const brandMessages = new Set(["appName", "popupTitle"]);
+// These localized labels share their spelling with the English labels.
+const sharedLabels = {
+  popupThemeSystem: new Set(["da", "de", "no", "sv"]),
+  blockingModeStrict: new Set(["fr", "ro"]),
+  blockingPauseManual: new Set(["no"])
+};
 
 function fail(message) {
   failures.push(message);
@@ -77,6 +52,14 @@ function getPlaceholderNames(message) {
   return Object.keys(message.placeholders || {}).sort();
 }
 
+function getPlaceholderReferences(message) {
+  const names = new Set();
+  for (const [, name] of message.matchAll(/\$\$|\$([a-z0-9_@]+)\$/gi)) {
+    if (name) names.add(name.toLowerCase());
+  }
+  return [...names].sort();
+}
+
 function verifyMessages(localeDirectory, expectedLocales) {
   const base = parseJSON(path.join(localeDirectory, "en/messages.json"));
   if (!base) return;
@@ -93,6 +76,9 @@ function verifyMessages(localeDirectory, expectedLocales) {
 
     const keys = Object.keys(messages).sort();
     assertSameSet(`Firefox ${locale} message keys`, keys, baseKeys);
+    if (messages.appLocale?.message !== locale.replaceAll("_", "-")) {
+      fail(`Firefox ${locale}.appLocale does not match the catalog language`);
+    }
 
     for (const key of baseKeys) {
       if (!messages[key]) continue;
@@ -100,44 +86,42 @@ function verifyMessages(localeDirectory, expectedLocales) {
       const placeholders = getPlaceholderNames(messages[key]);
       assertSameSet(`Firefox ${locale}.${key} placeholders`, placeholders, basePlaceholders[key]);
 
-      if (typeof messages[key].message !== "string" || messages[key].message.trim() === "") {
-        fail(`Firefox ${locale}.${key} has an empty message`);
-      }
-    }
-
-    if (locale !== "en") {
-      for (const key of translatedPopupKeys) {
-        if (messages[key]?.message === base[key]?.message) {
-          fail(`Firefox ${locale}.${key} still matches the English popup string: ${base[key].message}`);
+      const label = `Firefox ${locale}.${key}`;
+      for (const name of basePlaceholders[key]) {
+        if (messages[key].placeholders?.[name]?.content !== base[key].placeholders[name].content) {
+          fail(`${label} has an invalid ${name} substitution`);
         }
       }
+
+      const value = messages[key].message;
+      if (typeof value !== "string" || value.trim() === "") {
+        fail(`${label} has an empty message`);
+        continue;
+      }
+      if (
+        !englishLocales.has(locale) &&
+        !brandMessages.has(key) &&
+        !sharedLabels[key]?.has(locale) &&
+        value.trim() === base[key].message.trim()
+      ) {
+        fail(`${label} still uses the English message`);
+      }
+      assertSameSet(
+        `${label} placeholder references`,
+        getPlaceholderReferences(value),
+        basePlaceholders[key].map(name => name.toLowerCase())
+      );
     }
   }
 }
 
 const localeDirectory = path.join(root, "src/_locales");
-
-if (existsSync(path.join(root, "src/chrome"))) {
-  fail("src/chrome must not exist in the Firefox-only project.");
-}
-
-if (existsSync(path.join(root, "src/firefox"))) {
-  fail("src/firefox must not exist in the Firefox-only project; use src/_locales directly.");
-}
-
 assertSameSet("Firefox runtime locales", listDirectories(localeDirectory), firefoxLocales);
-
-for (const locale of listDirectories(localeDirectory)) {
-  if (locale.includes("-")) {
-    fail(`_locales folder must use underscores, not hyphens: ${locale}`);
-  }
-}
-
 verifyMessages(localeDirectory, firefoxLocales);
 
 if (failures.length > 0) {
-  console.error(failures.map(message => `- ${message}`).join("\n"));
+  console.error(failures.map(message => "- " + message).join("\n"));
   process.exit(1);
 }
 
-console.log(`Locale verification passed for ${firefoxLocales.length} Firefox locales.`);
+console.log("Locale verification passed for " + firefoxLocales.length + " Firefox locales.");

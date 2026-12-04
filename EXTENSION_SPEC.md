@@ -14,12 +14,13 @@ This document records Firefox behavior that should stay stable across releases, 
 - Search results pages: `/results`.
 - Home and recommendation surfaces.
 - Watch-page sidebar recommendations: `/watch`.
+- Watch-page end screens.
 - Watch URL cleanup for URLs containing Mix playlist parameters.
 
 ## Mix Detection
 
-- A Mix URL is currently detected by a `list=RD...` query parameter.
-- The card/container around the matching link is selected by renderer-level containers when possible.
+- Detect Mixes using primary watch links and explicit Mix markers on recognized cards.
+- Preserve ordinary videos that have a secondary radio link and leave the active playback queue intact.
 - The extension reports blocked Mixes to the background script for local counters.
 
 ## Home Grid Gap Handling
@@ -42,19 +43,21 @@ Rules:
 
 Firefox build output lives in `dist/`.
 
-Firefox has a search-results guard for normal video results whose URLs use `list=RD` plus the same video id, such as:
+The Mix detector uses the card type and primary action when a normal video result has a radio link such as:
 
 `/watch?v=nD6SKgwXRVo&list=RDnD6SKgwXRVo&start_radio=1`
 
-Those are treated as normal video/radio links rather than Mix collection cards in Firefox search results.
+Preserve the video card if the surrounding renderer shows that its primary action opens a standalone video.
 
 On watch pages, Mix sidebar renderer tags are soft-collapsed instead of removed so YouTube's continuation loading state stays intact.
+
+The published Gecko add-on ID is `youtube-mix-blocker@molodchyk.dev`. Keep it for release updates so Firefox retains local settings and counters. Firefox policy uses `ExtensionSettings` for installation and `3rdparty.Extensions` for administrator rules.
 
 ## Localization Rules
 
 - Firefox runtime locales live under `src/_locales/`.
 - AMO listing metadata lives under `store-listing/firefox-add-ons/amo-listing/`.
-- Runtime UI localization and AMO listing localization are separate systems; do not assume one updates the other.
+- Runtime messages and AMO listing copy have independent locale lists and release checks.
 - Do not upload generated localized AMO descriptions until the English source formatting is approved.
 
 ## Release Rules

@@ -5,7 +5,11 @@
   },
   "appDescription": {
     "message": "Bloquea las mezclas de YouTube y limpia las URL de visualización de mezclas.",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "es",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "Bloqueador de mezclas de YouTube",
@@ -28,16 +32,20 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "Tarjetas mixtas bloqueadas",
+    "message": "Tarjetas Mix ocultas",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "Mezclar URL limpiadas",
     "description": "Cleaned Mix URL counter label."
   },
+  "popupCleanedWatchLink": {
+    "message": "Se quitó la mezcla del enlace del vídeo",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
   "popupThisPage": {
     "message": "Listas Mix ocultas",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "Tarjetas Mix ocultas",
@@ -89,7 +97,7 @@
   },
   "popupShowDetails": {
     "message": "Mostrar desglose por zona",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "Restablecer contadores",
@@ -99,12 +107,93 @@
     "message": "Copiar registro de la página",
     "description": "Button label for copying the current page debug log."
   },
+  "popupEmailFeedback": {
+    "message": "Enviar comentarios por correo",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "Comentarios sobre $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "¿Qué ha pasado?\r\n\r\nSi quieres incluir el registro de la página, revísalo antes de pegarlo aquí.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "Todavía no se han ocultado tarjetas de Mix en esta página.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "El informe incluye enlaces de YouTube, texto visible de las tarjetas, parte de la estructura de la página, datos del navegador y la versión, contadores y ajustes. Revísalo antes de compartirlo.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "posición",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Resumen",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Desglose",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Ajustes",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "Esta tarjeta no debería haberse ocultado",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "Un Mix visible no se ocultó",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Recopilando información visible…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Se han añadido indicios de un Mix al registro de la página.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "Se ha añadido información sobre la tarjeta visible al registro de la página.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "No se ha registrado ninguna tarjeta visible. Desplázate hasta ver el Mix e inténtalo de nuevo.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "No se ha podido inspeccionar la página. Recarga YouTube e inténtalo de nuevo.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "No se ha podido recopilar la información. Inténtalo de nuevo.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "La página de YouTube ha cambiado. Pon el Mix a la vista e inténtalo de nuevo.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Marcado para el informe",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
   "popupCopied": {
     "message": "Copiado",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "No se pudo copiar",
+    "message": "No se ha podido copiar",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "Estadísticas no disponibles",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "Ajustes de bloqueo"
+  },
+  "blockingWhere": {
+    "message": "Ocultar tarjetas de Mix"
+  },
+  "blockingHome": {
+    "message": "Inicio y otras recomendaciones"
+  },
+  "blockingCleanLinks": {
+    "message": "Abrir los vídeos seleccionados sin un Mix"
+  },
+  "blockingCleanLinksHint": {
+    "message": "También se aplica a los enlaces de Mix que abres directamente."
+  },
+  "blockingRestoreStrict": {
+    "message": "Restablecer el bloqueo estricto"
+  },
+  "blockingManaged": {
+    "message": "Instalación administrada"
+  },
+  "blockingLockWhenForced": {
+    "message": "Bloquear estos ajustes al forzar la instalación"
+  },
+  "blockingLockHint": {
+    "message": "El bloqueo se activa cuando un administrador fuerza la instalación de la extensión en este perfil del navegador."
+  },
+  "blockingPreparedHint": {
+    "message": "Todo listo para el bloqueo. Se bloquearán tus últimos ajustes guardados cuando se fuerce la instalación en este perfil."
+  },
+  "blockingLockedHint": {
+    "message": "Los ajustes de bloqueo están protegidos. Quien administra este navegador puede cambiarlos mediante una política."
+  },
+  "blockingForceInstalledHint": {
+    "message": "La instalación de esta extensión es obligatoria. El administrador del navegador puede aplicar una política para proteger estos ajustes."
+  },
+  "blockingExportPolicy": {
+    "message": "Exportar política de bloqueo"
+  },
+  "blockingExportHint": {
+    "message": "Descarga las reglas activas para que un administrador pueda aplicarlas como configuración protegida en otro perfil o dispositivo."
+  },
+  "blockingLoadError": {
+    "message": "No se han podido cargar los ajustes de bloqueo. Vuelve a abrir esta página."
+  },
+  "blockingSaveError": {
+    "message": "No se ha podido guardar el cambio. Inténtalo de nuevo."
+  },
+  "blockingModeStrict": {
+    "message": "Estricto"
+  },
+  "blockingModeCustom": {
+    "message": "Personalizado"
+  },
+  "blockingModeLocked": {
+    "message": "Protegido"
+  },
+  "blockingPause": {
+    "message": "Pausar 15 min"
+  },
+  "blockingResume": {
+    "message": "Reanudar ahora"
+  },
+  "blockingPausedUntil": {
+    "message": "Bloqueo en pausa hasta las $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "El bloqueo está en pausa. Los cambios se aplicarán cuando lo reanudes."
+  },
+  "popupOpenVideo": {
+    "message": "Abrir vídeo"
+  },
+  "popupPreviouslyHidden": {
+    "message": "Tarjetas de Mix ocultadas anteriormente"
+  },
+  "blockingPresets": {
+    "message": "Ajustes de bloqueo predefinidos"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Solo limpiar enlaces"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Solo enlaces"
+  },
+  "playbackHeading": {
+    "message": "Reproducción"
+  },
+  "playbackAutoplayOff": {
+    "message": "Mantener desactivada la reproducción automática de YouTube"
+  },
+  "playbackAutoplayHint": {
+    "message": "Usa el interruptor de YouTube en vídeos fuera de listas. Al desactivar esta opción, podrás volver a activar la reproducción automática en YouTube."
+  },
+  "browsingImagesHeading": {
+    "message": "Imágenes al navegar"
+  },
+  "browsingImagesShow": {
+    "message": "Mostrar"
+  },
+  "browsingImagesBlur": {
+    "message": "Difuminar"
+  },
+  "browsingImagesHide": {
+    "message": "Ocultar"
+  },
+  "browsingImagesHint": {
+    "message": "Se aplica a las miniaturas, las vistas previas y las imágenes de Playables."
+  },
+  "blockingPauseManual": {
+    "message": "Pausar"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Pausar el bloqueo hasta que lo reanudes"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "Más opciones de pausa"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Bloqueo en pausa hasta que lo reanudes"
+  },
+  "blockingPlaylistCards": {
+    "message": "Ocultar también las tarjetas de listas"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Usa los ajustes de Inicio, búsqueda y la barra lateral."
   }
 }

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## Version 1.6.1
+
+- Brings the Firefox build to the Chrome 1.6.1 blocking and popup interface while preserving the published Firefox add-on ID, settings, and counters.
+- Improves Mix detection and Home layout stability. Preserves regular videos, playlist queues, and watch timestamps.
+- Adds independent blocking rules, Clean links only, optional playlist card hiding, and manual and 15-minute pauses.
+- Adds Show, Blur, and Hide for browsing images and an option to keep Autoplay off on standalone videos.
+- Adds a settings lock for force-installed Firefox copies and exports Firefox enterprise policy from the active rules.
+- Expands the extension interface from 50 to 69 locale catalogs and updates the AMO screenshots.
+
 ## Version 1.5.2.1
 
 - Hides the popup's current-page counter panel on non-YouTube tabs.

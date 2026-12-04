@@ -5,7 +5,11 @@
   },
   "appDescription": {
     "message": "Блокирует YouTube Mixes и очищает URL просмотра Mix.",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "ru",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
@@ -28,16 +32,20 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "Всего карточек Mix заблокировано",
+    "message": "Скрытые карточки Mix",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "URL Mix очищено",
     "description": "Cleaned Mix URL counter label."
   },
+  "popupCleanedWatchLink": {
+    "message": "Микс удалён из ссылки на видео",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
   "popupThisPage": {
     "message": "Скрытые Mix-списки",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "Скрытые карточки Mix",
@@ -89,15 +97,96 @@
   },
   "popupShowDetails": {
     "message": "Показывать разбивку по местам",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "Сбросить счетчики",
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Скопировать журнал страницы",
+    "message": "Скопировать лог страницы",
     "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "Отправить отзыв по почте",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "Отзыв о расширении $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "Что произошло?\r\n\r\nЕсли хотите приложить журнал страницы, сначала проверьте его содержимое и вставьте сюда.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "На этой странице пока не скрыто ни одной карточки микса.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "Отчёт содержит ссылки YouTube, видимый текст карточек, часть структуры страницы, сведения о браузере и версии, счётчики и настройки. Проверьте его перед отправкой.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "позиция",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Сводка",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Подробности",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Настройки",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "Эта карточка должна была остаться видимой",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "Видимый микс не был скрыт",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Собираются видимые данные…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Данные о возможном миксе добавлены в журнал страницы.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "Данные о видимой карточке добавлены в журнал страницы.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "Не удалось зафиксировать видимую карточку. Прокрутите страницу до микса и повторите попытку.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "Не удалось проверить страницу. Обновите YouTube и попробуйте ещё раз.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "Не удалось собрать данные. Попробуйте ещё раз.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "Страница YouTube изменилась. Прокрутите страницу до микса и попробуйте ещё раз.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Отмечено для отчёта",
+    "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
     "message": "Скопировано",
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "Статистика недоступна",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "Настройки блокировки"
+  },
+  "blockingWhere": {
+    "message": "Скрывать карточки миксов"
+  },
+  "blockingHome": {
+    "message": "Главная и другие рекомендации"
+  },
+  "blockingCleanLinks": {
+    "message": "Открывать выбранные видео без микса"
+  },
+  "blockingCleanLinksHint": {
+    "message": "Это касается и ссылок на миксы, открытых напрямую."
+  },
+  "blockingRestoreStrict": {
+    "message": "Вернуть строгие настройки"
+  },
+  "blockingManaged": {
+    "message": "Управляемая установка"
+  },
+  "blockingLockWhenForced": {
+    "message": "Зафиксировать настройки при принудительной установке"
+  },
+  "blockingLockHint": {
+    "message": "Настройки будут зафиксированы, когда администратор принудительно установит расширение в этот профиль браузера."
+  },
+  "blockingPreparedHint": {
+    "message": "Фиксация готова. При принудительной установке в этом профиле будут зафиксированы последние сохранённые настройки."
+  },
+  "blockingLockedHint": {
+    "message": "Настройки блокировки зафиксированы. Администратор браузера может изменить их с помощью политики."
+  },
+  "blockingForceInstalledHint": {
+    "message": "Это расширение установлено принудительно. Администратор браузера может зафиксировать настройки с помощью политики."
+  },
+  "blockingExportPolicy": {
+    "message": "Экспортировать политику блокировки"
+  },
+  "blockingExportHint": {
+    "message": "Скачайте действующие правила, чтобы администратор мог применить их как фиксированные настройки в другом профиле или на другом устройстве."
+  },
+  "blockingLoadError": {
+    "message": "Не удалось загрузить настройки блокировки. Откройте эту страницу заново."
+  },
+  "blockingSaveError": {
+    "message": "Не удалось сохранить изменение. Попробуйте ещё раз."
+  },
+  "blockingModeStrict": {
+    "message": "Строгий"
+  },
+  "blockingModeCustom": {
+    "message": "Пользовательский"
+  },
+  "blockingModeLocked": {
+    "message": "Зафиксирован"
+  },
+  "blockingPause": {
+    "message": "Пауза на 15 мин"
+  },
+  "blockingResume": {
+    "message": "Возобновить сейчас"
+  },
+  "blockingPausedUntil": {
+    "message": "Блокировка приостановлена до $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "Блокировка приостановлена. Изменения вступят в силу после её возобновления."
+  },
+  "popupOpenVideo": {
+    "message": "Открыть видео"
+  },
+  "popupPreviouslyHidden": {
+    "message": "Ранее скрытые карточки миксов"
+  },
+  "blockingPresets": {
+    "message": "Режимы блокировки"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Только очищать ссылки"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Только ссылки"
+  },
+  "playbackHeading": {
+    "message": "Воспроизведение"
+  },
+  "playbackAutoplayOff": {
+    "message": "Оставлять автовоспроизведение YouTube выключенным"
+  },
+  "playbackAutoplayHint": {
+    "message": "Использует переключатель YouTube для отдельных видео. После отключения этой настройки вы сможете снова включить автовоспроизведение в YouTube."
+  },
+  "browsingImagesHeading": {
+    "message": "Изображения при просмотре страниц"
+  },
+  "browsingImagesShow": {
+    "message": "Показывать"
+  },
+  "browsingImagesBlur": {
+    "message": "Размывать"
+  },
+  "browsingImagesHide": {
+    "message": "Скрывать"
+  },
+  "browsingImagesHint": {
+    "message": "Настройка применяется к значкам видео, предпросмотрам и изображениям игр YouTube."
+  },
+  "blockingPauseManual": {
+    "message": "Пауза"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Приостановить блокировку до ручного возобновления"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "Другие варианты паузы"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Блокировка приостановлена до ручного возобновления"
+  },
+  "blockingPlaylistCards": {
+    "message": "Также скрывать карточки плейлистов"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Действуют настройки главной страницы, поиска и боковой панели, выбранные выше."
   }
 }

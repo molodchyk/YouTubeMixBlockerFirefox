@@ -5,7 +5,11 @@
   },
   "appDescription": {
     "message": "YouTube கலவைகளைத் தடுக்கிறது மற்றும் மிக்ஸ் வாட்ச் URLகளை சுத்தம் செய்கிறது.",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "ta",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "YouTube கலவை தடுப்பான்",
@@ -28,16 +32,20 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "மிக்ஸ் கார்டுகள் தடுக்கப்பட்டன",
+    "message": "மறைக்கப்பட்ட Mix கார்டுகள்",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "மிக்ஸ் URLகள் சுத்தம் செய்யப்பட்டன",
     "description": "Cleaned Mix URL counter label."
   },
+  "popupCleanedWatchLink": {
+    "message": "வீடியோ இணைப்பிலிருந்து Mix நீக்கப்பட்டது",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
   "popupThisPage": {
     "message": "மறைக்கப்பட்ட Mix பட்டியல்கள்",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "மறைக்கப்பட்ட Mix கார்டுகள்",
@@ -89,7 +97,7 @@
   },
   "popupShowDetails": {
     "message": "பகுதி வாரியான பிரிவைக் காட்டு",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "கவுண்டர்களை மீட்டமைக்கவும்",
@@ -98,6 +106,87 @@
   "popupCopyPageLog": {
     "message": "பக்கப் பதிவை நகலெடு",
     "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "கருத்தை மின்னஞ்சலில் அனுப்பு",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ பற்றிய கருத்து",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "என்ன நடந்தது?\r\n\r\nபக்கப் பதிவைச் சேர்க்க விரும்பினால் முதலில் அதைச் சரிபார்த்து, பின்னர் இங்கே ஒட்டவும்.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "இந்தப் பக்கத்தில் இதுவரை Mix கார்டுகள் எதுவும் மறைக்கப்படவில்லை.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "அறிக்கையில் YouTube இணைப்புகள், கார்டுகளில் தெரியும் உரை, பக்கக் கட்டமைப்பின் ஒரு பகுதி, உலாவி மற்றும் பதிப்பு விவரங்கள், எண்ணிக்கைகள், அமைப்புகள் ஆகியவை உள்ளன. பகிர்வதற்கு முன் பார்க்கவும்.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "இடம்",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "சுருக்கம்",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "பிரிவுகள்",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "அமைப்புகள்",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "இதை மறைத்திருக்கக் கூடாது",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "காணப்பட்ட ஒரு Mix மறைக்கப்படவில்லை",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "திரையில் தெரியும் தகவல் சேகரிக்கப்படுகிறது…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Mix ஆக இருக்கக்கூடிய கார்டின் தகவல் பக்கப் பதிவில் சேமிக்கப்பட்டது.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "திரையில் தெரியும் கார்டின் தகவல் பக்கப் பதிவில் சேமிக்கப்பட்டது.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "திரையில் தெரியும் கார்டு எதுவும் பதிவாகவில்லை. Mix தெரியும் வரை உருட்டி மீண்டும் முயலவும்.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "பக்கத்தைச் சரிபார்க்க முடியவில்லை. YouTube-ஐ மீளேற்றி மீண்டும் முயலவும்.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "தகவலைச் சேகரிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "YouTube பக்கம் மாறிவிட்டது. Mix தெரியும் இடத்திற்கு உருட்டி மீண்டும் முயலவும்.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "அறிக்கைக்காகக் குறிக்கப்பட்டது",
+    "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
     "message": "நகலெடுக்கப்பட்டது",
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "புள்ளிவிவரங்கள் கிடைக்கவில்லை",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "தடுப்பு அமைப்புகள்"
+  },
+  "blockingWhere": {
+    "message": "Mix கார்டுகளை மறை"
+  },
+  "blockingHome": {
+    "message": "முகப்புப் பக்கம் மற்றும் பிற பரிந்துரைகள்"
+  },
+  "blockingCleanLinks": {
+    "message": "தேர்ந்தெடுத்த வீடியோக்களை Mix இல்லாமல் திற"
+  },
+  "blockingCleanLinksHint": {
+    "message": "நேரடியாகத் திறக்கும் Mix இணைப்புகளுக்கும் இது பொருந்தும்."
+  },
+  "blockingRestoreStrict": {
+    "message": "கடுமையான பயன்முறையின் இயல்புநிலைகளை மீட்டமை"
+  },
+  "blockingManaged": {
+    "message": "நிர்வகிக்கப்படும் நிறுவல்"
+  },
+  "blockingLockWhenForced": {
+    "message": "கட்டாயமாக நிறுவும்போது தடுப்பு அமைப்புகளைப் பூட்டு"
+  },
+  "blockingLockHint": {
+    "message": "நிர்வாகி இந்த உலாவிச் சுயவிவரத்தில் நீட்டிப்பைக் கட்டாயமாக நிறுவும்போது அமைப்புகள் பூட்டப்படும்."
+  },
+  "blockingPreparedHint": {
+    "message": "பூட்டுவதற்குத் தயார். இந்தச் சுயவிவரத்தில் கட்டாயமாக நிறுவும்போது கடைசியாகச் சேமித்த தேர்வுகள் பூட்டப்படும்."
+  },
+  "blockingLockedHint": {
+    "message": "தடுப்பு அமைப்புகள் பூட்டப்பட்டுள்ளன. உலாவி நிர்வாகி கொள்கை மூலம் அவற்றை மாற்றலாம்."
+  },
+  "blockingForceInstalledHint": {
+    "message": "நீட்டிப்பு கட்டாயமாக நிறுவப்பட்டுள்ளது. உலாவி நிர்வாகி கொள்கை மூலம் அமைப்புகளைப் பூட்டலாம்."
+  },
+  "blockingExportPolicy": {
+    "message": "தடுப்புக் கொள்கையை ஏற்றுமதி செய்"
+  },
+  "blockingExportHint": {
+    "message": "செயலில் உள்ள விதிகளைப் பதிவிறக்கவும். நிர்வாகி அவற்றை வேறொரு சுயவிவரம் அல்லது சாதனத்தில் பூட்டிய அமைப்புகளாகப் பயன்படுத்தலாம்."
+  },
+  "blockingLoadError": {
+    "message": "தடுப்பு அமைப்புகளை ஏற்ற முடியவில்லை. இந்தப் பக்கத்தை மீண்டும் திறக்கவும்."
+  },
+  "blockingSaveError": {
+    "message": "மாற்றத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்."
+  },
+  "blockingModeStrict": {
+    "message": "கடுமையானது"
+  },
+  "blockingModeCustom": {
+    "message": "தனிப்பயன்"
+  },
+  "blockingModeLocked": {
+    "message": "பூட்டப்பட்டது"
+  },
+  "blockingPause": {
+    "message": "15 நிமிடம் இடைநிறுத்து"
+  },
+  "blockingResume": {
+    "message": "இப்போது தொடர்"
+  },
+  "blockingPausedUntil": {
+    "message": "தடுப்பு $TIME$ வரை இடைநிறுத்தப்பட்டுள்ளது",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "தடுப்பு இடைநிறுத்தப்பட்டுள்ளது. தொடரும்போது மாற்றங்கள் செயல்படும்."
+  },
+  "popupOpenVideo": {
+    "message": "வீடியோவைத் திற"
+  },
+  "popupPreviouslyHidden": {
+    "message": "முன்பு மறைத்த Mix கார்டுகள்"
+  },
+  "blockingPresets": {
+    "message": "தடுப்புப் பயன்முறைகள்"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "இணைப்புகளை மட்டும் சுத்தம் செய்"
+  },
+  "blockingModeLinksOnly": {
+    "message": "இணைப்புகள் மட்டும்"
+  },
+  "playbackHeading": {
+    "message": "இயக்குதல்"
+  },
+  "playbackAutoplayOff": {
+    "message": "YouTube தானியக்க இயக்கத்தை முடக்கியே வை"
+  },
+  "playbackAutoplayHint": {
+    "message": "தனி வீடியோக்களில் YouTube மாற்றியைப் பயன்படுத்துகிறது. இந்த விருப்பத்தை முடக்கிய பின் YouTube-இல் தானியக்க இயக்கத்தை மீண்டும் இயக்கலாம்."
+  },
+  "browsingImagesHeading": {
+    "message": "உலாவும்போது படங்கள்"
+  },
+  "browsingImagesShow": {
+    "message": "காட்டு"
+  },
+  "browsingImagesBlur": {
+    "message": "மங்கலாக்கு"
+  },
+  "browsingImagesHide": {
+    "message": "மறை"
+  },
+  "browsingImagesHint": {
+    "message": "வீடியோ சிறுபடங்கள், உலாவல் முன்னோட்டங்கள் மற்றும் YouTube கேம்களின் படங்களுக்குப் பொருந்தும்."
+  },
+  "blockingPauseManual": {
+    "message": "இடைநிறுத்து"
+  },
+  "blockingPauseManualLabel": {
+    "message": "நீங்கள் தொடரும்வரை தடுப்பை இடைநிறுத்து"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "மேலும் இடைநிறுத்த விருப்பங்கள்"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "நீங்கள் தொடரும்வரை தடுப்பு இடைநிறுத்தப்பட்டுள்ளது"
+  },
+  "blockingPlaylistCards": {
+    "message": "பிளேலிஸ்ட் கார்டுகளையும் மறை"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "முகப்பு, தேடல் மற்றும் பக்கப்பட்டிக்காக மேலே தேர்ந்தெடுத்த அமைப்புகளைப் பயன்படுத்தும்."
   }
 }

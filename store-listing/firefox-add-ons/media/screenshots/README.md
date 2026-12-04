@@ -35,15 +35,10 @@ npm run amo:screenshot-captions:publish:dry-run
 npm run amo:screenshot-captions:publish
 ```
 
-Sources:
-
-- Screenshot 1 and 3 are copied from the Chrome Web Store media set in the parent project.
-- Screenshot 2 is rendered from the Firefox popup markup and CSS with sample local counters for the redesigned popup.
-
-Regenerate the set with:
+The three screenshots use the English renders from the sibling `YoutubeMixBlocker` checkout. The popup uses the same layout in both builds. Refresh the rendered store assets in that checkout first, then run this command from the Firefox checkout to copy the new images.
 
 ```powershell
 npm run render:amo-screenshots
 ```
 
-The renderer uses Chrome or Edge headless mode. Set `CHROME_PATH` or pass `--chrome=C:\Path\To\chrome.exe` if the browser is not installed in a default location.
+To refresh only the popup screenshot, run `npm run render:amo-screenshots -- --skip-shared-copies`.

@@ -1,6 +1,6 @@
 # Firefox Localization Status
 
-Last updated: 2026-06-25
+Last updated 4 December 2026
 
 ## Runtime Extension UI
 
@@ -12,16 +12,7 @@ Firefox runtime locale source:
 src/_locales/
 ```
 
-Current Firefox runtime UI locale count: 50.
-
-Locales:
-
-```text
-ar, bg, bn, ca, cs, da, de, el, en, es, es_419, et, fi, fil, fr, gu,
-he, hi, hr, hu, id, it, ja, kn, ko, lt, lv, ml, mr, ms, nl, no, pl,
-pt_BR, pt_PT, ro, ru, sk, sl, sr, sv, sw, ta, te, th, tr, uk, vi,
-zh_CN, zh_TW
-```
+Firefox 1.6.1 has 69 runtime catalogs. The canonical list is in [scripts/firefox-locales.mjs](../../scripts/firefox-locales.mjs).
 
 Verification command:
 
@@ -83,7 +74,7 @@ Use only AMO's limited Markdown subset for descriptions: bold, italic, links, ab
 
 ## Live AMO State
 
-Source: AMO public API for `youtube-mix-blocker`, checked on 2026-06-25.
+The [AMO public API](https://addons.mozilla.org/api/v5/addons/addon/youtube-mix-blocker/) returned the following locale lists on 4 December 2026.
 
 Default locale:
 
@@ -118,7 +109,7 @@ nl, nn-NO, pl, pt-BR, pt-PT, ro, ru, sk, sl, sq, sr, sv-SE, tr, uk,
 vi, zh-CN, zh-TW
 ```
 
-Runtime UI locales with generated source that AMO does not currently accept for listing metadata: 21.
+The original 64-locale listing source contains 21 locale codes excluded from the AMO publish script.
 
 ```text
 ar, bg, bn, ca, da, es-419, et, fil, gu, hi, id, kn, lt, lv, ml, mr,
@@ -132,15 +123,14 @@ AMO API publish support checked on 2026-06-25: AMO rejected unsupported locale c
 Runtime-overlap AMO source locales currently published:
 
 ```text
-cs, de, el, en-US, es-ES, fi, fr, he, hr, hu, it, ja, ko, nb-NO, nl,
-pl, pt-BR, pt-PT, ro, ru, sk, sl, sr, sv-SE, tr, uk, vi, zh-CN, zh-TW
+cs, de, el, en-GB, en-US, es-ES, fi, fr, he, hr, hu, it, ja, ka, ko, nb-NO, nl,
+pl, pt-BR, pt-PT, ro, ru, sk, sl, sq, sr, sv-SE, tr, uk, vi, zh-CN, zh-TW
 ```
 
-AMO-only listing locales currently published but not present in the Firefox runtime UI:
+Published AMO listing locales without a dedicated 1.6.1 runtime catalog:
 
 ```text
-dsb, en-CA, en-GB, es-AR, es-CL, es-MX, fur, fy-NL, hsb, ia, ka, kab,
-nn-NO, sq
+dsb, en-CA, es-AR, es-CL, es-MX, fur, fy-NL, hsb, ia, kab, nn-NO
 ```
 
 The remaining generated source locales stay in the repository so they can be published if AMO adds support for those locale codes later. The AMO-only locale codes above are listing-only; users in those locales still get the extension UI in Firefox's fallback locale unless runtime translations are added separately.

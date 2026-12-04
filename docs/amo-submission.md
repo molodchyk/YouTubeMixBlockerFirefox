@@ -2,33 +2,31 @@
 
 Use this file when submitting YouTube Mix Blocker to Firefox Add-ons.
 
-## Version 1.5.2.1 Fields
+## Version 1.6.1
 
-Upload package:
-
-```text
-artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip
-```
-
-Upload source code:
+Add-on package
 
 ```text
-artifacts/source/youtube-mix-blocker-firefox-1.5.2.1-source.zip
+artifacts/youtube-mix-blocker-firefox-1.6.1.zip
 ```
 
-Version:
+Reviewer source package
 
 ```text
-1.5.2.1
+artifacts/source/youtube-mix-blocker-firefox-1.6.1-source.zip
 ```
 
-Release Notes:
+Release notes
 
 ```text
-- Hides the current-page counter panel when the popup is opened on non-YouTube tabs, because page-specific Mix blocking only applies to supported YouTube pages.
+- Improves Mix detection and keeps normal videos and playlists available.
+- Adds independent blocking rules, pause and resume controls, and a Clean links only preset.
+- Adds optional Blur and Hide for browsing images and an option to keep Autoplay off on standalone videos.
+- Adds a settings lock for force-installed Firefox copies.
+- Expands the extension interface to 69 locales and keeps settings and counters on update.
 ```
 
-Screenshots:
+Shared AMO screenshots
 
 ```text
 store-listing/firefox-add-ons/media/screenshots/01-hide-youtube-mix-cards-1280x800.png
@@ -36,18 +34,14 @@ store-listing/firefox-add-ons/media/screenshots/02-popup-current-page-counters-1
 store-listing/firefox-add-ons/media/screenshots/03-mix-badge-example-1280x800.png
 ```
 
-AMO screenshot note:
+AMO uses one shared image set with localized captions.
 
-```text
-AMO supports one shared screenshot image set for the listing. Captions can be localized, but the screenshot image files themselves are not separate per locale.
-```
-
-Notes to Reviewer:
+Notes to reviewer
 
 ```text
 YouTube Mix Blocker only runs on https://www.youtube.com/.
 
-It removes YouTube Mix cards from YouTube home recommendations, search results, watch-page sidebar recommendations, and the end-of-video player wall. It also removes Mix playlist parameters from YouTube watch URLs so videos open as normal watch links.
+It hides Mix cards on YouTube Home, search, watch sidebars, and end screens, and removes Mix parameters from watch links. Blocking settings control each surface and offer optional browsing-image and autoplay controls.
 
 The extension uses the storage permission only for local settings and optional counters shown in the popup. The activeTab permission is used by the popup to read the current tab id for the current-page counter. The YouTube host permission is needed so the content script can run on YouTube pages.
 
@@ -55,23 +49,18 @@ The extension does not collect, transmit, sell, or share personal data or browsi
 
 If the extension is uninstalled, Firefox may open the optional feedback page at https://molodchyk.com/youtube-mix-blocker/uninstall/ with source=firefox, extension version, and browser UI language query parameters. No browsing history, settings, counters, blocked Mix details, or page URLs are sent to that feedback page.
 
-Suggested review checks:
+Review steps
 
-Install the submitted package temporarily in Firefox. Open YouTube home, search results, or a watch page that has YouTube Mix recommendations. Mix cards with URLs containing list=RD should be removed while normal video cards remain. On a watch page, let the video reach the end screen and confirm Mix suggestions in the player wall are hidden. Open a Mix watch URL such as https://www.youtube.com/watch?v=VIDEO_ID&list=RD...&start_radio=1 and confirm it is cleaned to a normal watch URL without list or start_radio. Open the extension popup on YouTube and confirm the current-page counters, all-time totals, area breakdown, settings, and local page log copy action render. Open the popup on a non-YouTube page and confirm the current-page counter panel is hidden while all-time totals and settings remain visible.
+Load the package temporarily in Firefox and visit www.youtube.com. Check that regular videos remain visible while Mix recommendations are hidden. Open a Mix watch link to check that the video ID and timestamp are preserved after the Mix parameters are removed. Open the popup and exercise pause and resume, then use Blocking settings to try Clean links only and one of the browsing-image modes.
 
-Build/source:
-
-Install dependencies with npm install, then run npm run package. The Firefox package is generated at artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip. If AMO requests source code, upload artifacts/source/youtube-mix-blocker-firefox-1.5.2.1-source.zip.
-
-The build uses scripts/build-content.mjs to combine readable source files from src/content/ into dist/content.js, apply Firefox-specific compatibility adjustments, write dist/manifest.json, and copy static files and Firefox runtime locales into dist/. The generated JavaScript is readable and is not minified or obfuscated.
+To reproduce the build from the reviewer source ZIP, run npm ci and npm run build. scripts/build-content.mjs produces the unminified JavaScript and other add-on files in dist/. See AMO_SOURCE_README.md.
 ```
 
 ## Release Commands
 
 ```powershell
-npm run check
-npm run lint
 npm run package
+npm run check
 ```
 
-`npm run package` regenerates `dist/`, removes older YouTube Mix Blocker Firefox zips under `artifacts/`, creates the AMO upload zip, and creates the reviewer source zip under `artifacts/source/`.
+`npm run package` builds the current version and writes its two ZIPs. `npm run check` verifies that they match the build and source.

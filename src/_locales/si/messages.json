@@ -1,0 +1,338 @@
+{
+  "appName": {
+    "message": "YouTube Mix Blocker",
+    "description": "Extension name."
+  },
+  "appDescription": {
+    "message": "YouTube Mix අවහිර කර Mix නැරඹුම් URL පිරිසිදු කරයි.",
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "si",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
+  "popupTitle": {
+    "message": "YouTube Mix Blocker",
+    "description": "Popup heading."
+  },
+  "popupStatus": {
+    "message": "නිහඬව සක්‍රීයයි",
+    "description": "Popup status text."
+  },
+  "popupCurrentPage": {
+    "message": "වත්මන් පිටුව",
+    "description": "Current page section heading."
+  },
+  "popupAllTime": {
+    "message": "සියලු කාලය",
+    "description": "All-time counter section heading."
+  },
+  "popupAllTimeByArea": {
+    "message": "සියලු කාලය, ප්‍රදේශ අනුව",
+    "description": "All-time surface breakdown section heading."
+  },
+  "popupMixCardsBlocked": {
+    "message": "සඟවා ඇති Mix කාඩ්පත්",
+    "description": "Total blocked Mix card counter label."
+  },
+  "popupMixUrlsCleaned": {
+    "message": "පිරිසිදු කළ Mix URL",
+    "description": "Cleaned Mix URL counter label."
+  },
+  "popupCleanedWatchLink": {
+    "message": "වීඩියෝ සබැඳියෙන් Mix ඉවත් කළා",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
+  "popupThisPage": {
+    "message": "සඟවා ඇති Mix ලැයිස්තු",
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupBlockedPlacements": {
+    "message": "සඟවා ඇති Mix කාඩ්පත්",
+    "description": "Counts every Mix card hidden on the current page, including repeat appearances of the same Mix list."
+  },
+  "popupPageEvidence": {
+    "message": "මෙම පිටුවේ සඟවා ඇත",
+    "description": "Expandable current page evidence section label."
+  },
+  "popupUniqueMixLists": {
+    "message": "සඟවා ඇති Mix ලැයිස්තු",
+    "description": "Short label for distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupRecommendations": {
+    "message": "නිර්දේශ",
+    "description": "Recommendations counter label."
+  },
+  "popupSearchResults": {
+    "message": "සෙවුම් ප්‍රතිඵල",
+    "description": "Search results counter label."
+  },
+  "popupWatchSidebar": {
+    "message": "නැරඹුම් පැති තීරුව",
+    "description": "Watch page sidebar counter label."
+  },
+  "popupEndScreen": {
+    "message": "අවසන් තිරය",
+    "description": "End-of-video player suggestions counter label."
+  },
+  "popupShowBadge": {
+    "message": "මෙම පිටුව සඳහා ලාංඡන ගණන පෙන්වන්න",
+    "description": "Setting label for optional badge counter."
+  },
+  "popupTheme": {
+    "message": "තේමාව",
+    "description": "Theme setting label."
+  },
+  "popupThemeSystem": {
+    "message": "පද්ධතිය",
+    "description": "Use the system theme."
+  },
+  "popupThemeLight": {
+    "message": "ආලෝක",
+    "description": "Use light theme."
+  },
+  "popupThemeDark": {
+    "message": "අඳුරු",
+    "description": "Use dark theme."
+  },
+  "popupShowDetails": {
+    "message": "ප්‍රදේශ අනුව විස්තර පෙන්වන්න",
+    "description": "Setting label for the optional all-time area breakdown."
+  },
+  "popupResetCounters": {
+    "message": "ගණක නැවත සකසන්න",
+    "description": "Button label for resetting all counters."
+  },
+  "popupCopyPageLog": {
+    "message": "පිටු සටහන පිටපත් කරන්න",
+    "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "විද්‍යුත් තැපෑලෙන් ප්‍රතිචාර එවන්න",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ පිළිබඳ ප්‍රතිචාර",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "සිදු වූයේ කුමක්ද?\r\n\r\nපිටු සටහන එක් කිරීමට අවශ්‍ය නම්, පළමුව එය පරීක්ෂා කර මෙහි අලවන්න.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "මෙම පිටුවේ තවම කිසිදු Mix කාඩ්පතක් සඟවා නැත.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "වාර්තාවේ YouTube සබැඳි, කාඩ්පත්වල පෙනෙන පෙළ, පිටුවේ ව්‍යුහයේ කොටසක්, බ්‍රවුසර සහ අනුවාද විස්තර, ගණන් සහ සැකසුම් ඇතුළත් වේ. බෙදා ගැනීමට පෙර පරීක්ෂා කරන්න.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "ස්ථානය",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "සාරාංශය",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "විස්තර",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "සැකසීම්",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "මෙය සැඟවිය යුතු නොවීය",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "දෘශ්‍යමාන Mix එකක් සැඟවී නැත",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "පෙනෙන තොරතුරු එකතු කරමින්…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Mix විය හැකි කාඩ්පතක තොරතුරු පිටු සටහනේ සුරැකුණි.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "පෙනෙන කාඩ්පතේ තොරතුරු පිටු සටහනේ සුරැකුණි.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "දෘශ්‍යමාන කාඩ්පතක් සටහන් වූයේ නැත. Mix පෙනෙන තෙක් පිටුව ගෙන ගොස් නැවත උත්සාහ කරන්න.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "පිටුව පරීක්ෂා කිරීමට නොහැකි විය. YouTube නැවත පූරණය කර උත්සාහ කරන්න.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "තොරතුරු එකතු කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "YouTube පිටුව වෙනස් වී ඇත. Mix පෙනෙන තෙක් පිටුව ගෙන ගොස් නැවත උත්සාහ කරන්න.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "වාර්තාව සඳහා සලකුණු කළා",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
+  "popupCopied": {
+    "message": "පිටපත් කළා",
+    "description": "Temporary button label after copying the current page debug log."
+  },
+  "popupCopyFailed": {
+    "message": "පිටපත් කිරීමට නොහැකි විය",
+    "description": "Temporary button label when copying the current page debug log fails."
+  },
+  "popupResetConfirm": {
+    "message": "YouTube Mix Blocker ගණක සියල්ල නැවත සකසන්නද?",
+    "description": "Confirmation message before resetting counters."
+  },
+  "popupStatsUnavailable": {
+    "message": "සංඛ්‍යාලේඛන ලබා ගත නොහැක",
+    "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "අවහිර කිරීමේ සැකසීම්"
+  },
+  "blockingWhere": {
+    "message": "Mix කාඩ්පත් සඟවන්න"
+  },
+  "blockingHome": {
+    "message": "මුල් පිටුව සහ අනෙකුත් නිර්දේශ"
+  },
+  "blockingCleanLinks": {
+    "message": "තෝරාගත් වීඩියෝ Mix නොමැතිව විවෘත කරන්න"
+  },
+  "blockingCleanLinksHint": {
+    "message": "ඔබ සෘජුව විවෘත කරන Mix සබැඳිවලට ද මෙය අදාළ වේ."
+  },
+  "blockingRestoreStrict": {
+    "message": "දැඩි මාදිලියේ පෙරනිමි සැකසීම් යළි පිහිටුවන්න"
+  },
+  "blockingManaged": {
+    "message": "කළමනාකරණය කරන ස්ථාපනය"
+  },
+  "blockingLockWhenForced": {
+    "message": "අනිවාර්ය ස්ථාපනයේදී අවහිර කිරීමේ සැකසීම් අගුළු දමන්න"
+  },
+  "blockingLockHint": {
+    "message": "පරිපාලකයකු මෙම බ්‍රවුසර පැතිකඩට දිගුව අනිවාර්යයෙන් ස්ථාපනය කරන විට සැකසීම් අගුළු වැටේ."
+  },
+  "blockingPreparedHint": {
+    "message": "අගුළු දැමීමට සූදානම්. මෙම පැතිකඩට දිගුව අනිවාර්යයෙන් ස්ථාපනය කළ විට අවසන් වරට සුරැකි ඔබේ තේරීම් අගුළු වැටේ."
+  },
+  "blockingLockedHint": {
+    "message": "අවහිර කිරීමේ සැකසීම් අගුළු දමා ඇත. බ්‍රවුසර පරිපාලකට ප්‍රතිපත්තියක් මඟින් ඒවා වෙනස් කළ හැකිය."
+  },
+  "blockingForceInstalledHint": {
+    "message": "දිගුව අනිවාර්යයෙන් ස්ථාපනය කර ඇත. බ්‍රවුසර පරිපාලකට ප්‍රතිපත්තියක් මඟින් මෙම සැකසීම් අගුළු දැමිය හැකිය."
+  },
+  "blockingExportPolicy": {
+    "message": "අවහිර කිරීමේ ප්‍රතිපත්තිය නිර්යාත කරන්න"
+  },
+  "blockingExportHint": {
+    "message": "ක්‍රියාත්මක නීති බාගන්න. පරිපාලකට ඒවා වෙනත් පැතිකඩක හෝ උපාංගයක අගුළු දැමූ සැකසීම් ලෙස යෙදිය හැකිය."
+  },
+  "blockingLoadError": {
+    "message": "අවහිර කිරීමේ සැකසීම් පූරණය කළ නොහැකි විය. මෙම පිටුව නැවත විවෘත කරන්න."
+  },
+  "blockingSaveError": {
+    "message": "වෙනස සුරැකීමට නොහැකි විය. නැවත උත්සාහ කරන්න."
+  },
+  "blockingModeStrict": {
+    "message": "දැඩි"
+  },
+  "blockingModeCustom": {
+    "message": "අභිරුචි"
+  },
+  "blockingModeLocked": {
+    "message": "අගුළු දමා ඇත"
+  },
+  "blockingPause": {
+    "message": "මිනිත්තු 15කට නවත්වන්න"
+  },
+  "blockingResume": {
+    "message": "දැන් නැවත අරඹන්න"
+  },
+  "blockingPausedUntil": {
+    "message": "අවහිර කිරීම $TIME$ දක්වා විරාම ගන්වා ඇත",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "අවහිර කිරීම විරාම ගන්වා ඇත. නැවත ඇරඹූ විට වෙනස්කම් ක්‍රියාත්මක වේ."
+  },
+  "popupOpenVideo": {
+    "message": "වීඩියෝව විවෘත කරන්න"
+  },
+  "popupPreviouslyHidden": {
+    "message": "කලින් සැඟවූ Mix කාඩ්පත්"
+  },
+  "blockingPresets": {
+    "message": "අවහිර කිරීමේ මාදිලි"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "සබැඳි පමණක් පිරිසිදු කරන්න"
+  },
+  "blockingModeLinksOnly": {
+    "message": "සබැඳි පමණි"
+  },
+  "playbackHeading": {
+    "message": "ධාවනය"
+  },
+  "playbackAutoplayOff": {
+    "message": "YouTube ස්වයංක්‍රීය ධාවනය අක්‍රියව තබන්න"
+  },
+  "playbackAutoplayHint": {
+    "message": "තනි වීඩියෝ සඳහා YouTube ස්විචය භාවිත කරයි. මෙම විකල්පය අක්‍රිය කළ පසු YouTube හි ස්වයංක්‍රීය ධාවනය යළි සක්‍රිය කළ හැකිය."
+  },
+  "browsingImagesHeading": {
+    "message": "බ්‍රවුස් කරන විට රූප"
+  },
+  "browsingImagesShow": {
+    "message": "පෙන්වන්න"
+  },
+  "browsingImagesBlur": {
+    "message": "බොඳ කරන්න"
+  },
+  "browsingImagesHide": {
+    "message": "සඟවන්න"
+  },
+  "browsingImagesHint": {
+    "message": "වීඩියෝ සිඟිති රූ, පෙරදසුන් සහ YouTube ක්‍රීඩා රූප සඳහා අදාළ වේ."
+  },
+  "blockingPauseManual": {
+    "message": "විරාම ගන්වන්න"
+  },
+  "blockingPauseManualLabel": {
+    "message": "ඔබ නැවත අරඹන තෙක් අවහිර කිරීම විරාම ගන්වන්න"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "තවත් විරාම විකල්ප"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "ඔබ නැවත අරඹන තෙක් අවහිර කිරීම විරාම ගන්වා ඇත"
+  },
+  "blockingPlaylistCards": {
+    "message": "ධාවන ලැයිස්තු කාඩ්පත් ද සඟවන්න"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "මුල් පිටුව, සෙවීම සහ පැති තීරුව සඳහා ඉහත තේරීම් භාවිත කරයි."
+  }
+}

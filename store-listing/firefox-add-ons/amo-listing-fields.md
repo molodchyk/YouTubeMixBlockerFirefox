@@ -143,59 +143,7 @@ Full privacy policy:
 https://github.com/molodchyk/YouTubeMixBlockerFirefox/blob/main/PRIVACY.md
 ```
 
-Notes to Reviewer:
-
-```text
-YouTube Mix Blocker only runs on https://www.youtube.com/.
-
-It removes YouTube Mix cards from YouTube home recommendations, search results, watch-page sidebar recommendations, and the end-of-video player wall. It also removes Mix playlist parameters from YouTube watch URLs so videos open as normal watch links.
-
-The extension uses the storage permission only for local settings and optional counters shown in the popup. The activeTab permission is used by the popup to read the current tab id for the current-page counter. The YouTube host permission is needed so the content script can run on YouTube pages.
-
-The extension does not collect, transmit, sell, or share personal data or browsing data. It has no analytics, tracking, or remote code. During normal use it does not make external server calls. The Firefox manifest declares data_collection_permissions.required as none.
-
-If the extension is uninstalled, Firefox may open the optional feedback page at https://molodchyk.com/youtube-mix-blocker/uninstall/ with source=firefox, extension version, and browser UI language query parameters. No browsing history, settings, counters, blocked Mix details, or page URLs are sent to that feedback page.
-
-Suggested review checks:
-
-Install the submitted package temporarily in Firefox. Open YouTube home, search results, or a watch page that has YouTube Mix recommendations. Mix cards with URLs containing list=RD should be removed while normal video cards remain. On a watch page, let the video reach the end screen and confirm Mix suggestions in the player wall are hidden. Open a Mix watch URL such as https://www.youtube.com/watch?v=VIDEO_ID&list=RD...&start_radio=1 and confirm it is cleaned to a normal watch URL without list or start_radio. Open the extension popup on YouTube and confirm the current-page counters, all-time totals, area breakdown, settings, and local page log copy action render. Open the popup on a non-YouTube page and confirm the current-page counter panel is hidden while all-time totals and settings remain visible.
-
-Build instructions:
-
-Install dependencies with npm install, then run npm run package. The Firefox package is generated at artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip. If AMO requests source code, upload artifacts/source/youtube-mix-blocker-firefox-1.5.2.1-source.zip.
-```
-
-## What's New
-
-Version:
-
-```text
-1.5.2.1
-```
-
-Release notes:
-
-```text
-- Hides the current-page counter panel when the popup is opened on non-YouTube tabs, because page-specific Mix blocking only applies to supported YouTube pages.
-```
-
-## Upload Package
-
-```text
-artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip
-```
-
-Upload source code:
-
-```text
-artifacts/source/youtube-mix-blocker-firefox-1.5.2.1-source.zip
-```
-
-GitHub release:
-
-```text
-https://github.com/molodchyk/YouTubeMixBlockerFirefox/releases/tag/v1.5.2.1
-```
+For release notes, reviewer notes, and upload paths, see [AMO submission](../../docs/amo-submission.md).
 
 ## Additional Details
 
@@ -243,7 +191,7 @@ YouTube Mix Blocker is open source and intentionally minimal. It only runs on Yo
 
 The extension sets an optional uninstall feedback URL with source=firefox, extension version, and browser UI language query parameters so uninstall feedback can be distinguished from the Chrome build.
 
-The Firefox build uses scripts/build-content.mjs to combine readable source files from src/content/ into dist/content.js, apply Firefox-specific compatibility adjustments, and copy Firefox runtime locales from src/_locales/. The generated JavaScript is not minified or obfuscated.
+The Firefox build uses scripts/build-content.mjs to bundle readable source with esbuild and copy the runtime locales from src/_locales/. The generated JavaScript is readable and unminified.
 ```
 
 UUID:
@@ -271,28 +219,7 @@ Yes
 Reason:
 
 ```text
-The extension does not use minification or obfuscation, but it does use scripts/build-content.mjs to generate the submitted Firefox build. That script combines the readable source files in src/content/ into dist/content.js, applies Firefox-specific compatibility adjustments, and copies static files such as the manifest, popup, icons, background script, and Firefox runtime locale files from src/_locales/ into dist.
+The build produces readable, unminified JavaScript bundles and generates the Firefox manifest.
 ```
 
-Source code / build instructions to provide if AMO asks:
-
-```text
-The source code is available at https://github.com/molodchyk/YouTubeMixBlockerFirefox.
-
-To reproduce the Firefox package:
-
-Use Node.js v24.16.0 and npm 10.5.0.
-
-Install Node.js from https://nodejs.org/.
-
-From the repository root, run:
-
-npm install
-npm run package
-
-This generates artifacts/youtube-mix-blocker-firefox-1.5.2.1.zip and artifacts/source/youtube-mix-blocker-firefox-1.5.2.1-source.zip from the source tree.
-
-The relevant build script is scripts/build-content.mjs. The generated JavaScript is readable and not minified or obfuscated.
-
-The source package includes AMO_SOURCE_README.md with the same build instructions.
-```
+The reviewer source ZIP includes [build instructions](../../AMO_SOURCE_README.md).

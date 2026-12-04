@@ -2,7 +2,7 @@
 
 YouTube Mix Blocker does not collect, transmit, sell, or share personal data or browsing data.
 
-The extension runs only on YouTube pages. It detects and removes YouTube Mix recommendations and cleans YouTube Mix watch URLs locally in the user's browser.
+The extension runs on `www.youtube.com`. It processes Mix recommendations, watch links, and optional browsing-image and autoplay controls locally in the user's browser.
 
 ## Permissions
 
@@ -14,7 +14,7 @@ The extension runs only on YouTube pages. It detects and removes YouTube Mix rec
 
 Settings and counters are stored in local browser extension storage. Current-tab blocking details, such as the blocked Mix list ID, video ID, YouTube page title, and YouTube URL, may be kept in browser-managed session extension storage so the popup can show what was hidden on the current page.
 
-This data stays on the user's device and is used only to provide the extension's features. The popup copies a current-page debug log to the clipboard only when the user clicks the copy button.
+This data stays on the user's device and is used only to provide the extension's features. The popup lets the user copy a current-page report to the clipboard. The Gmail and Outlook links open a feedback template. The user can choose what to include and whether to send it.
 
 ## Uninstall Feedback
 

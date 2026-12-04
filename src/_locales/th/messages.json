@@ -5,7 +5,11 @@
   },
   "appDescription": {
     "message": "บล็อก YouTube Mixes และล้าง URL การดูของ Mix",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "th",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
@@ -28,16 +32,20 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "การ์ด Mix ที่บล็อก",
+    "message": "การ์ด Mix ที่ซ่อน",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "URL Mix ที่ล้างแล้ว",
     "description": "Cleaned Mix URL counter label."
   },
+  "popupCleanedWatchLink": {
+    "message": "นำ Mix ออกจากลิงก์วิดีโอแล้ว",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
   "popupThisPage": {
     "message": "รายการ Mix ที่ซ่อน",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "การ์ด Mix ที่ซ่อน",
@@ -89,15 +97,96 @@
   },
   "popupShowDetails": {
     "message": "แสดงรายละเอียดตามพื้นที่",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "รีเซ็ตตัวนับ",
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "คัดลอกบันทึกหน้า",
+    "message": "คัดลอกบันทึกของหน้า",
     "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "ส่งความคิดเห็นทางอีเมล",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "ความคิดเห็นเกี่ยวกับ $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "เกิดอะไรขึ้น\r\n\r\nหากต้องการแนบบันทึกของหน้า โปรดตรวจสอบก่อนแล้วจึงวางที่นี่\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "ยังไม่ได้ซ่อนการ์ดมิกซ์ในหน้านี้",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "รายงานมีลิงก์ YouTube ข้อความที่เห็นบนการ์ด โครงสร้างหน้าบางส่วน ข้อมูลเบราว์เซอร์และเวอร์ชัน ตัวนับ และการตั้งค่า โปรดตรวจสอบก่อนแชร์",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "ตำแหน่ง",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "สรุป",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "รายละเอียด",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "การตั้งค่า",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "การ์ดนี้ควรยังแสดงอยู่",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "มิกซ์ที่เห็นไม่ถูกซ่อน",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "กำลังบันทึกข้อมูลที่เห็น…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "เพิ่มข้อมูลของรายการที่อาจเป็นมิกซ์ลงในบันทึกของหน้าแล้ว",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "เพิ่มข้อมูลของการ์ดที่เห็นลงในบันทึกของหน้าแล้ว",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "ไม่ได้บันทึกการ์ดที่เห็น เลื่อนไปให้เห็นมิกซ์แล้วลองอีกครั้ง",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "ตรวจสอบหน้าไม่ได้ โหลด YouTube ใหม่แล้วลองอีกครั้ง",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "บันทึกข้อมูลไม่ได้ ลองอีกครั้ง",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "หน้า YouTube เปลี่ยนไป เลื่อนไปให้เห็นมิกซ์แล้วลองอีกครั้ง",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "ทำเครื่องหมายเพื่อรายงานแล้ว",
+    "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
     "message": "คัดลอกแล้ว",
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "ไม่มีสถิติ",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "การตั้งค่าการบล็อก"
+  },
+  "blockingWhere": {
+    "message": "ซ่อนการ์ดมิกซ์"
+  },
+  "blockingHome": {
+    "message": "หน้าแรกและคำแนะนำอื่น ๆ"
+  },
+  "blockingCleanLinks": {
+    "message": "เปิดวิดีโอที่เลือกโดยไม่เปิดมิกซ์"
+  },
+  "blockingCleanLinksHint": {
+    "message": "มีผลกับลิงก์มิกซ์ที่คุณเปิดโดยตรงด้วย"
+  },
+  "blockingRestoreStrict": {
+    "message": "คืนค่าเริ่มต้นของโหมดเข้มงวด"
+  },
+  "blockingManaged": {
+    "message": "การติดตั้งที่มีการจัดการ"
+  },
+  "blockingLockWhenForced": {
+    "message": "ล็อกการตั้งค่าการบล็อกเมื่อบังคับติดตั้ง"
+  },
+  "blockingLockHint": {
+    "message": "การล็อกจะทำงานเมื่อผู้ดูแลระบบบังคับติดตั้งส่วนขยายในโปรไฟล์เบราว์เซอร์นี้"
+  },
+  "blockingPreparedHint": {
+    "message": "พร้อมล็อก การตั้งค่าล่าสุดที่บันทึกไว้จะถูกล็อกเมื่อมีการบังคับติดตั้งส่วนขยายในโปรไฟล์นี้"
+  },
+  "blockingLockedHint": {
+    "message": "การตั้งค่าการบล็อกถูกล็อกแล้ว ผู้ดูแลเบราว์เซอร์สามารถเปลี่ยนผ่านนโยบายได้"
+  },
+  "blockingForceInstalledHint": {
+    "message": "ส่วนขยายนี้ติดตั้งแบบบังคับ ผู้ดูแลเบราว์เซอร์ใช้นโยบายเพื่อล็อกการตั้งค่าเหล่านี้ได้"
+  },
+  "blockingExportPolicy": {
+    "message": "ส่งออกนโยบายการบล็อก"
+  },
+  "blockingExportHint": {
+    "message": "ดาวน์โหลดกฎที่ใช้อยู่เพื่อให้ผู้ดูแลใช้เป็นการตั้งค่าแบบล็อกในโปรไฟล์หรืออุปกรณ์อื่น"
+  },
+  "blockingLoadError": {
+    "message": "โหลดการตั้งค่าการบล็อกไม่ได้ ลองเปิดหน้านี้อีกครั้ง"
+  },
+  "blockingSaveError": {
+    "message": "บันทึกการเปลี่ยนแปลงไม่ได้ ลองอีกครั้ง"
+  },
+  "blockingModeStrict": {
+    "message": "เข้มงวด"
+  },
+  "blockingModeCustom": {
+    "message": "กำหนดเอง"
+  },
+  "blockingModeLocked": {
+    "message": "ล็อกแล้ว"
+  },
+  "blockingPause": {
+    "message": "พัก 15 นาที"
+  },
+  "blockingResume": {
+    "message": "เปิดใช้งานอีกครั้ง"
+  },
+  "blockingPausedUntil": {
+    "message": "พักการบล็อกจนถึง $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "กำลังพักการบล็อก การเปลี่ยนแปลงจะมีผลเมื่อเปิดการบล็อกอีกครั้ง"
+  },
+  "popupOpenVideo": {
+    "message": "เปิดวิดีโอ"
+  },
+  "popupPreviouslyHidden": {
+    "message": "การ์ดมิกซ์ที่ซ่อนไว้ก่อนหน้านี้"
+  },
+  "blockingPresets": {
+    "message": "โหมดการบล็อกที่ตั้งไว้"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "ล้างเฉพาะลิงก์"
+  },
+  "blockingModeLinksOnly": {
+    "message": "เฉพาะลิงก์"
+  },
+  "playbackHeading": {
+    "message": "การเล่นวิดีโอ"
+  },
+  "playbackAutoplayOff": {
+    "message": "ปิดการเล่นอัตโนมัติของ YouTube ไว้"
+  },
+  "playbackAutoplayHint": {
+    "message": "ใช้สวิตช์ของ YouTube บนวิดีโอเดี่ยว เมื่อปิดตัวเลือกนี้แล้ว คุณสามารถเปิดการเล่นอัตโนมัติใน YouTube ได้อีกครั้ง"
+  },
+  "browsingImagesHeading": {
+    "message": "รูปภาพระหว่างเรียกดู"
+  },
+  "browsingImagesShow": {
+    "message": "แสดง"
+  },
+  "browsingImagesBlur": {
+    "message": "เบลอ"
+  },
+  "browsingImagesHide": {
+    "message": "ซ่อน"
+  },
+  "browsingImagesHint": {
+    "message": "ใช้กับภาพขนาดย่อของวิดีโอ ตัวอย่างระหว่างเรียกดู และภาพเกม YouTube"
+  },
+  "blockingPauseManual": {
+    "message": "พัก"
+  },
+  "blockingPauseManualLabel": {
+    "message": "พักการบล็อกจนกว่าคุณจะเปิดใช้งานอีกครั้ง"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "ตัวเลือกการพักเพิ่มเติม"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "พักการบล็อกอยู่จนกว่าคุณจะเปิดใช้งานอีกครั้ง"
+  },
+  "blockingPlaylistCards": {
+    "message": "ซ่อนการ์ดเพลย์ลิสต์ด้วย"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "ใช้การตั้งค่าหน้าแรก การค้นหา และแถบด้านข้างด้านบน"
   }
 }

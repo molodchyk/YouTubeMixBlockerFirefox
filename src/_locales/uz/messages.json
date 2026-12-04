@@ -1,0 +1,338 @@
+{
+  "appName": {
+    "message": "YouTube Mix Blocker",
+    "description": "Extension name."
+  },
+  "appDescription": {
+    "message": "YouTube Mixlarni bloklaydi va Mix tomosha URLlarini tozalaydi.",
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "uz",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
+  "popupTitle": {
+    "message": "YouTube Mix Blocker",
+    "description": "Popup heading."
+  },
+  "popupStatus": {
+    "message": "Jim faol",
+    "description": "Popup status text."
+  },
+  "popupCurrentPage": {
+    "message": "Joriy sahifa",
+    "description": "Current page section heading."
+  },
+  "popupAllTime": {
+    "message": "Jami",
+    "description": "All-time counter section heading."
+  },
+  "popupAllTimeByArea": {
+    "message": "Jami, hudud bo‘yicha",
+    "description": "All-time surface breakdown section heading."
+  },
+  "popupMixCardsBlocked": {
+    "message": "Yashirilgan Mix kartalari",
+    "description": "Total blocked Mix card counter label."
+  },
+  "popupMixUrlsCleaned": {
+    "message": "Tozalangan Mix URLlari",
+    "description": "Cleaned Mix URL counter label."
+  },
+  "popupCleanedWatchLink": {
+    "message": "Video havolasidan Mix olib tashlandi",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
+  "popupThisPage": {
+    "message": "Yashirilgan Mix roʻyxatlari",
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupBlockedPlacements": {
+    "message": "Yashirilgan Mix kartalari",
+    "description": "Counts every Mix card hidden on the current page, including repeat appearances of the same Mix list."
+  },
+  "popupPageEvidence": {
+    "message": "Bu sahifada yashirilgan",
+    "description": "Expandable current page evidence section label."
+  },
+  "popupUniqueMixLists": {
+    "message": "Yashirilgan Mix roʻyxatlari",
+    "description": "Short label for distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupRecommendations": {
+    "message": "Tavsiyalar",
+    "description": "Recommendations counter label."
+  },
+  "popupSearchResults": {
+    "message": "Qidiruv natijalari",
+    "description": "Search results counter label."
+  },
+  "popupWatchSidebar": {
+    "message": "Tomosha yon paneli",
+    "description": "Watch page sidebar counter label."
+  },
+  "popupEndScreen": {
+    "message": "Yakuniy ekran",
+    "description": "End-of-video player suggestions counter label."
+  },
+  "popupShowBadge": {
+    "message": "Bu sahifa uchun belgi hisoblagichini ko‘rsatish",
+    "description": "Setting label for optional badge counter."
+  },
+  "popupTheme": {
+    "message": "Mavzu",
+    "description": "Theme setting label."
+  },
+  "popupThemeSystem": {
+    "message": "Tizim",
+    "description": "Use the system theme."
+  },
+  "popupThemeLight": {
+    "message": "Yorug‘",
+    "description": "Use light theme."
+  },
+  "popupThemeDark": {
+    "message": "Qorong‘i",
+    "description": "Use dark theme."
+  },
+  "popupShowDetails": {
+    "message": "Hudud bo‘yicha taqsimotni ko‘rsatish",
+    "description": "Setting label for the optional all-time area breakdown."
+  },
+  "popupResetCounters": {
+    "message": "Hisoblagichlarni tiklash",
+    "description": "Button label for resetting all counters."
+  },
+  "popupCopyPageLog": {
+    "message": "Sahifa jurnalidan nusxa olish",
+    "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "Email orqali fikr yuborish",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ haqida fikr-mulohaza",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "Nima yuz berdi?\r\n\r\nSahifa jurnalini qo‘shmoqchi bo‘lsangiz, avval uni ko‘rib chiqing va shu yerga joylang.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "Bu sahifada hali hech qanday Mix kartasi yashirilmagan.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "Hisobotda YouTube havolalari, kartalarning ko‘rinadigan matni, sahifa tuzilishining bir qismi, brauzer va versiya tafsilotlari, hisoblagichlar va sozlamalar bor. Ulashishdan oldin ko‘rib chiqing.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "joy",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Xulosa",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Taqsimot",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Sozlamalar",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "Bu kartani yashirmaslik kerak edi",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "Ko‘rinib turgan Mix yashirilmadi",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Ko‘rinadigan ma’lumotlar yig‘ilmoqda…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Sahifa jurnaliga ehtimoliy Mix haqida ma’lumot yozildi.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "Sahifa jurnaliga ko‘rinadigan karta haqidagi ma’lumot yozildi.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "Ko‘rinadigan karta qayd etilmadi. Mix ko‘ringuncha sahifani aylantiring va qayta urinib ko‘ring.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "Sahifani tekshirib bo‘lmadi. YouTube’ni qayta yuklang va yana urinib ko‘ring.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "Ma’lumotlarni yig‘ib bo‘lmadi. Qayta urinib ko‘ring.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "YouTube sahifasi o‘zgardi. Mix ko‘ringuncha sahifani aylantiring va qayta urinib ko‘ring.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Hisobot uchun belgilandi",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
+  "popupCopied": {
+    "message": "Nusxa olindi",
+    "description": "Temporary button label after copying the current page debug log."
+  },
+  "popupCopyFailed": {
+    "message": "Nusxa olib bo‘lmadi",
+    "description": "Temporary button label when copying the current page debug log fails."
+  },
+  "popupResetConfirm": {
+    "message": "Barcha YouTube Mix Blocker hisoblagichlari tiklansinmi?",
+    "description": "Confirmation message before resetting counters."
+  },
+  "popupStatsUnavailable": {
+    "message": "Statistika mavjud emas",
+    "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "Bloklash sozlamalari"
+  },
+  "blockingWhere": {
+    "message": "Mix kartalarini yashirish"
+  },
+  "blockingHome": {
+    "message": "Bosh sahifa va boshqa tavsiyalar"
+  },
+  "blockingCleanLinks": {
+    "message": "Tanlangan videolarni Mixsiz ochish"
+  },
+  "blockingCleanLinksHint": {
+    "message": "Bu bevosita ochiladigan Mix havolalariga ham tegishli."
+  },
+  "blockingRestoreStrict": {
+    "message": "Qat’iy rejimning boshlang‘ich sozlamalarini tiklash"
+  },
+  "blockingManaged": {
+    "message": "Boshqariladigan o‘rnatish"
+  },
+  "blockingLockWhenForced": {
+    "message": "Majburiy o‘rnatilganda bloklash sozlamalarini qulflash"
+  },
+  "blockingLockHint": {
+    "message": "Administrator kengaytmani ushbu brauzer profiliga majburan o‘rnatganda sozlamalar qulflanadi."
+  },
+  "blockingPreparedHint": {
+    "message": "Qulflashga tayyor. Kengaytma bu profilga majburan o‘rnatilganda so‘nggi saqlangan tanlovlar qulflanadi."
+  },
+  "blockingLockedHint": {
+    "message": "Bloklash sozlamalari qulflangan. Brauzer administratori ularni siyosat orqali o‘zgartirishi mumkin."
+  },
+  "blockingForceInstalledHint": {
+    "message": "Kengaytma majburan o‘rnatilgan. Brauzer administratori sozlamalarni siyosat orqali qulflashi mumkin."
+  },
+  "blockingExportPolicy": {
+    "message": "Bloklash siyosatini eksport qilish"
+  },
+  "blockingExportHint": {
+    "message": "Faol qoidalarni yuklab oling. Administrator ularni boshqa profil yoki qurilmada qulflangan sozlamalar sifatida qo‘llashi mumkin."
+  },
+  "blockingLoadError": {
+    "message": "Bloklash sozlamalari yuklanmadi. Sahifani qayta oching."
+  },
+  "blockingSaveError": {
+    "message": "O‘zgarish saqlanmadi. Qayta urinib ko‘ring."
+  },
+  "blockingModeStrict": {
+    "message": "Qat’iy"
+  },
+  "blockingModeCustom": {
+    "message": "Moslangan"
+  },
+  "blockingModeLocked": {
+    "message": "Qulflangan"
+  },
+  "blockingPause": {
+    "message": "15 daqiqaga to‘xtatish"
+  },
+  "blockingResume": {
+    "message": "Hozir davom ettirish"
+  },
+  "blockingPausedUntil": {
+    "message": "Bloklash $TIME$ gacha to‘xtatildi",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "Bloklash vaqtincha to‘xtatilgan. O‘zgarishlar bloklash davom etganda qo‘llanadi."
+  },
+  "popupOpenVideo": {
+    "message": "Videoni ochish"
+  },
+  "popupPreviouslyHidden": {
+    "message": "Avval yashirilgan Mix kartalari"
+  },
+  "blockingPresets": {
+    "message": "Bloklash rejimlari"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Faqat havolalarni tozalash"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Faqat havolalar"
+  },
+  "playbackHeading": {
+    "message": "Ijro"
+  },
+  "playbackAutoplayOff": {
+    "message": "YouTube avtomatik ijrosini o‘chirilgan holda saqlash"
+  },
+  "playbackAutoplayHint": {
+    "message": "Alohida videolarda YouTube tugmasidan foydalanadi. Bu sozlamani o‘chirganingizdan so‘ng avtomatik ijroni YouTube’da qayta yoqishingiz mumkin."
+  },
+  "browsingImagesHeading": {
+    "message": "Ko‘rish paytidagi rasmlar"
+  },
+  "browsingImagesShow": {
+    "message": "Ko‘rsatish"
+  },
+  "browsingImagesBlur": {
+    "message": "Xiralashtirish"
+  },
+  "browsingImagesHide": {
+    "message": "Yashirish"
+  },
+  "browsingImagesHint": {
+    "message": "Video eskizlari, ko‘rishdagi prevyular va YouTube o‘yinlari rasmlariga tatbiq etiladi."
+  },
+  "blockingPauseManual": {
+    "message": "To‘xtatish"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Qo‘lda davom ettirilguncha bloklashni to‘xtatish"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "To‘xtatishning boshqa variantlari"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Bloklash qo‘lda davom ettirilguncha to‘xtatilgan"
+  },
+  "blockingPlaylistCards": {
+    "message": "Pleylist kartalarini ham yashirish"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Bosh sahifa, qidiruv va yon panel uchun yuqoridagi tanlovlarni qo‘llaydi."
+  }
+}

@@ -5,7 +5,11 @@
   },
   "appDescription": {
     "message": "Letiltja a YouTube-mixeket, és megtisztítja a Mix megtekintési URL-jeit.",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "hu",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
@@ -28,16 +32,20 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "Mix kártyák blokkolva",
+    "message": "Elrejtett Mix-kártyák",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "Keverési URL-ek megtisztítva",
     "description": "Cleaned Mix URL counter label."
   },
+  "popupCleanedWatchLink": {
+    "message": "A Mix eltávolítva a videólinkből",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
   "popupThisPage": {
     "message": "Elrejtett Mix-listák",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "Elrejtett Mix-kártyák",
@@ -60,7 +68,7 @@
     "description": "Search results counter label."
   },
   "popupWatchSidebar": {
-    "message": "Megtekintési oldalsáv",
+    "message": "Videó melletti sáv",
     "description": "Watch page sidebar counter label."
   },
   "popupEndScreen": {
@@ -89,7 +97,7 @@
   },
   "popupShowDetails": {
     "message": "Területi bontás megjelenítése",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "Számlálók nullázása",
@@ -99,12 +107,93 @@
     "message": "Oldalnapló másolása",
     "description": "Button label for copying the current page debug log."
   },
+  "popupEmailFeedback": {
+    "message": "Visszajelzés küldése e-mailben",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "Visszajelzés a(z) $PRODUCT$ bővítményről",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "Mi történt?\r\n\r\nHa mellékelni szeretnéd az oldalnaplót, előbb nézd át, majd illeszd be ide.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "Ezen az oldalon még egyetlen Mix-kártya sincs elrejtve.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "A jelentés YouTube-linkeket, látható kártyaszöveget, az oldal szerkezetének egy részét, böngésző- és verzióadatokat, számlálókat és beállításokat tartalmaz. Megosztás előtt nézd át.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "hely",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Összegzés",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Bontás",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Beállítások",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "Ezt nem kellett volna elrejteni",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "Egy látható Mix kimaradt",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Látható adatok gyűjtése…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Az oldalnaplóba került egy valószínű Mix adata.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "A látható kártya adatai bekerültek az oldalnaplóba.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "Nem sikerült látható kártyát rögzíteni. Görgess a Mixhez, és próbáld újra.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "Az oldal nem volt vizsgálható. Töltsd újra a YouTube-ot, és próbáld újra.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "Az adatgyűjtés sikertelen. Próbáld újra.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "A YouTube-oldal megváltozott. Görgess a Mixhez, és próbáld újra.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Jelentéshez megjelölve",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
   "popupCopied": {
     "message": "Másolva",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "A másolás sikertelen",
+    "message": "Sikertelen másolás",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "A statisztika nem érhető el",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "Letiltási beállítások"
+  },
+  "blockingWhere": {
+    "message": "Mix-kártyák elrejtése"
+  },
+  "blockingHome": {
+    "message": "Kezdőlap és egyéb ajánlások"
+  },
+  "blockingCleanLinks": {
+    "message": "A kiválasztott videók megnyitása Mix nélkül"
+  },
+  "blockingCleanLinksHint": {
+    "message": "A közvetlenül megnyitott Mix-linkekre is vonatkozik."
+  },
+  "blockingRestoreStrict": {
+    "message": "Szigorú alapbeállítások visszaállítása"
+  },
+  "blockingManaged": {
+    "message": "Felügyelt telepítés"
+  },
+  "blockingLockWhenForced": {
+    "message": "A letiltási beállítások zárolása kényszerített telepítéskor"
+  },
+  "blockingLockHint": {
+    "message": "A beállítások akkor zárolódnak, ha egy rendszergazda kényszerítetten telepíti a bővítményt ebbe a böngészőprofilba."
+  },
+  "blockingPreparedHint": {
+    "message": "Zárolásra kész. A legutóbb mentett beállításaid zárolódnak, amikor a bővítményt ebbe a profilba kényszerítetten telepítik."
+  },
+  "blockingLockedHint": {
+    "message": "A letiltási beállítások zárolva vannak. A böngésző rendszergazdája házirenddel módosíthatja őket."
+  },
+  "blockingForceInstalledHint": {
+    "message": "A bővítmény kényszerített telepítésű. A böngésző rendszergazdája házirenddel zárolhatja a beállításokat."
+  },
+  "blockingExportPolicy": {
+    "message": "Letiltási házirend exportálása"
+  },
+  "blockingExportHint": {
+    "message": "Töltsd le az aktív szabályokat, hogy egy rendszergazda zárolt beállításként alkalmazhassa őket egy másik profilban vagy eszközön."
+  },
+  "blockingLoadError": {
+    "message": "Nem sikerült betölteni a letiltási beállításokat. Nyisd meg újra ezt az oldalt."
+  },
+  "blockingSaveError": {
+    "message": "A módosítást nem sikerült menteni. Próbáld újra."
+  },
+  "blockingModeStrict": {
+    "message": "Szigorú"
+  },
+  "blockingModeCustom": {
+    "message": "Egyéni"
+  },
+  "blockingModeLocked": {
+    "message": "Zárolt"
+  },
+  "blockingPause": {
+    "message": "Szünet 15 percre"
+  },
+  "blockingResume": {
+    "message": "Folytatás most"
+  },
+  "blockingPausedUntil": {
+    "message": "A letiltás szünetel eddig: $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "A letiltás szünetel. A módosítások a folytatáskor lépnek életbe."
+  },
+  "popupOpenVideo": {
+    "message": "Videó megnyitása"
+  },
+  "popupPreviouslyHidden": {
+    "message": "Korábban elrejtett Mix-kártyák"
+  },
+  "blockingPresets": {
+    "message": "Letiltási módok"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Csak a linkek tisztítása"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Csak linkek"
+  },
+  "playbackHeading": {
+    "message": "Lejátszás"
+  },
+  "playbackAutoplayOff": {
+    "message": "A YouTube automatikus lejátszásának kikapcsolva tartása"
+  },
+  "playbackAutoplayHint": {
+    "message": "Az önálló videóknál a YouTube kapcsolóját használja. Az opció kikapcsolása után újra bekapcsolhatod az automatikus lejátszást a YouTube-on."
+  },
+  "browsingImagesHeading": {
+    "message": "Képek böngészés közben"
+  },
+  "browsingImagesShow": {
+    "message": "Megjelenítés"
+  },
+  "browsingImagesBlur": {
+    "message": "Elhomályosítás"
+  },
+  "browsingImagesHide": {
+    "message": "Elrejtés"
+  },
+  "browsingImagesHint": {
+    "message": "A videók bélyegképeire, a böngészés előnézeteire és a YouTube-játékok képeire vonatkozik."
+  },
+  "blockingPauseManual": {
+    "message": "Szüneteltetés"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Letiltás szüneteltetése a kézi folytatásig"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "További szüneteltetési lehetőségek"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "A letiltás a kézi folytatásig szünetel"
+  },
+  "blockingPlaylistCards": {
+    "message": "Lejátszásilista-kártyák elrejtése is"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "A kezdőlap, a keresés és az oldalsáv fenti beállításait használja."
   }
 }

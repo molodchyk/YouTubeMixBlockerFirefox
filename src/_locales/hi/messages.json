@@ -5,7 +5,11 @@
   },
   "appDescription": {
     "message": "YouTube Mixes को ब्लॉक करता है और Mix watch URL साफ करता है।",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "hi",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
@@ -28,16 +32,20 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "ब्लॉक किए गए Mix कार्ड",
+    "message": "छिपाए गए Mix कार्ड",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "साफ किए गए Mix URL",
     "description": "Cleaned Mix URL counter label."
   },
+  "popupCleanedWatchLink": {
+    "message": "वीडियो लिंक से Mix हटा दिया गया",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
   "popupThisPage": {
     "message": "छिपाई गई Mix सूचियां",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "छिपाए गए Mix कार्ड",
@@ -89,22 +97,103 @@
   },
   "popupShowDetails": {
     "message": "क्षेत्र के अनुसार विवरण दिखाएं",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "काउंटर रीसेट करें",
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "पेज लॉग कॉपी करें",
+    "message": "पेज का लॉग कॉपी करें",
     "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "ईमेल से सुझाव भेजें",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ के बारे में सुझाव",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "क्या हुआ?\r\n\r\nअगर आप पेज का लॉग शामिल करना चाहते हैं, तो पहले उसे जाँचें और फिर यहाँ पेस्ट करें।\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "इस पेज पर अभी तक कोई Mix कार्ड नहीं छिपाया गया है।",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "रिपोर्ट में YouTube लिंक, कार्ड पर दिखने वाला टेक्स्ट, पेज की संरचना का एक हिस्सा, ब्राउज़र और वर्शन की जानकारी, गिनती और सेटिंग शामिल हैं। शेयर करने से पहले देख लें।",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "जगह",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "सारांश",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "विवरण",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "सेटिंग्स",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "इसे नहीं छिपाना चाहिए था",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "एक दिख रहा Mix छिपाया नहीं गया",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "दिख रही जानकारी इकट्ठी की जा रही है…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "संभावित Mix की जानकारी पेज के लॉग में दर्ज की गई।",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "दिख रहे कार्ड की जानकारी पेज के लॉग में दर्ज की गई।",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "दिख रहा कोई कार्ड दर्ज नहीं हुआ। स्क्रोल करके Mix को सामने लाएँ और फिर कोशिश करें।",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "पेज की जाँच नहीं हो सकी। YouTube को रीफ़्रेश करके फिर कोशिश करें।",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "जानकारी दर्ज नहीं हो सकी। फिर कोशिश करें।",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "YouTube का पेज बदल गया है। Mix को सामने लाएँ और फिर कोशिश करें।",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "रिपोर्ट के लिए चिह्नित",
+    "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
     "message": "कॉपी किया गया",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "कॉपी विफल रही",
+    "message": "कॉपी नहीं हो सका",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "आंकड़े उपलब्ध नहीं",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "ब्लॉक करने की सेटिंग्स"
+  },
+  "blockingWhere": {
+    "message": "Mix कार्ड छिपाएँ"
+  },
+  "blockingHome": {
+    "message": "होम और अन्य सुझाव"
+  },
+  "blockingCleanLinks": {
+    "message": "चुने हुए वीडियो Mix के बिना खोलें"
+  },
+  "blockingCleanLinksHint": {
+    "message": "यह सीधे खोले गए Mix लिंक पर भी लागू होता है।"
+  },
+  "blockingRestoreStrict": {
+    "message": "सख्त मोड की डिफ़ॉल्ट सेटिंग्स बहाल करें"
+  },
+  "blockingManaged": {
+    "message": "प्रबंधित इंस्टॉलेशन"
+  },
+  "blockingLockWhenForced": {
+    "message": "अनिवार्य इंस्टॉलेशन पर ब्लॉक करने की सेटिंग्स लॉक करें"
+  },
+  "blockingLockHint": {
+    "message": "जब कोई एडमिन इस ब्राउज़र प्रोफ़ाइल में एक्सटेंशन को अनिवार्य रूप से इंस्टॉल करता है, तो सेटिंग्स लॉक हो जाती हैं।"
+  },
+  "blockingPreparedHint": {
+    "message": "लॉक करने के लिए तैयार। इस प्रोफ़ाइल में एक्सटेंशन के अनिवार्य इंस्टॉलेशन पर आपके सबसे हाल के सेव किए गए विकल्प लॉक हो जाएँगे।"
+  },
+  "blockingLockedHint": {
+    "message": "ब्लॉक करने की सेटिंग्स लॉक हैं। ब्राउज़र का एडमिन नीति के ज़रिए उन्हें बदल सकता है।"
+  },
+  "blockingForceInstalledHint": {
+    "message": "एक्सटेंशन का इंस्टॉलेशन अनिवार्य है। ब्राउज़र का एडमिन नीति के ज़रिए सेटिंग्स लॉक कर सकता है।"
+  },
+  "blockingExportPolicy": {
+    "message": "ब्लॉक करने की नीति एक्सपोर्ट करें"
+  },
+  "blockingExportHint": {
+    "message": "सक्रिय नियम डाउनलोड करें, ताकि एडमिन उन्हें किसी अन्य प्रोफ़ाइल या डिवाइस पर लॉक की गई सेटिंग्स के रूप में लागू कर सके।"
+  },
+  "blockingLoadError": {
+    "message": "ब्लॉक करने की सेटिंग्स लोड नहीं हो सकीं। यह पेज फिर से खोलें।"
+  },
+  "blockingSaveError": {
+    "message": "बदलाव सेव नहीं हो सका। फिर कोशिश करें।"
+  },
+  "blockingModeStrict": {
+    "message": "सख्त"
+  },
+  "blockingModeCustom": {
+    "message": "कस्टम"
+  },
+  "blockingModeLocked": {
+    "message": "लॉक"
+  },
+  "blockingPause": {
+    "message": "15 मिनट रोकें"
+  },
+  "blockingResume": {
+    "message": "अभी फिर शुरू करें"
+  },
+  "blockingPausedUntil": {
+    "message": "ब्लॉक करना $TIME$ तक रुका है",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "ब्लॉक करना रुका है। दोबारा शुरू होने पर बदलाव लागू होंगे।"
+  },
+  "popupOpenVideo": {
+    "message": "वीडियो खोलें"
+  },
+  "popupPreviouslyHidden": {
+    "message": "पहले छिपाए गए Mix कार्ड"
+  },
+  "blockingPresets": {
+    "message": "ब्लॉक करने के तरीके"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "सिर्फ़ लिंक साफ़ करें"
+  },
+  "blockingModeLinksOnly": {
+    "message": "सिर्फ़ लिंक"
+  },
+  "playbackHeading": {
+    "message": "प्लेबैक"
+  },
+  "playbackAutoplayOff": {
+    "message": "YouTube का ऑटोप्ले बंद रखें"
+  },
+  "playbackAutoplayHint": {
+    "message": "अलग-अलग वीडियो पर YouTube का स्विच इस्तेमाल होता है। इस विकल्प को बंद करने के बाद आप YouTube में ऑटोप्ले फिर से चालू कर सकते हैं।"
+  },
+  "browsingImagesHeading": {
+    "message": "ब्राउज़ करते समय तस्वीरें"
+  },
+  "browsingImagesShow": {
+    "message": "दिखाएँ"
+  },
+  "browsingImagesBlur": {
+    "message": "धुंधली करें"
+  },
+  "browsingImagesHide": {
+    "message": "छिपाएँ"
+  },
+  "browsingImagesHint": {
+    "message": "वीडियो थंबनेल, ब्राउज़िंग प्रीव्यू और YouTube गेम की तस्वीरों पर लागू होता है।"
+  },
+  "blockingPauseManual": {
+    "message": "रोकें"
+  },
+  "blockingPauseManualLabel": {
+    "message": "जब तक आप फिर चालू न करें, ब्लॉक करना रोकें"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "रोकने के और विकल्प"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "जब तक आप फिर शुरू नहीं करेंगे, ब्लॉक करना रुका रहेगा"
+  },
+  "blockingPlaylistCards": {
+    "message": "प्लेलिस्ट कार्ड भी छिपाएँ"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "ऊपर चुनी गई होम, खोज और साइडबार की सेटिंग्स लागू होती हैं।"
   }
 }

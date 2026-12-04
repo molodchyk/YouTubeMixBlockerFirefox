@@ -1,0 +1,338 @@
+{
+  "appName": {
+    "message": "YouTube Mix Blocker",
+    "description": "Extension name."
+  },
+  "appDescription": {
+    "message": "የYouTube Mixesን ያግዳል እና የMix መመልከቻ URL-ዎችን ያጸዳል።",
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "am",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
+  "popupTitle": {
+    "message": "YouTube Mix Blocker",
+    "description": "Popup heading."
+  },
+  "popupStatus": {
+    "message": "በጸጥታ ንቁ ነው",
+    "description": "Popup status text."
+  },
+  "popupCurrentPage": {
+    "message": "የአሁኑ ገጽ",
+    "description": "Current page section heading."
+  },
+  "popupAllTime": {
+    "message": "ከመጀመሪያ ጀምሮ",
+    "description": "All-time counter section heading."
+  },
+  "popupAllTimeByArea": {
+    "message": "ከመጀመሪያ ጀምሮ በቦታ",
+    "description": "All-time surface breakdown section heading."
+  },
+  "popupMixCardsBlocked": {
+    "message": "የተደበቁ Mix ካርዶች",
+    "description": "Total blocked Mix card counter label."
+  },
+  "popupMixUrlsCleaned": {
+    "message": "የተጸዱ Mix URL-ዎች",
+    "description": "Cleaned Mix URL counter label."
+  },
+  "popupCleanedWatchLink": {
+    "message": "Mix ከቪዲዮው አገናኝ ተወግዷል",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
+  "popupThisPage": {
+    "message": "የተደበቁ Mix ዝርዝሮች",
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupBlockedPlacements": {
+    "message": "የተደበቁ Mix ካርዶች",
+    "description": "Counts every Mix card hidden on the current page, including repeat appearances of the same Mix list."
+  },
+  "popupPageEvidence": {
+    "message": "በዚህ ገጽ የተደበቀ",
+    "description": "Expandable current page evidence section label."
+  },
+  "popupUniqueMixLists": {
+    "message": "የተደበቁ Mix ዝርዝሮች",
+    "description": "Short label for distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupRecommendations": {
+    "message": "ምክሮች",
+    "description": "Recommendations counter label."
+  },
+  "popupSearchResults": {
+    "message": "የፍለጋ ውጤቶች",
+    "description": "Search results counter label."
+  },
+  "popupWatchSidebar": {
+    "message": "የመመልከቻ ጎን አሞሌ",
+    "description": "Watch page sidebar counter label."
+  },
+  "popupEndScreen": {
+    "message": "መጨረሻ ማያ",
+    "description": "End-of-video player suggestions counter label."
+  },
+  "popupShowBadge": {
+    "message": "ለዚህ ገጽ የባጅ ቆጣሪን አሳይ",
+    "description": "Setting label for optional badge counter."
+  },
+  "popupTheme": {
+    "message": "ገጽታ",
+    "description": "Theme setting label."
+  },
+  "popupThemeSystem": {
+    "message": "ስርዓት",
+    "description": "Use the system theme."
+  },
+  "popupThemeLight": {
+    "message": "ብርሃን",
+    "description": "Use light theme."
+  },
+  "popupThemeDark": {
+    "message": "ጨለማ",
+    "description": "Use dark theme."
+  },
+  "popupShowDetails": {
+    "message": "የቦታ ትንታኔን አሳይ",
+    "description": "Setting label for the optional all-time area breakdown."
+  },
+  "popupResetCounters": {
+    "message": "ቆጣሪዎችን ዳግም አስጀምር",
+    "description": "Button label for resetting all counters."
+  },
+  "popupCopyPageLog": {
+    "message": "የገጹን መዝገብ ቅዳ",
+    "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "አስተያየት በኢሜይል ላክ",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "ስለ $PRODUCT$ አስተያየት",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "ምን ሆነ?\r\n\r\nየገጹን መዝገብ ለማካተት ከፈለጉ መጀመሪያ ይመርምሩትና እዚህ ይለጥፉት።\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "በዚህ ገጽ ላይ እስካሁን የተደበቀ የMix ካርድ የለም።",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "ሪፖርቱ የYouTube አገናኞችን፣ በካርዶች ላይ የሚታይ ጽሑፍን፣ የገጹን መዋቅር በከፊል፣ የአሳሽና የስሪት መረጃን፣ ቆጠራዎችንና ቅንብሮችን ይይዛል። ከማጋራትዎ በፊት ይገምግሙት።",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "ቦታ",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "ማጠቃለያ",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "ዝርዝር",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "ቅንብሮች",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "ይህ መደበቅ አልነበረበትም",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "የሚታይ Mix አልተደበቀም",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "የሚታይ መረጃ በመሰብሰብ ላይ…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Mix ሊሆን የሚችል ይዘት መረጃ በገጹ መዝገብ ላይ ተመዝግቧል።",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "የሚታየው ካርድ መረጃ በገጹ መዝገብ ላይ ተመዝግቧል።",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "የሚታይ ካርድ አልተመዘገበም። Mix እስኪታይ ድረስ ገጹን ያንሸራትቱና እንደገና ይሞክሩ።",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "ገጹን መመርመር አልተቻለም። YouTubeን እንደገና ይጫኑና ይሞክሩ።",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "መረጃ መሰብሰብ አልተቻለም። እንደገና ይሞክሩ።",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "የYouTube ገጹ ተቀይሯል። Mix ወዳለበት ያንሸራትቱና እንደገና ይሞክሩ።",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "ለሪፖርት ምልክት ተደርጓል",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
+  "popupCopied": {
+    "message": "ተቀድቷል",
+    "description": "Temporary button label after copying the current page debug log."
+  },
+  "popupCopyFailed": {
+    "message": "መቅዳት አልተቻለም",
+    "description": "Temporary button label when copying the current page debug log fails."
+  },
+  "popupResetConfirm": {
+    "message": "ሁሉንም የYouTube Mix Blocker ቆጣሪዎች ዳግም ማስጀመር?",
+    "description": "Confirmation message before resetting counters."
+  },
+  "popupStatsUnavailable": {
+    "message": "ስታቲስቲክስ አይገኝም",
+    "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "የማገድ ቅንብሮች"
+  },
+  "blockingWhere": {
+    "message": "የMix ካርዶችን ደብቅ"
+  },
+  "blockingHome": {
+    "message": "መነሻ ገጽና ሌሎች ምክሮች"
+  },
+  "blockingCleanLinks": {
+    "message": "የተመረጡ ቪዲዮዎችን ያለ Mix ክፈት"
+  },
+  "blockingCleanLinksHint": {
+    "message": "በቀጥታ የሚከፍቷቸውን የMix አገናኞችም ይመለከታል።"
+  },
+  "blockingRestoreStrict": {
+    "message": "የጥብቅ ሁነታ ነባሪ ቅንብሮችን መልስ"
+  },
+  "blockingManaged": {
+    "message": "በአስተዳዳሪ የሚተዳደር ጭነት"
+  },
+  "blockingLockWhenForced": {
+    "message": "ቅጥያው በግዴታ ሲጫን የማገድ ቅንብሮችን ቆልፍ"
+  },
+  "blockingLockHint": {
+    "message": "አስተዳዳሪው ቅጥያውን በዚህ የአሳሽ መገለጫ ላይ በግዴታ ሲጭን ቅንብሮቹ ይቆለፋሉ።"
+  },
+  "blockingPreparedHint": {
+    "message": "ለመቆለፍ ዝግጁ ነው። ቅጥያው በዚህ መገለጫ ላይ በግዴታ ሲጫን የመጨረሻ የተቀመጡ ምርጫዎችዎ ይቆለፋሉ።"
+  },
+  "blockingLockedHint": {
+    "message": "የማገድ ቅንብሮቹ ተቆልፈዋል። የአሳሹ አስተዳዳሪ በፖሊሲ ሊቀይራቸው ይችላል።"
+  },
+  "blockingForceInstalledHint": {
+    "message": "ቅጥያው በግዴታ ተጭኗል። የአሳሹ አስተዳዳሪ ቅንብሮቹን በፖሊሲ ሊቆልፍ ይችላል።"
+  },
+  "blockingExportPolicy": {
+    "message": "የማገድ ፖሊሲን ላክ"
+  },
+  "blockingExportHint": {
+    "message": "አስተዳዳሪው አሁን ያሉትን ደንቦች በሌላ መገለጫ ወይም መሣሪያ ላይ ቆልፎ እንዲያዋቅራቸው ያውርዷቸው።"
+  },
+  "blockingLoadError": {
+    "message": "የማገድ ቅንብሮችን መጫን አልተቻለም። ገጹን ዳግም ይክፈቱ።"
+  },
+  "blockingSaveError": {
+    "message": "ለውጡን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።"
+  },
+  "blockingModeStrict": {
+    "message": "ጥብቅ"
+  },
+  "blockingModeCustom": {
+    "message": "ብጁ"
+  },
+  "blockingModeLocked": {
+    "message": "የተቆለፈ"
+  },
+  "blockingPause": {
+    "message": "ለ15 ደቂቃ አቁም"
+  },
+  "blockingResume": {
+    "message": "አሁን ቀጥል"
+  },
+  "blockingPausedUntil": {
+    "message": "ማገድ እስከ $TIME$ ቆሟል",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "ማገድ ለጊዜው ቆሟል። ማገድ ሲቀጥል ለውጦቹ ተፈጻሚ ይሆናሉ።"
+  },
+  "popupOpenVideo": {
+    "message": "ቪዲዮ ክፈት"
+  },
+  "popupPreviouslyHidden": {
+    "message": "ከዚህ በፊት የተደበቁ የMix ካርዶች"
+  },
+  "blockingPresets": {
+    "message": "የማገድ ሁነታዎች"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "አገናኞችን ብቻ አጽዳ"
+  },
+  "blockingModeLinksOnly": {
+    "message": "አገናኞች ብቻ"
+  },
+  "playbackHeading": {
+    "message": "መልሶ ማጫወት"
+  },
+  "playbackAutoplayOff": {
+    "message": "በYouTube ላይ ራስ-ሰር ማጫወት ጠፍቶ ይቆይ"
+  },
+  "playbackAutoplayHint": {
+    "message": "በግለሰብ ቪዲዮዎች ላይ የYouTubeን መቀያየሪያ ይጠቀማል። ይህን አማራጭ ካጠፉ በኋላ በYouTube ላይ ራስ-ሰር ማጫወትን መልሰው ማብራት ይችላሉ።"
+  },
+  "browsingImagesHeading": {
+    "message": "በማሰስ ጊዜ የሚታዩ ምስሎች"
+  },
+  "browsingImagesShow": {
+    "message": "አሳይ"
+  },
+  "browsingImagesBlur": {
+    "message": "አደብዝዝ"
+  },
+  "browsingImagesHide": {
+    "message": "ደብቅ"
+  },
+  "browsingImagesHint": {
+    "message": "የቪዲዮ አነስተኛ ምስሎችን፣ ቅድመ እይታዎችን እና የYouTube ጨዋታዎች ምስሎችን ይመለከታል።"
+  },
+  "blockingPauseManual": {
+    "message": "ለጊዜው አቁም"
+  },
+  "blockingPauseManualLabel": {
+    "message": "እስኪያስቀጥሉት ድረስ ማገድን ለጊዜው ያቁሙ"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "ተጨማሪ የማቆም አማራጮች"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "እስኪያስቀጥሉት ድረስ ማገድ ቆሟል"
+  },
+  "blockingPlaylistCards": {
+    "message": "የማጫወቻ ዝርዝር ካርዶችንም ደብቅ"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "ከላይ ያሉትን የመነሻ ገጽ፣ የፍለጋና የጎን አሞሌ ምርጫዎች ይጠቀማል።"
+  }
+}

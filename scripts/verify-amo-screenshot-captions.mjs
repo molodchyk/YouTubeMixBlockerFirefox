@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
-import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -59,8 +58,14 @@ assertSameSet("English screenshot caption files", Object.keys(englishCaptionSour
 const positions = [];
 
 for (const screenshot of captionSource.screenshots || []) {
-  if (!existsSync(path.join(screenshotsDirectory, screenshot.fileName))) {
-    fail(`${screenshot.fileName} is referenced by captions.json but the screenshot file is missing.`);
+  const image = await readFile(path.join(screenshotsDirectory, screenshot.fileName));
+  if (
+    image.length < 24 ||
+    image.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" ||
+    image.readUInt32BE(16) !== 1280 ||
+    image.readUInt32BE(20) !== 800
+  ) {
+    fail(`${screenshot.fileName} must be a 1280 × 800 PNG.`);
   }
 
   if (!Number.isInteger(screenshot.position) || screenshot.position < 0) {

@@ -5,7 +5,11 @@
   },
   "appDescription": {
     "message": "Blokerer YouTube-mix og renser Mix-ur-URL'er.",
-    "description": "Short extension description shown by Firefox and Mozilla Add-ons."
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "da",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
   },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
@@ -28,16 +32,20 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "Mix-kort er blokeret",
+    "message": "Skjulte Mix-kort",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "Mix-URL'er renset",
     "description": "Cleaned Mix URL counter label."
   },
+  "popupCleanedWatchLink": {
+    "message": "Mix fjernet fra videolinket",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
   "popupThisPage": {
     "message": "Skjulte Mix-lister",
-    "description": "Current page counter label."
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
     "message": "Skjulte Mix-kort",
@@ -89,22 +97,103 @@
   },
   "popupShowDetails": {
     "message": "Vis områdeopdeling",
-    "description": "Setting label for detailed counters."
+    "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
     "message": "Nulstil tællere",
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Kopiér sidelogg",
+    "message": "Kopiér sidelog",
     "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "Send feedback via e-mail",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailSubject": {
+    "message": "Feedback om $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFeedbackEmailBody": {
+    "message": "Hvad skete der?\r\n\r\nHvis du vil vedlægge sideloggen, skal du gennemgå den først og indsætte den her.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "Der er endnu ikke skjult nogen Mix-kort på denne side.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "Rapporten indeholder YouTube-links, synlig korttekst, dele af sidestrukturen, browser- og versionsoplysninger, tællere og indstillinger. Gennemgå den før deling.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "placering",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Oversigt",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Fordeling",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Indstillinger",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "Dette skulle ikke have været skjult",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "Et synligt Mix blev overset",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Indsamler synlige oplysninger…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Oplysninger om et sandsynligt Mix blev gemt i sideloggen.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "Oplysninger om det synlige kort blev gemt i sideloggen.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "Der blev ikke indsamlet oplysninger om et synligt kort. Rul, så Mixet vises, og prøv igen.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "Siden kunne ikke undersøges. Genindlæs YouTube, og prøv igen.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "Oplysningerne kunne ikke indsamles. Prøv igen.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "YouTube-siden er ændret. Rul, så Mixet vises, og prøv igen.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Markeret til rapport",
+    "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
     "message": "Kopieret",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Kopiering mislykkedes",
+    "message": "Kunne ikke kopiere",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -114,5 +203,136 @@
   "popupStatsUnavailable": {
     "message": "Statistik ikke tilgængelig",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "Indstillinger for blokering"
+  },
+  "blockingWhere": {
+    "message": "Skjul Mix-kort"
+  },
+  "blockingHome": {
+    "message": "Startside og andre anbefalinger"
+  },
+  "blockingCleanLinks": {
+    "message": "Åbn valgte videoer uden et Mix"
+  },
+  "blockingCleanLinksHint": {
+    "message": "Gælder også Mix-links, som du åbner direkte."
+  },
+  "blockingRestoreStrict": {
+    "message": "Gendan strenge standardindstillinger"
+  },
+  "blockingManaged": {
+    "message": "Administreret installation"
+  },
+  "blockingLockWhenForced": {
+    "message": "Lås blokeringsindstillinger ved tvungen installation"
+  },
+  "blockingLockHint": {
+    "message": "Indstillingerne låses, når en administrator gennemtvinger installation af udvidelsen i denne browserprofil."
+  },
+  "blockingPreparedHint": {
+    "message": "Klar til at låse. Dine senest gemte valg låses, når installation af udvidelsen gennemtvinges i denne profil."
+  },
+  "blockingLockedHint": {
+    "message": "Blokeringsindstillingerne er låst. Browseradministratoren kan ændre dem via en politik."
+  },
+  "blockingForceInstalledHint": {
+    "message": "Installation af udvidelsen er gennemtvunget. Browseradministratoren kan låse indstillingerne via en politik."
+  },
+  "blockingExportPolicy": {
+    "message": "Eksportér blokeringspolitik"
+  },
+  "blockingExportHint": {
+    "message": "Download de aktive regler, så en administrator kan anvende dem som låste indstillinger i en anden profil eller på en anden enhed."
+  },
+  "blockingLoadError": {
+    "message": "Blokeringsindstillingerne kunne ikke indlæses. Prøv at åbne siden igen."
+  },
+  "blockingSaveError": {
+    "message": "Ændringen kunne ikke gemmes. Prøv igen."
+  },
+  "blockingModeStrict": {
+    "message": "Streng"
+  },
+  "blockingModeCustom": {
+    "message": "Tilpasset"
+  },
+  "blockingModeLocked": {
+    "message": "Låst"
+  },
+  "blockingPause": {
+    "message": "Pause i 15 min."
+  },
+  "blockingResume": {
+    "message": "Genoptag nu"
+  },
+  "blockingPausedUntil": {
+    "message": "Blokering sat på pause til kl. $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "Blokering er sat på pause. Ændringerne gælder, når den genoptages."
+  },
+  "popupOpenVideo": {
+    "message": "Åbn video"
+  },
+  "popupPreviouslyHidden": {
+    "message": "Tidligere skjulte Mix-kort"
+  },
+  "blockingPresets": {
+    "message": "Blokeringstilstande"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Rens kun links"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Kun links"
+  },
+  "playbackHeading": {
+    "message": "Afspilning"
+  },
+  "playbackAutoplayOff": {
+    "message": "Hold automatisk afspilning slået fra på YouTube"
+  },
+  "playbackAutoplayHint": {
+    "message": "Bruger YouTubes kontakt på enkeltstående videoer. Du kan slå automatisk afspilning til på YouTube igen, når du slår denne indstilling fra."
+  },
+  "browsingImagesHeading": {
+    "message": "Billeder under browsing"
+  },
+  "browsingImagesShow": {
+    "message": "Vis"
+  },
+  "browsingImagesBlur": {
+    "message": "Slør"
+  },
+  "browsingImagesHide": {
+    "message": "Skjul"
+  },
+  "browsingImagesHint": {
+    "message": "Gælder videominiaturer, forhåndsvisninger og illustrationer til YouTube-spil."
+  },
+  "blockingPauseManual": {
+    "message": "Sæt på pause"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Sæt blokering på pause, indtil du genoptager den"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "Flere pauseindstillinger"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Blokering er sat på pause, indtil du genoptager den"
+  },
+  "blockingPlaylistCards": {
+    "message": "Skjul også playlistekort"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Bruger valgene for startsiden, søgning og sidepanelet ovenfor."
   }
 }
