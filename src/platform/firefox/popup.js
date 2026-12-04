@@ -21,15 +21,6 @@ export function getManifest() {
   return browser.runtime.getManifest();
 }
 
-export function getMessage(key, fallback = "", substitutions) {
-  return browser.i18n.getMessage(key, substitutions) || fallback || key;
-}
-
-export function getUiLanguage() {
-  // The chosen extension catalog can differ from the language of the browser UI.
-  return getMessage("appLocale", browser.i18n.getUILanguage?.() || "en");
-}
-
 export function isSupportedYouTubeTab(tab) {
   try {
     const url = new URL(tab?.url || "");

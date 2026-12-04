@@ -12,7 +12,7 @@ import {
   createPauseTimer,
   getActivePause
 } from "../../features/blocking-settings/core/pause.js";
-import { getMessage, getUiLanguage } from "../../platform/firefox/popup.js";
+import { getMessage, getUiLanguage, initializeLocalization } from "../../platform/firefox/localization.js";
 import { createFirefoxPolicy } from "../../platform/firefox/managedSettings.js";
 import { localizeDocument } from "../../platform/dom/localization.js";
 import { AUTOPLAY_OFF_KEY, isAutoplayOff } from "../../features/autoplay/preferences.js";
@@ -21,6 +21,9 @@ import {
   normalizeBrowsingImages
 } from "../../features/browsing-images/preferences.js";
 import { connectPreferenceControl } from "./preferences.js";
+
+await initializeLocalization();
+localizeDocument({ getMessage, uiLanguage: getUiLanguage() });
 
 const ruleFields = document.getElementById("blockingRules");
 const ruleInputs = ruleFields.querySelectorAll("[data-rule]");
@@ -116,7 +119,6 @@ exportPolicy.addEventListener("click", () => {
 browser.storage.onChanged.addListener((changes, area) => {
   if (blockingSettingsChanged(changes, area)) loadSettings();
 });
-localizeDocument({ getMessage, uiLanguage: getUiLanguage() });
 connectPreferenceControl({
   control: document.getElementById("keepAutoplayOff"),
   error: document.getElementById("playbackError"),

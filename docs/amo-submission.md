@@ -2,28 +2,24 @@
 
 Use this file when submitting YouTube Mix Blocker to Firefox Add-ons.
 
-## Version 1.6.1
+## Version 1.6.2
 
 Add-on package
 
 ```text
-artifacts/youtube-mix-blocker-firefox-1.6.1.zip
+artifacts/youtube-mix-blocker-firefox-1.6.2.zip
 ```
 
 Reviewer source package
 
 ```text
-artifacts/source/youtube-mix-blocker-firefox-1.6.1-source.zip
+artifacts/source/youtube-mix-blocker-firefox-1.6.2-source.zip
 ```
 
 Release notes
 
 ```text
-- Improves Mix detection and keeps normal videos and playlists available.
-- Adds independent blocking rules, pause and resume controls, and a Clean links only preset.
-- Adds optional Blur and Hide for browsing images and an option to keep Autoplay off on standalone videos.
-- Adds a settings lock for force-installed Firefox copies.
-- Expands the extension interface to 69 locales and keeps settings and counters on update.
+- The popup and blocking settings follow Firefox's current interface language when opened after a language change.
 ```
 
 Shared AMO screenshots
@@ -52,6 +48,8 @@ If the extension is uninstalled, Firefox may open the optional feedback page at 
 Review steps
 
 Load the package temporarily in Firefox and visit www.youtube.com. Check that regular videos remain visible while Mix recommendations are hidden. Open a Mix watch link to check that the video ID and timestamp are preserved after the Mix parameters are removed. Open the popup and exercise pause and resume, then use Blocking settings to try Clean links only and one of the browsing-image modes.
+
+With the required Firefox language packs installed, switch the browser's display language and open the popup and Blocking settings again. Both should use the current Firefox language.
 
 To reproduce the build from the reviewer source ZIP, run npm ci and npm run build. scripts/build-content.mjs produces the unminified JavaScript and other add-on files in dist/. See AMO_SOURCE_README.md.
 ```

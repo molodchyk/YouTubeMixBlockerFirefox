@@ -4,11 +4,10 @@
 import {
   connectLiveStats,
   getActiveTab,
-  getMessage,
-  getUiLanguage,
   isSupportedYouTubeTab,
   sendPopupMessage
 } from "../../platform/firefox/popup.js";
+import { getMessage, getUiLanguage, initializeLocalization } from "../../platform/firefox/localization.js";
 import { localizeDocument } from "../../platform/dom/localization.js";
 import { connectBlockingSettingsShortcut } from "../../features/blocking-settings/popup/shortcut.js";
 import { renderDiagnosticsPanel } from "../../features/diagnostics/popup/index.js";
@@ -16,6 +15,9 @@ import { renderStatsPanel } from "../../features/stats/popup/index.js";
 import { getPopupElements } from "./elements.js";
 import { createDiagnosticActions } from "./diagnosticActions.js";
 import { applyTheme, formatNumber, renderPopupStatus } from "./view.js";
+
+await initializeLocalization();
+localizeDocument({ getMessage, uiLanguage: getUiLanguage() });
 
 const elements = getPopupElements();
 let activeTab = null;
@@ -124,7 +126,6 @@ elements.resetCounters.addEventListener("click", async () => {
   if (state?.ok) render(state);
 });
 
-localizeDocument({ getMessage, uiLanguage: getUiLanguage() });
 connectBlockingSettingsShortcut({
   button: document.getElementById("openBlockingSettings"),
   mode: document.getElementById("blockingMode"),

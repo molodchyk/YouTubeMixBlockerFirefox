@@ -3,9 +3,9 @@
 
 import {
   getManifest,
-  getMessage,
   sendPopupMessage
 } from "../../platform/firefox/popup.js";
+import { getMessage } from "../../platform/firefox/localization.js";
 import { writePageLogToClipboard } from "../../features/diagnostics/popup/index.js";
 
 function createRequestId() {

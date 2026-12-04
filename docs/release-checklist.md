@@ -13,7 +13,7 @@ npm run check
 ## Firefox Package
 
 - Build from `dist/`.
-- Confirm `dist/_locales/` contains the 69 current Firefox runtime catalogs tracked in `scripts/firefox-locales.mjs`.
+- Confirm `dist/_locales/` contains the 69 current Firefox runtime catalogs tracked in `src/platform/firefox/locales.js`.
 - Use only the add-on ZIP and reviewer source ZIP named for the version in `package.json`.
 - Rebuild the extracted reviewer source with `npm ci` and `npm run build` and compare its `dist/` with the upload ZIP.
 - Use the Firefox Add-ons notes under `store-listing/firefox-add-ons/` for AMO-specific metadata.

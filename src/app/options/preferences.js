@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
-import { getMessage } from "../../platform/firefox/popup.js";
+import { getMessage } from "../../platform/firefox/localization.js";
 import { watchLocalPreference } from "../../platform/firefox/localPreference.js";
 
 export function connectPreferenceControl({ control, error, key, normalize }) {

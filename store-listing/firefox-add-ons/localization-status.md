@@ -12,7 +12,7 @@ Firefox runtime locale source:
 src/_locales/
 ```
 
-Firefox 1.6.1 has 69 runtime catalogs. The canonical list is in [scripts/firefox-locales.mjs](../../scripts/firefox-locales.mjs).
+Firefox has 69 runtime catalogs. The canonical list is in [src/platform/firefox/locales.js](../../src/platform/firefox/locales.js).
 
 Verification command:
 

@@ -2,11 +2,11 @@
 
 Upload package:
 
-`artifacts/youtube-mix-blocker-firefox-1.6.1.zip`
+`artifacts/youtube-mix-blocker-firefox-1.6.2.zip`
 
 Upload source code:
 
-`artifacts/source/youtube-mix-blocker-firefox-1.6.1-source.zip`
+`artifacts/source/youtube-mix-blocker-firefox-1.6.2-source.zip`
 
 AMO path:
 

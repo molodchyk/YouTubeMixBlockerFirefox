@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## Version 1.6.2
+
+- The popup and blocking settings pick up a Firefox interface language change the next time they open.
+
 ## Version 1.6.1
 
 - Brings the Firefox build to the Chrome 1.6.1 blocking and popup interface while preserving the published Firefox add-on ID, settings, and counters.

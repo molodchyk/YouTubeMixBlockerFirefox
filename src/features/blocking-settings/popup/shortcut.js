@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
-import { getMessage, sendPopupMessage } from "../../../platform/firefox/popup.js";
+import { getMessage } from "../../../platform/firefox/localization.js";
+import { sendPopupMessage } from "../../../platform/firefox/popup.js";
 import {
   LINKS_ONLY_BLOCKING_RULES,
   STRICT_BLOCKING_RULES,
