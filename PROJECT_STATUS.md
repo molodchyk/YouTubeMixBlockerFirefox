@@ -1,8 +1,19 @@
 # Firefox project status
 
-## 1.6.2 release candidate
+## 1.6.3 verification on 12 December 2026
 
-Firefox 161.0.1 kept the English WebExtension messages when the browser's display language changed to Russian. A browser restart restored Russian in the signed 1.6.1 release. The candidate selects the current packaged locale when the popup or settings open. The live switch from British English to Russian, Arabic, and back passed in Firefox 161.0.1. Russian pause controls and the feedback email template used the localized strings. The same-ID upgrade retained sample settings and totals.
+The Firefox build now keeps Home cards and shelves in YouTube's order. It retains regular videos while YouTube loads and previews thumbnails. The Blur and Hide modes use theme-matched backgrounds for new thumbnails.
+
+- In Firefox 162.0 the same 20 thumbnail changes moved cards 20 times and hid a regular video 10 times with the signed 1.6.2 release. With 1.6.3 there were zero card moves and zero false hides. The shelf remained between sections at both tested viewport widths.
+- Desktop checks passed for pause and resume, current-page controls, image modes, regular playlists, and timestamp-preserving link cleanup. The candidate kept sample settings and counters from the earlier signed release.
+- On public YouTube, the toolbar popup opened, search retained regular videos and hid a Mix, and a Mix watch URL kept the video and its 20-second timestamp.
+- All 110 unit tests and 69 runtime catalogs passed. Mozilla's linter reported zero errors, notices, and warnings.
+
+## 1.6.2 release
+
+Firefox 161.0.1 kept the English WebExtension messages when the browser's display language changed to Russian. A browser restart restored Russian in the signed 1.6.1 release. Version 1.6.2 selects the current packaged locale when the popup or settings open. The live switch from British English to Russian, Arabic, and back passed in Firefox 161.0.1. Russian pause controls and the feedback email template used the localized strings. The same-ID upgrade retained sample settings and totals.
+
+Mozilla Add-ons published 1.6.2 on 4 December 2026. [Mozilla Add-ons listing](https://addons.mozilla.org/en-US/firefox/addon/youtube-mix-blocker/)
 
 ## 1.6.1 release
 

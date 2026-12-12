@@ -7,7 +7,7 @@ These instructions are for Mozilla Add-ons reviewers.
 Add-on package for review
 
 ```text
-artifacts/youtube-mix-blocker-firefox-1.6.2.zip
+artifacts/youtube-mix-blocker-firefox-1.6.3.zip
 ```
 
 Generated output directory

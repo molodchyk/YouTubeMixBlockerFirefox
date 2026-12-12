@@ -2,24 +2,26 @@
 
 Use this file when submitting YouTube Mix Blocker to Firefox Add-ons.
 
-## Version 1.6.2
+## Version 1.6.3
 
 Add-on package
 
 ```text
-artifacts/youtube-mix-blocker-firefox-1.6.2.zip
+artifacts/youtube-mix-blocker-firefox-1.6.3.zip
 ```
 
 Reviewer source package
 
 ```text
-artifacts/source/youtube-mix-blocker-firefox-1.6.2-source.zip
+artifacts/source/youtube-mix-blocker-firefox-1.6.3-source.zip
 ```
 
 Release notes
 
 ```text
-- The popup and blocking settings follow Firefox's current interface language when opened after a language change.
+- Keeps YouTube Home in order as thumbnails and previews load.
+- Keeps regular video cards visible while hiding automatic Mixes.
+- Matches Blur and Hide thumbnail placeholders to YouTube's light or dark theme.
 ```
 
 Shared AMO screenshots

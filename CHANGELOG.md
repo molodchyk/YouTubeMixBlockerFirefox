@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## Version 1.6.3
+
+- Keeps YouTube Home cards and shelves in YouTube's order while hiding Mix cards.
+- Keeps regular video cards visible as their thumbnails and previews load.
+- Matches Blur and Hide thumbnail placeholders to YouTube's light or dark theme.
+
 ## Version 1.6.2
 
 - The popup and blocking settings pick up a Firefox interface language change the next time they open.
