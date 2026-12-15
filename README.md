@@ -23,7 +23,17 @@
 - **Choose what you see.** Set blocking rules by area and choose **Show**, **Blur**, or **Hide** for thumbnails, previews, and Playables artwork. You can also keep YouTube Autoplay off on standalone videos.
 - **Check the popup** for this page's activity and all-time totals. Pause until you resume, or use the 15-minute option.
 
-Available on desktop Firefox and Firefox for Android. The popup and blocking settings follow the browser's display language.
+Available in Firefox 140 or later on desktop and Firefox 142 or later on Android. The popup and settings follow Firefox’s display language.
+
+## Use it on Android
+
+1. [Install the extension in Firefox](https://addons.mozilla.org/firefox/addon/youtube-mix-blocker/) and open [mobile YouTube](https://m.youtube.com/) in a Firefox tab.
+2. Search for a song. When YouTube offers the song and its Mix together, the song stays visible. Selecting it opens the video without the automatic Mix queue.
+3. Open **YouTube Mix Blocker** from Firefox’s extensions menu to see what was hidden or change how recommendations look.
+
+If Firefox has withheld site access, choose **Allow access** next to `m.youtube.com` and confirm in Firefox. When Firefox hides the tab address, open **Settings** inside the popup to find that button. Choose **Reload tab** when you’re ready to restart the page. A tab that was open during the update may also need a reload.
+
+The extension runs on the desktop and mobile YouTube websites in Firefox. The native YouTube app and YouTube Music website are outside its scope.
 
 ## Find a missing song
 

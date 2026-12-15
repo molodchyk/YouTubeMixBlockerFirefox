@@ -16,6 +16,17 @@ Non-Mix playlist/course links can contain other list prefixes and must not be bl
 - `/watch?v=VIDEO_ID&list=PL...`
 - `/playlist?list=PL...`
 
+## Mobile search and watch recommendations
+
+On 15 December 2026 a signed-out search for “Misty Erroll Garner” on `m.youtube.com` showed the same video and `list=RD<video>&start_radio=1` on all three actions of two different results. Both had a thumbnail link, an extra tap target and a title link inside `ytm-media-item`. The two cards were siblings in the same results section.
+
+| Card | Observed markup | Expected result |
+| --- | --- | --- |
+| Individual song | `ytm-video-with-context-renderer`, `.media-item-headline`, duration inside `ytm-thumbnail-cover` | Keep visible while the image, duration or links change. |
+| Automatic Mix | `ytm-compact-radio-renderer`, `yt-collections-stack`, `.radioBottomOverlayHost` | Hide the radio card when its surface is enabled. |
+
+Use the renderer and radio overlay independently of the title language. Restrict thumbnail treatments to browsing cards. On a watch page, recommendations can sit below the player inside `ytm-single-column-watch-next-results-renderer`. Keep playback queue rows and the player intact.
+
 ## Home / Recommendations Grid
 
 Observed empty slot after blocking:

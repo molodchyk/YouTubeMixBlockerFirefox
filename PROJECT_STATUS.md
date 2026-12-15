@@ -1,5 +1,17 @@
 # Firefox project status
 
+## 1.8.0 checks on 15 December 2026
+
+Firefox 162 on desktop preserved all 94 ordinary result observations during a signed-out check of the mobile site. Of those, 88 had radio links. Both Mix cards were hidden. The same song and Mix shared an identical URL in one case. Clicking the song opened the video without its radio queue. A timestamped link kept the 45-second start.
+
+An upgrade from signed 1.7.0 to a temporary build retained settings and counters. Firefox kept the old desktop grant and withheld the new mobile URL. The named mobile grant in popup Settings opened Firefox’s own permission prompt. After approval, an explicit reload activated filtering. The permission row fit both tested widths in 69 languages.
+
+Firefox 162 also recovered from mobile access being removed and granted again. Desktop checks from signed 1.5.2.1 and 1.7.0 retained the saved preferences. Local fixtures verified the mobile Autoplay switch on a standalone video, playlist preservation, image controls, a recycled result in a playback queue and navigation between search and watch pages.
+
+On an Android 14 emulator, Firefox 161 ran the temporary extension on signed-out mobile YouTube. In Strict mode all 39 individual videos remained visible while the Mix was hidden. Open video opened the matching standalone video and dismissed the popup. Blocking settings opened directly. With Keep YouTube Autoplay off enabled, the native switch showed Autoplay off and playback advanced from 45 to 54 seconds without a radio queue. The final run measured all nine visible popup controls and both visible preset buttons in settings at 44 CSS pixels high on a 400-pixel-wide screen. A touchscreen reporting a fine pointer is covered.
+
+The reduced replay of 100 recorded search results covers five language settings. All 96 individual videos stayed visible and all four Mix cards were identified. The replay simulates the layout and missing-thumbnail transitions. It cannot measure how common those results are on YouTube.
+
 ## 1.7.0 verification on 15 December 2026
 
 Desktop Firefox 162 retained sample preferences and counters during upgrades from signed 1.5.2.1 and 1.6.3 installs to the temporary candidate. English, Russian and Arabic language changes took effect on reopen. Local YouTube fixtures checked the radio-linked song, a changing thumbnail, an explicit Mix override, the individual watch link with its timestamp, ordinary playlists, page navigation, image controls, pause and Autoplay. Settings fit a 320-pixel viewport.

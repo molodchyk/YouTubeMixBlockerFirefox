@@ -2,13 +2,15 @@
 
 YouTube Mix Blocker does not collect, transmit, sell, or share personal data or browsing data.
 
-The extension runs on `www.youtube.com`. It processes Mix recommendations, watch links, and optional browsing-image and autoplay controls locally in the user's browser.
+The extension runs on `www.youtube.com` and `m.youtube.com`. It processes Mix recommendations, watch links, and optional browsing-image and autoplay controls locally in Firefox. It has no access to the native YouTube app.
 
 ## Permissions
 
 - `activeTab` - used only when the user opens the extension popup for the current YouTube tab, so the popup can show page-specific counters and status.
 - `storage` - used to save local extension settings, counters, and current-tab Mix blocking details used by the popup.
-- `https://www.youtube.com/*` - used to recognize Mix recommendations and clean watch links on YouTube. When you change the badge setting, the extension updates its badge on open YouTube tabs.
+- `https://www.youtube.com/*` and `https://m.youtube.com/*` allow the extension to identify and hide Mix cards, clean watch links and apply your display preferences on the desktop and mobile sites. When you change the badge setting, the extension updates its badge on open YouTube tabs.
+
+Firefox lets you control site access. The popup names the site for which you can grant permission. If Firefox hides the tab address, you can still grant access to `m.youtube.com` under **Settings** in the popup. The extension requests access only when you choose **Allow access**. Reloading the tab is a separate action.
 
 ## Stored Data
 

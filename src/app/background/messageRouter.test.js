@@ -93,7 +93,7 @@ test("browser route separates live counters from fresh copy and updates every op
   assert.deepEqual(queries, []);
   assert.deepEqual(badges, []);
   assert.equal((await update({ showBadge: true })).ok, true);
-  assert.deepEqual(queries, [{ url: "https://www.youtube.com/*" }]);
+  assert.deepEqual(queries, [{ url: ["https://www.youtube.com/*", "https://m.youtube.com/*"] }]);
   assert.deepEqual(badges, [[7, "1"], [8, "3"], [9, "6"]]);
   assert.deepEqual(reads, [["tabBlockedCount:8", "tabBlockedCount:9", "tabBlockedCount:11", "tabBlockedCounts"]]);
   badges.length = 0;

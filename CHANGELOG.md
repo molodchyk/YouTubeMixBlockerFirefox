@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## Version 1.8.0
+
+- Adds access to `m.youtube.com` so Firefox for Android can filter Mixes on the mobile site. A song and a Mix can have identical links. The song stays visible, even while its thumbnail is loading.
+- Keeps **Open video** on the mobile site with the original start time. **Clean links only** leaves Mix cards visible. Mobile thumbnail controls leave the player alone.
+- Offers **Allow access** when Firefox has withheld access to the current YouTube site. You decide when to reload an existing tab.
+- Restores a song when YouTube removes its Mix marker and keeps playback queue entries visible.
+
 ## Version 1.7.0
 
 - Keeps an ordinary song visible if its thumbnail or title link disappears briefly while the search result is loading. Numbered YouTube Music playlists keep their queue.

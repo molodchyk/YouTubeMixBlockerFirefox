@@ -7,7 +7,7 @@ These instructions are for Mozilla Add-ons reviewers.
 Add-on package for review
 
 ```text
-artifacts/youtube-mix-blocker-firefox-1.7.0.zip
+artifacts/youtube-mix-blocker-firefox-1.8.0.zip
 ```
 
 Generated output directory
@@ -45,6 +45,8 @@ npm run lint
 ## Build Script
 
 The entry point is `scripts/build-content.mjs`.
+
+`src/shared/youtubeSites.js` lists the desktop and mobile YouTube origins. Both content scripts run on these sites. The mobile renderer selectors are in `src/features/mix-blocking/content/renderers.js`. Run `npm test` to check song and Mix handling, permission recovery, URL cleanup and other regressions without a browser.
 
 It bundles the Firefox entry points under `src/app/` and the document-start image script with esbuild. It generates `dist/manifest.json` and copies the HTML, CSS, icons, and message catalogs into `dist/`. The generated JavaScript is readable and unminified.
 

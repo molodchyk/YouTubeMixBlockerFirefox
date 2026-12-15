@@ -31,7 +31,7 @@ function assertIncludes(file, ...expected) {
 }
 
 assertIncludes("README.md", "Firefox", "src/_locales", "GPL-3.0-only");
-assertIncludes("PRIVACY.md", "activeTab", "storage", "https://www.youtube.com/*", "During normal use", "source (`firefox`)");
+assertIncludes("PRIVACY.md", "activeTab", "storage", "https://www.youtube.com/*", "https://m.youtube.com/*", "During normal use", "source (`firefox`)");
 assertIncludes("src/features/uninstall-feedback/background/runtime.js", "browser.runtime.setUninstallURL", 'url.searchParams.set("source", "firefox")');
 assertIncludes("AMO_SOURCE_README.md", "dist/", `artifacts/${stem}.zip`);
 assertIncludes("docs/amo-submission.md", `artifacts/${stem}.zip`, `artifacts/source/${stem}-source.zip`);
@@ -56,7 +56,7 @@ if (existsSync(path.join(root, runtimeZip)) || existsSync(path.join(root, source
     .sort();
   await verifyZip(runtimeZip, "dist", builtFiles);
   const sourceFiles = getSourceFiles(root);
-  for (const required of ["package-lock.json", "scripts/build-content.mjs", "scripts/release/build-id.mjs", "src/platform/firefox/managedSettings.js"]) {
+  for (const required of ["package-lock.json", "scripts/build-content.mjs", "scripts/release/build-id.mjs", "src/platform/firefox/managedSettings.js", "src/shared/youtubeSites.js"]) {
     assert.ok(sourceFiles.includes(required), `Reviewer source must include ${required}`);
   }
   await verifyZip(sourceZip, ".", sourceFiles);

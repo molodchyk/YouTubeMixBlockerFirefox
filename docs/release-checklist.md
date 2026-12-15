@@ -28,7 +28,7 @@ npm run check
 - Review representative translated descriptions before publishing generated AMO listing changes.
 - Run `npm run amo:listing:preview` before building or publishing listing metadata.
 - Run `npm run amo:listing:build` to regenerate `store-listing/firefox-add-ons/amo-listing.generated.json`.
-- Run `npm run verify:amo-listing` to confirm the generated source and payload cover all 64 AMO listing locales.
+- Run `npm run verify:amo-listing` to confirm the generated names, summaries and descriptions match the source across all 64 AMO listing locales. Neither this command nor `npm run check` rewrites your listing drafts.
 - Load local AMO credentials from `secret/amo-env.ps1`, then run `npm run amo:listing:publish:dry-run`.
 - Publish listing metadata with `npm run amo:listing:publish`. The local source keeps Firefox-runtime-derived locales plus AMO-only listing locales; the publish script sends the intersection of generated source locales and AMO-supported listing locale codes.
 - Keep local AMO credentials under `secret/`; they must never be committed or included in release artifacts.
@@ -45,4 +45,7 @@ npm run check
 - Verify that the current signed AMO release keeps its counters and preferences when upgraded with the same add-on ID.
 - Exercise the manual and timed pauses, Blur and Hide, and the standalone Autoplay switch.
 - Verify a prepared settings lock after a force-install and a new force-install with administrator-supplied values.
-- Exercise the mobile popup and settings on Firefox for Android.
+- Exercise the mobile popup and settings in Firefox for Android at `https://m.youtube.com/`. Confirm the site stays on the mobile host.
+- Compare a song and a Mix with the same three radio links. Check the duration and thumbnail loading states, the removal of an explicit marker, the active queue and a numbered playlist.
+- Check Show, Blur and Hide on mobile thumbnails and verify the player is unchanged. Check the recovered watch link keeps its mobile host and start time.
+- Check a new install and an upgrade. Revoke mobile access in the test profile and verify the popup asks for just that site on click. Cancel once, then allow access and choose when to reload.

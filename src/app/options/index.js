@@ -13,6 +13,7 @@ import {
 import { getMessage, getUiLanguage, initializeLocalization } from "../../platform/firefox/localization.js";
 import { createFirefoxPolicy } from "../../platform/firefox/managedSettings.js";
 import { localizeDocument } from "../../platform/dom/localization.js";
+import { sizeTouchControls } from "../../platform/dom/touchControls.js";
 import { AUTOPLAY_OFF_KEY, isAutoplayOff } from "../../features/autoplay/preferences.js";
 import {
   BROWSING_IMAGES_KEY,
@@ -23,6 +24,7 @@ import { connectPreferenceControl, downloadPolicy, watchTheme } from "./preferen
 await initializeLocalization();
 localizeDocument({ getMessage, uiLanguage: getUiLanguage() });
 
+sizeTouchControls();
 const ruleFields = document.getElementById("blockingRules");
 const ruleInputs = ruleFields.querySelectorAll("[data-rule]");
 const presetButtons = ruleFields.querySelectorAll("[data-preset]");

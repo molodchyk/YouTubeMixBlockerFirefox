@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { createBuildId } from "./release/build-id.mjs";
 import { FIREFOX_ADDON_ID } from "../src/platform/firefox/managedSettings.js";
+import { YOUTUBE_HOSTS, YOUTUBE_MATCHES } from "../src/shared/youtubeSites.js";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const root = path.resolve(path.dirname(scriptPath), "..");
@@ -21,18 +22,18 @@ function manifestFor(version) {
     version,
     default_locale: "en",
     permissions: ["activeTab", "storage"],
-    host_permissions: ["https://www.youtube.com/*"],
+    host_permissions: YOUTUBE_HOSTS,
     background: { scripts: ["background.js"] },
     action: { default_title: "__MSG_appName__", default_popup: "popup/popup.html" },
     options_ui: { page: "options/options.html", open_in_tab: true },
     content_scripts: [
       {
-        matches: ["*://www.youtube.com/*"],
+        matches: YOUTUBE_MATCHES,
         css: ["browsing-images.css"],
         js: ["browsing-images.js"],
         run_at: "document_start"
       },
-      { matches: ["*://www.youtube.com/*"], js: ["content.js"] }
+      { matches: YOUTUBE_MATCHES, js: ["content.js"] }
     ],
     description: "__MSG_appDescription__",
     icons: { 16: "icon-16.png", 48: "icon-48.png", 128: "icon-128.png" },

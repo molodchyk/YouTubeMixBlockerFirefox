@@ -236,6 +236,11 @@ label.options-row, .options-row label { cursor: pointer; }
   .blocking-presets button { padding-inline: 5px; }
 }
 
+:root[data-touch] .blocking-presets button,
+:root[data-touch] .policy-export button {
+  min-block-size: 44px;
+}
+
 @media (max-width: 360px) {
   .options-header {
     gap: 10px;

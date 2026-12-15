@@ -17,7 +17,7 @@ const modeKeys = {
 
 export function connectBlockingSettingsShortcut({
   button, mode, presets, pauseButton, pauseControls,
-  pauseOptions, timedButton, pauseError, onPauseChanged
+  pauseOptions, timedButton, pauseError, onPauseChanged, onSettingsOpened
 }) {
   let latest;
   let pending = false;
@@ -96,7 +96,9 @@ export function connectBlockingSettingsShortcut({
     }
   }
 
-  button.addEventListener("click", () => browser.runtime.openOptionsPage().catch(() => showError("blockingLoadError")));
+  button.addEventListener("click", () => browser.runtime.openOptionsPage()
+    .then(onSettingsOpened)
+    .catch(() => showError("blockingLoadError")));
   pauseButton.addEventListener("click", async () => {
     const paused = !getActivePause(latest?.pausedUntil);
     await change({ type: "set-blocking-paused", paused, untilResumed: paused });

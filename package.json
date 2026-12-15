@@ -1,6 +1,6 @@
 {
   "name": "youtube-mix-blocker-firefox",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "license": "GPL-3.0-only",
   "type": "module",
   "scripts": {
@@ -22,7 +22,7 @@
     "verify:release": "node scripts/verify-release.mjs",
     "package": "node scripts/package-amo-release.mjs",
     "lint": "npm run build && web-ext lint --source-dir dist",
-    "check": "npm run test && npm run lint && npm run amo:listing:build && npm run verify:release && node --check dist/browsing-images.js && node --check dist/content.js && node --check dist/background.js && node --check dist/popup/popup.js && node --check dist/options/options.js"
+    "check": "npm run test && npm run lint && npm run verify:release && node --check dist/browsing-images.js && node --check dist/content.js && node --check dist/background.js && node --check dist/popup/popup.js && node --check dist/options/options.js"
   },
   "devDependencies": {
     "esbuild": "0.28.1",

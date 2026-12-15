@@ -2,27 +2,26 @@
 
 Use this file when submitting YouTube Mix Blocker to Firefox Add-ons.
 
-## Version 1.7.0
+## Version 1.8.0
 
 Add-on package
 
 ```text
-artifacts/youtube-mix-blocker-firefox-1.7.0.zip
+artifacts/youtube-mix-blocker-firefox-1.8.0.zip
 ```
 
 Reviewer source package
 
 ```text
-artifacts/source/youtube-mix-blocker-firefox-1.7.0-source.zip
+artifacts/source/youtube-mix-blocker-firefox-1.8.0-source.zip
 ```
 
 Release notes
 
 ```text
-- Keeps individual songs in search and numbered YouTube Music playlists available.
-- Open the video behind a hidden Mix from the toolbar, with its start time preserved when available.
-- Switch between Strict, Clean links only and your saved custom rules without leaving the current page.
-- Preview Show, Blur and Hide in settings. Badge changes now apply to other open YouTube tabs too.
+- Firefox for Android now filters Mixes on m.youtube.com. The new site permission lets the extension work on mobile YouTube.
+- Individual songs stay visible when YouTube gives a song and its Mix the same link. Open video keeps your start time on the mobile site.
+- If Firefox has withheld access, open the extension on YouTube and choose Allow access. Look in Settings in the popup if Firefox hides the tab address. Reload the tab when you are ready.
 ```
 
 Shared AMO screenshots
@@ -38,7 +37,7 @@ AMO uses one shared image set with localized captions.
 Notes to reviewer
 
 ```text
-YouTube Mix Blocker only runs on https://www.youtube.com/.
+The existing desktop YouTube permission is unchanged. Version 1.8.0 adds https://m.youtube.com/* to host_permissions and both content scripts so Firefox can filter the mobile website. Access is limited to the two YouTube sites. If Firefox withholds access, the popup names the site before requesting permission. If Firefox also hides the tab address, Settings in the popup offers the named mobile site. A user click is required. Reload is a separate action.
 
 It hides Mix cards on YouTube Home, search, watch sidebars, and end screens, and removes Mix parameters from watch links. Blocking settings control each surface and offer optional browsing-image and autoplay controls.
 
@@ -49,6 +48,8 @@ The extension does not collect, transmit, sell, or share personal data or browsi
 If the extension is uninstalled, Firefox may open the optional feedback page at https://molodchyk.com/youtube-mix-blocker/uninstall/ with source=firefox, extension version, and browser UI language query parameters. No browsing history, settings, counters, blocked Mix details, or page URLs are sent to that feedback page.
 
 Review steps
+
+In Firefox for Android visit m.youtube.com and search for a song such as Misty by Erroll Garner. If a song and a Mix are both offered, the song should stay visible. Choose Clean links only and then Strict to compare. Try Open video on a hidden card, as well as a regular playlist and its queue.
 
 Load the package temporarily in Firefox and visit www.youtube.com. Check that regular videos remain visible while Mix recommendations are hidden. Open a Mix watch link and check the video ID and timestamp after cleanup. If a hidden card identifies a video, use Open video in the popup. When one titled destination is available the popup also shows it above the detailed list.
 

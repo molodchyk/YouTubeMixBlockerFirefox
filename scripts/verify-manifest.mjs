@@ -90,9 +90,18 @@ if (manifest) {
   if (!isDeepStrictEqual(gecko?.data_collection_permissions?.required, ["none"])) {
     fail("Firefox manifest must declare no required data collection");
   }
+  const expectedHosts = ["https://www.youtube.com/*", "https://m.youtube.com/*"];
+  const expectedMatches = ["*://www.youtube.com/*", "https://m.youtube.com/*"];
   if (!isDeepStrictEqual(manifest.permissions, ["activeTab", "storage"]) ||
-      !isDeepStrictEqual(manifest.host_permissions, ["https://www.youtube.com/*"])) {
+      !isDeepStrictEqual(manifest.host_permissions, expectedHosts) ||
+      manifest.optional_host_permissions || manifest.optional_permissions) {
     fail("Firefox manifest contains unexpected permissions");
+  }
+  if (manifest.content_scripts?.length !== 2 ||
+      !manifest.content_scripts.some(script => script.js?.includes("content.js")) ||
+      manifest.content_scripts.some(script =>
+        !isDeepStrictEqual(script.matches, expectedMatches) || script.all_frames)) {
+    fail("Both content scripts must target only desktop and HTTPS mobile YouTube");
   }
 }
 

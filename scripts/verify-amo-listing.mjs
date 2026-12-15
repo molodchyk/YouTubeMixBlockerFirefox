@@ -11,6 +11,15 @@ const listingRoot = path.join(root, "store-listing/firefox-add-ons/amo-listing")
 const generatedPayloadPath = path.join(root, "store-listing/firefox-add-ons/amo-listing.generated.json");
 const fieldsPath = path.join(root, "store-listing/firefox-add-ons/amo-listing-fields.md");
 const failures = [];
+const payload = readJSON(generatedPayloadPath);
+
+function verifyGeneratedValue(field, locale, value) {
+  // The verifier runs in working trees with both CRLF and LF checkouts.
+  const normalize = text => typeof text === "string" ? text.trim().replace(/\r\n?/g, "\n") : null;
+  if (payload && normalize(value) !== normalize(payload[field]?.[locale])) {
+    fail(`Generated ${field} differs for ${locale}. Review the edits and run npm run amo:listing:build to regenerate.`);
+  }
+}
 
 const amoLocales = [
   "ar", "bg", "bn", "ca", "cs", "da", "de", "dsb", "el", "en-CA", "en-GB", "en-US", "es-419",
@@ -118,6 +127,8 @@ for (const locale of amoLocales) {
 
   const metadata = readJSON(metadataPath);
   if (metadata) {
+    verifyGeneratedValue("name", locale, metadata.name);
+    verifyGeneratedValue("summary", locale, metadata.summary);
     if (metadata.name !== "YouTube Mix Blocker") {
       fail(`${locale}/metadata.json name must remain YouTube Mix Blocker`);
     }
@@ -127,7 +138,9 @@ for (const locale of amoLocales) {
     }
   }
 
-  verifyDescription(locale, readText(descriptionPath));
+  const description = readText(descriptionPath);
+  verifyDescription(locale, description);
+  verifyGeneratedValue("description", locale, description);
 }
 
 const englishDescription = readText(path.join(listingRoot, "en-US/description.md")).trim();
@@ -136,14 +149,10 @@ if (fieldsDescription !== "" && fieldsDescription !== englishDescription) {
   fail("amo-listing-fields.md Description block must match amo-listing/en-US/description.md");
 }
 
-if (existsSync(generatedPayloadPath)) {
-  const payload = readJSON(generatedPayloadPath);
-
-  if (payload) {
-    for (const field of ["name", "summary", "description"]) {
-      const locales = Object.keys(payload[field] || {}).sort();
-      assertSameSet(`Generated AMO ${field} locales`, locales, amoLocales);
-    }
+if (payload) {
+  for (const field of ["name", "summary", "description"]) {
+    const locales = Object.keys(payload[field] || {}).sort();
+    assertSameSet(`Generated AMO ${field} locales`, locales, amoLocales);
   }
 }
 

@@ -36,13 +36,7 @@ export function isAllowedContentSender(sender) {
     return false;
   }
 
-  try {
-    const url = new URL(sender.url);
-    return ["http:", "https:"].includes(url.protocol) &&
-      url.hostname === "www.youtube.com";
-  } catch (_error) {
-    return false;
-  }
+  return Boolean(canonicalizeDiagnosticPageUrl(sender.url));
 }
 
 function getOwnExtensionDocument(sender) {

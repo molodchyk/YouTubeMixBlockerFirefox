@@ -11,14 +11,16 @@ This document records Firefox behavior that should stay stable across releases, 
 
 ## Supported Surfaces
 
+- Desktop YouTube and HTTPS mobile YouTube in Firefox. Both scripts match the same sites. The popup, background, badge and page diagnostics must agree about the two sites.
 - Search results pages: `/results`.
 - Home and recommendation surfaces.
-- Watch-page sidebar recommendations: `/watch`.
+- Watch-page recommendations beside or below the video at `/watch`.
 - Watch-page end screens.
 - Watch URL cleanup for URLs containing Mix playlist parameters.
 
 ## Toolbar and settings
 
+- If Firefox withholds access, name the current supported site in the popup. If the browser also hides the address, offer only the named mobile YouTube grant inside Settings. Prompt only after a click. Verify the tab again after a grant. Keep reload separate and check the URL before reloading it.
 - The popup and options page use the same presets. An editable custom combination is saved locally when changing presets. The Custom button restores the last saved combination. Administrator rules take precedence and disable preset changes.
 - Settings reflect the selected theme. An embedded illustration previews browsing image choices without contacting YouTube. Failed writes restore the saved choice and display an error.
 - When one titled, playable destination is available, the popup offers **Open video** above the hidden list. Each link requires an unambiguous 11-character video ID. The destination contains only that ID and an optional validated start time from the corresponding watch URL.
@@ -26,6 +28,8 @@ This document records Firefox behavior that should stay stable across releases, 
 
 ## Mix Detection
 
+- On mobile, use the video and radio renderer types to tell apart cards with identical links. Preserve a video before its duration appears and hide explicit radio cards regardless of the interface language. Never collapse an entire mobile section, a playback panel or a normal playlist row.
+- A marker removed from an already hidden card triggers a bounded recheck of that card. Removing an unrelated section must not rescan the feed.
 - Detect Mixes using primary watch links and explicit Mix markers on recognized cards.
 - A channel and two actions pointing to the same song and matching radio seed establish an individual search result before its duration appears. If one action disappears, keep that decision only for the same renderer, channel node, remaining action and video ID. Discard it on conflicting evidence. Explicit Mix and collection markers retain priority.
 - Numbered YouTube Music lists beginning with `RDCLAK5uy_` are ordinary playlists unless `start_radio=1` explicitly requests radio.

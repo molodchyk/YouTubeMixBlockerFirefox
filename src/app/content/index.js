@@ -12,6 +12,7 @@ import {
 import { createPauseTimer, getActivePause } from "../../features/blocking-settings/core/pause.js";
 import { startDiagnosticPageSession } from "../../features/diagnostics/content/index.js";
 import {
+  findBlockedRoot,
   isRelevantMixScanRoot,
   normalizeMixScanRoot,
   resetBlockedMixKeys,
@@ -98,6 +99,7 @@ function start() {
     scanForMixes(roots, health, getRules);
   }, {
     normalizeRoot: normalizeMixScanRoot,
+    removalRoot: findBlockedRoot,
     isRelevantRoot: isRelevantMixScanRoot
   });
   watchNavigation(onNavigation, (url, method) => (
