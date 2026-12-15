@@ -1,11 +1,11 @@
 {
   "name": "youtube-mix-blocker-firefox",
-  "version": "1.6.3",
+  "version": "1.7.0",
   "license": "GPL-3.0-only",
   "type": "module",
   "scripts": {
     "build": "node scripts/build-content.mjs",
-    "test": "node --test \"src/**/*.test.js\"",
+    "test": "node --test --test-concurrency=2 \"src/**/*.test.js\"",
     "amo:locales:generate": "node scripts/generate-amo-locales.mjs",
     "amo:locales:regenerate": "node scripts/generate-amo-locales.mjs --overwrite",
     "amo:listing:preview": "node scripts/build-amo-listing.mjs --locale en-US",

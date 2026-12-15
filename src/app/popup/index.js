@@ -13,6 +13,7 @@ import { connectBlockingSettingsShortcut } from "../../features/blocking-setting
 import { renderDiagnosticsPanel } from "../../features/diagnostics/popup/index.js";
 import { renderStatsPanel } from "../../features/stats/popup/index.js";
 import { getPopupElements } from "./elements.js";
+import { connectPopupPreferences } from "./preferences.js";
 import { createDiagnosticActions } from "./diagnosticActions.js";
 import { applyTheme, formatNumber, renderPopupStatus } from "./view.js";
 
@@ -24,12 +25,13 @@ let activeTab = null;
 let activeTabId = null;
 let latestState = {};
 let pausedUntil = 0;
+let preset = "";
 let statsUnavailable = false;
 
 function renderStatus() {
   const active = isSupportedYouTubeTab(activeTab) &&
     Boolean(latestState.diagnosticContext?.session?.id);
-  renderPopupStatus(elements, { active, pausedUntil, statsUnavailable }, getMessage);
+  renderPopupStatus(elements, { active, pausedUntil, statsUnavailable, preset }, getMessage);
 }
 
 function render(state) {
@@ -70,6 +72,7 @@ async function refresh() {
 
   const state = await sendPopupMessage({
     type: "get-stats",
+    view: "popup",
     tabId: activeTabId
   });
 
@@ -81,26 +84,11 @@ async function refresh() {
   render(state);
 }
 
-async function updateSettings(settings) {
-  const state = await sendPopupMessage({
-    type: "update-settings",
-    tabId: activeTabId,
-    settings
-  });
-  if (state?.ok) render(state);
-}
-
-elements.showBadge.addEventListener("change", () => {
-  updateSettings({ showBadge: elements.showBadge.checked });
-});
-elements.theme.addEventListener("change", () => {
-  applyTheme(elements.theme.value);
-  updateSettings({ theme: elements.theme.value });
-});
-elements.showDetailedCounters.addEventListener("change", () => {
-  updateSettings({
-    showDetailedCounters: elements.showDetailedCounters.checked
-  });
+connectPopupPreferences({
+  elements, applyTheme, getMessage, render,
+  getTabId: () => activeTabId,
+  send: sendPopupMessage,
+  restore: () => renderStatsPanel(latestState, elements, formatNumber, applyTheme)
 });
 elements.reportMissedMix.addEventListener("click", () => {
   diagnosticActions.captureMissedMix();
@@ -113,29 +101,19 @@ elements.copyPageLog.addEventListener("click", () => {
     );
   });
 });
-elements.resetCounters.addEventListener("click", async () => {
-  if (!window.confirm(getMessage(
-    "popupResetConfirm",
-    "Reset all YouTube Mix Blocker counters?"
-  ))) return;
-
-  const state = await sendPopupMessage({
-    type: "reset-stats",
-    tabId: activeTabId
-  });
-  if (state?.ok) render(state);
-});
 
 connectBlockingSettingsShortcut({
   button: document.getElementById("openBlockingSettings"),
+  presets: document.getElementById("quickPresets"),
   mode: document.getElementById("blockingMode"),
   pauseButton: document.getElementById("pauseBlocking"),
   pauseControls: document.getElementById("pauseControls"),
   pauseOptions: document.getElementById("pauseOptions"),
   timedButton: document.getElementById("pauseFor15Minutes"),
   pauseError: document.getElementById("pauseError"),
-  onPauseChanged: deadline => {
+  onPauseChanged: (deadline, currentPreset) => {
     pausedUntil = deadline;
+    preset = currentPreset;
     renderStatus();
   }
 });

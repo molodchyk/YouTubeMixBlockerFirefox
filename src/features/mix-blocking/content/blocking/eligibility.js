@@ -5,7 +5,7 @@ import {
   getTextSummary,
   isVisibleBox
 } from "../../../../platform/dom/elementState.js";
-import { getMixUrlDetails } from "../../core/mixUrl.js";
+import { getMixUrlDetails, MUSIC_PLAYLIST_PREFIX } from "../../core/mixUrl.js";
 import {
   getCardLinkKind,
   getPrimaryCardLink,
@@ -13,11 +13,15 @@ import {
   TITLE_CARD_LINK_SELECTOR
 } from "../evidence.js";
 import { findEndScreenSuggestion } from "../surface.js";
+import { forgetSearchVideo, isRadioLinkedSearchVideo } from "./searchVideo.js";
+
+export const RD_MARKER_SELECTOR =
+  '[class*="content-id-RD"]:not([class*="content-id-' + MUSIC_PLAYLIST_PREFIX + '"])';
 
 const EXPLICIT_ATTRIBUTE_SELECTORS = [
   ["attribute:data-is-mix", "[data-is-mix=\"true\"]"],
   ["attribute:list-type=mix", "[list-type=\"mix\" i]"],
-  ["dom:content-id-RD", "[class*=\"content-id-RD\"]"],
+  ["dom:content-id-RD", RD_MARKER_SELECTOR],
   ["overlay:mix", "[class*=\"listlabel-mix\"]"],
   ["renderer:radio", "ytd-radio-renderer, ytd-compact-radio-renderer"]
 ];
@@ -92,15 +96,23 @@ export function collectExplicitMixSignals(element) {
 
 export function collectStandaloneVideoSignals(
   element,
-  radioLink
+  radioLink,
+  { remember = false } = {}
 ) {
-  if (matchesOrContains(element, COLLECTION_THUMBNAIL_SELECTOR)) return [];
+  if (matchesOrContains(element, COLLECTION_THUMBNAIL_SELECTOR)) {
+    if (remember) forgetSearchVideo(element);
+    return [];
+  }
 
   const signals = VIDEO_THUMBNAIL_SIGNALS
     .filter(([, selector]) => matchesOrContains(element, selector))
     .map(([signal]) => signal);
 
-  const radioVideoId = getMixUrlDetails(radioLink.href).videoId;
+  const radio = getMixUrlDetails(radioLink.href);
+  const radioVideoId = radio.videoId;
+  if (!signals.length && isRadioLinkedSearchVideo(element, radioLink, radio, remember)) {
+    signals.push("renderer:single-search-video");
+  }
   if (radioVideoId && Array.from(element.querySelectorAll(VIDEO_LINK_SELECTOR)).some(link => {
     if (link === radioLink) return false;
     const { videoId, listId } = getMixUrlDetails(link.href);
@@ -172,9 +184,10 @@ export function getBlockEligibility(
   const triggerVisible = assumeTriggerVisible || isVisibleBox(link);
   const directTarget = link === targetElement && findEndScreenSuggestion(link) === link;
   const explicitSignals = collectExplicitMixSignals(targetElement);
+  if (explicitSignals.length) forgetSearchVideo(targetElement);
   const standaloneSignals = directTarget || explicitSignals.length > 0
     ? []
-    : collectStandaloneVideoSignals(targetElement, link);
+    : collectStandaloneVideoSignals(targetElement, link, { remember: true });
 
   return evaluateBlockEligibility({
     directTarget,

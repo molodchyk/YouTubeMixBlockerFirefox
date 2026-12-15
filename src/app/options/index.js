@@ -2,11 +2,9 @@
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
 import {
-  LINKS_ONLY_BLOCKING_RULES,
-  STRICT_BLOCKING_RULES,
+  getBlockingPreset,
   blockingSettingsChanged,
-  createBlockingPolicy,
-  sameBlockingRules
+  createBlockingPolicy
 } from "../../features/blocking-settings/core/model.js";
 import {
   createPauseTimer,
@@ -20,17 +18,15 @@ import {
   BROWSING_IMAGES_KEY,
   normalizeBrowsingImages
 } from "../../features/browsing-images/preferences.js";
-import { connectPreferenceControl } from "./preferences.js";
+import { connectPreferenceControl, downloadPolicy, watchTheme } from "./preferences.js";
 
 await initializeLocalization();
 localizeDocument({ getMessage, uiLanguage: getUiLanguage() });
 
 const ruleFields = document.getElementById("blockingRules");
 const ruleInputs = ruleFields.querySelectorAll("[data-rule]");
-const presetButtons = new Map([
-  [document.getElementById("restoreStrict"), STRICT_BLOCKING_RULES],
-  [document.getElementById("cleanLinksOnly"), LINKS_ONLY_BLOCKING_RULES]
-]);
+const presetButtons = ruleFields.querySelectorAll("[data-preset]");
+const management = document.getElementById("management");
 const prepareLock = document.getElementById("prepareLock");
 const prepareLockRow = document.getElementById("prepareLockRow");
 const lockStatus = document.getElementById("lockStatus");
@@ -40,6 +36,8 @@ const error = document.getElementById("settingsError");
 
 let latest;
 let revision = 0;
+let saving = false;
+let needsRead = false;
 const schedulePauseEnd = createPauseTimer(renderPauseNotice);
 
 function renderPauseNotice() {
@@ -49,13 +47,18 @@ function renderPauseNotice() {
 }
 
 function render(state) {
+  if ((!latest && state.lockOnForceInstall) || (state.forceInstalled && !latest?.forceInstalled) ||
+      (state.lockSource && !latest?.lockSource)) management.open = true;
   latest = state;
   const locked = Boolean(state.lockSource);
   ruleFields.disabled = locked;
   renderPauseNotice();
   for (const input of ruleInputs) input.checked = state.rules[input.dataset.rule];
-  for (const [button, rules] of presetButtons) {
-    button.setAttribute("aria-pressed", String(sameBlockingRules(state.rules, rules)));
+  const active = getBlockingPreset(state.rules);
+  for (const button of presetButtons) {
+    const preset = button.dataset.preset;
+    button.hidden = preset === "custom" && active !== preset && !state.hasCustomPreset;
+    button.setAttribute("aria-pressed", String(active === preset));
   }
   prepareLock.checked = state.lockOnForceInstall;
   prepareLock.disabled = state.forceInstalled;
@@ -68,29 +71,45 @@ function render(state) {
   lockStatus.textContent = getMessage(statusKey);
 }
 
-async function loadSettings(patch) {
+async function loadSettings(patch, preset) {
+  if (saving) {
+    needsRead = true;
+    return;
+  }
   const request = ++revision;
-  error.hidden = true;
-  if (patch) {
+  const write = Boolean(patch || preset);
+  const focused = document.activeElement;
+  if (write) {
+    error.hidden = true;
+    saving = true;
     ruleFields.disabled = true;
     prepareLock.disabled = true;
     exportPolicy.disabled = true;
   }
 
-  const response = await browser.runtime.sendMessage(patch
+  const response = await browser.runtime.sendMessage(preset
+    ? { type: "set-blocking-preset", preset }
+    : patch
     ? { type: "update-blocking-settings", patch }
     : { type: "get-blocking-settings" }
   ).catch(() => null);
   if (request !== revision) return;
 
-  if (response?.blockingSettings) {
-    render(response.blockingSettings);
-    return;
+  saving = false;
+  if (response?.blockingSettings || latest) render(response?.blockingSettings || latest);
+  if (!response?.ok || !response.blockingSettings) {
+    error.textContent = getMessage(write ? "blockingSaveError" : "blockingLoadError");
+    error.hidden = Boolean(response?.blockingSettings?.lockSource);
+  } else if (write || !error.textContent || error.textContent === getMessage("blockingLoadError")) {
+    error.hidden = true;
   }
-
-  if (latest) render(latest);
-  error.textContent = getMessage(patch ? "blockingSaveError" : "blockingLoadError");
-  error.hidden = false;
+  if (write && document.activeElement === document.body && focused !== document.body) {
+    focused?.focus({ preventScroll: true });
+  }
+  if (needsRead) {
+    needsRead = false;
+    loadSettings();
+  }
 }
 
 ruleFields.addEventListener("change", ({ target }) => {
@@ -98,22 +117,16 @@ ruleFields.addEventListener("change", ({ target }) => {
     loadSettings({ rules: { [target.dataset.rule]: target.checked } });
   }
 });
-for (const [button, rules] of presetButtons) {
-  button.addEventListener("click", () => loadSettings({ rules }));
+for (const button of presetButtons) {
+  button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") !== "true") loadSettings(null, button.dataset.preset);
+  });
 }
 prepareLock.addEventListener("change", () => loadSettings({
   lockOnForceInstall: prepareLock.checked
 }));
 exportPolicy.addEventListener("click", () => {
-  if (!latest) return;
-
-  const json = JSON.stringify(createFirefoxPolicy(createBlockingPolicy(latest.rules)), null, 2) + "\n";
-  const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
-  const download = document.createElement("a");
-  download.href = url;
-  download.download = "policies.json";
-  download.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  if (latest) downloadPolicy(createFirefoxPolicy(createBlockingPolicy(latest.rules)), "policies.json");
 });
 
 browser.storage.onChanged.addListener((changes, area) => {
@@ -129,6 +142,8 @@ connectPreferenceControl({
   control: document.getElementById("browsingImagesMode"),
   error: document.getElementById("browsingImagesError"),
   key: BROWSING_IMAGES_KEY,
-  normalize: normalizeBrowsingImages
+  normalize: normalizeBrowsingImages,
+  preview: mode => { document.getElementById("imagePreview").dataset.mode = mode; }
 });
+watchTheme();
 loadSettings();

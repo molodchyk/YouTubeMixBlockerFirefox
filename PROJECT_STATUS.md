@@ -1,5 +1,11 @@
 # Firefox project status
 
+## 1.7.0 verification on 15 December 2026
+
+Desktop Firefox 162 retained sample preferences and counters during upgrades from signed 1.5.2.1 and 1.6.3 installs to the temporary candidate. English, Russian and Arabic language changes took effect on reopen. Local YouTube fixtures checked the radio-linked song, a changing thumbnail, an explicit Mix override, the individual watch link with its timestamp, ordinary playlists, page navigation, image controls, pause and Autoplay. Settings fit a 320-pixel viewport.
+
+The desktop checks use intercepted local pages. A narrow desktop viewport does not establish Android device behavior.
+
 ## 1.6.3 verification on 12 December 2026
 
 The Firefox build now keeps Home cards and shelves in YouTube's order. It retains regular videos while YouTube loads and previews thumbnails. The Blur and Hide modes use theme-matched backgrounds for new thumbnails.

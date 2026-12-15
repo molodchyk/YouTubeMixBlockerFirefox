@@ -2,26 +2,27 @@
 
 Use this file when submitting YouTube Mix Blocker to Firefox Add-ons.
 
-## Version 1.6.3
+## Version 1.7.0
 
 Add-on package
 
 ```text
-artifacts/youtube-mix-blocker-firefox-1.6.3.zip
+artifacts/youtube-mix-blocker-firefox-1.7.0.zip
 ```
 
 Reviewer source package
 
 ```text
-artifacts/source/youtube-mix-blocker-firefox-1.6.3-source.zip
+artifacts/source/youtube-mix-blocker-firefox-1.7.0-source.zip
 ```
 
 Release notes
 
 ```text
-- Keeps YouTube Home in order as thumbnails and previews load.
-- Keeps regular video cards visible while hiding automatic Mixes.
-- Matches Blur and Hide thumbnail placeholders to YouTube's light or dark theme.
+- Keeps individual songs in search and numbered YouTube Music playlists available.
+- Open the video behind a hidden Mix from the toolbar, with its start time preserved when available.
+- Switch between Strict, Clean links only and your saved custom rules without leaving the current page.
+- Preview Show, Blur and Hide in settings. Badge changes now apply to other open YouTube tabs too.
 ```
 
 Shared AMO screenshots
@@ -41,7 +42,7 @@ YouTube Mix Blocker only runs on https://www.youtube.com/.
 
 It hides Mix cards on YouTube Home, search, watch sidebars, and end screens, and removes Mix parameters from watch links. Blocking settings control each surface and offer optional browsing-image and autoplay controls.
 
-The extension uses the storage permission only for local settings and optional counters shown in the popup. The activeTab permission is used by the popup to read the current tab id for the current-page counter. The YouTube host permission is needed so the content script can run on YouTube pages.
+The storage permission covers local preferences, counters and bounded per-tab diagnostics. The popup uses activeTab for the current tab. The YouTube host permission allows content scripts and lets a badge preference change update open YouTube tabs. Choosing Copy page log places a report on the clipboard for review. It can include YouTube URLs, visible card text and partial page structure. Nothing is submitted automatically.
 
 The extension does not collect, transmit, sell, or share personal data or browsing data. It has no analytics, tracking, or remote code. During normal use it does not make external server calls. The Firefox manifest declares data_collection_permissions.required as none.
 
@@ -49,7 +50,9 @@ If the extension is uninstalled, Firefox may open the optional feedback page at 
 
 Review steps
 
-Load the package temporarily in Firefox and visit www.youtube.com. Check that regular videos remain visible while Mix recommendations are hidden. Open a Mix watch link to check that the video ID and timestamp are preserved after the Mix parameters are removed. Open the popup and exercise pause and resume, then use Blocking settings to try Clean links only and one of the browsing-image modes.
+Load the package temporarily in Firefox and visit www.youtube.com. Check that regular videos remain visible while Mix recommendations are hidden. Open a Mix watch link and check the video ID and timestamp after cleanup. If a hidden card identifies a video, use Open video in the popup. When one titled destination is available the popup also shows it above the detailed list.
+
+Change a surface in Blocking settings. In the popup select Clean links only, Strict and then Custom. Check the saved choice, pause and resume, and try the browsing-image preview. The preview is a built-in illustration and uses no network requests.
 
 With the required Firefox language packs installed, switch the browser's display language and open the popup and Blocking settings again. Both should use the current Firefox language.
 

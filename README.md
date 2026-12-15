@@ -18,12 +18,18 @@
 
 ## What it does
 
-- **Hide automatic Mixes** on Home, in search, in watch sidebars, and on end screens. Firefox 1.6.3 preserves Home's card and shelf order as thumbnails load.
+- **Hide automatic Mixes** on Home, in search, in watch sidebars, and on end screens. Home keeps YouTube’s card and shelf order as thumbnails load.
 - **Open a video on its own.** Mix link cleanup keeps the selected video and timestamp. **Clean links only** keeps Mix cards visible.
 - **Choose what you see.** Set blocking rules by area and choose **Show**, **Blur**, or **Hide** for thumbnails, previews, and Playables artwork. You can also keep YouTube Autoplay off on standalone videos.
 - **Check the popup** for this page's activity and all-time totals. Pause until you resume, or use the 15-minute option.
 
 Available on desktop Firefox and Firefox for Android. The popup and blocking settings follow the browser's display language.
+
+## Find a missing song
+
+Open the toolbar popup on the search results page. If one hidden video can be identified, choose **Open video** beside its title. For several matches, expand **Hidden on this page** and pick the right one. A video opens in a new tab without starting the Mix. A recognized start time is preserved.
+
+To browse the results with Mix cards visible, choose **Clean links only**. Switch back to **Strict** or **Custom** when you are done. The extension remembers your last custom rules on this device. Choose **Blocking settings** to adjust the areas or preview **Show**, **Blur** and **Hide** for thumbnails.
 
 ## Help and privacy
 

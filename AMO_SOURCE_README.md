@@ -7,7 +7,7 @@ These instructions are for Mozilla Add-ons reviewers.
 Add-on package for review
 
 ```text
-artifacts/youtube-mix-blocker-firefox-1.6.3.zip
+artifacts/youtube-mix-blocker-firefox-1.7.0.zip
 ```
 
 Generated output directory
@@ -21,7 +21,7 @@ dist/
 The Firefox package was built on Windows with the following versions.
 
 ```text
-Node.js v26.14.0
+Node.js v26.15.0
 npm 12.2.3
 ```
 
@@ -57,12 +57,13 @@ The source package intentionally includes the files needed to rebuild the Firefo
 - `package.json`
 - `package-lock.json`
 - project documentation and license files
-- Firefox listing/reviewer notes under `store-listing/firefox-add-ons/`
+- reviewer instructions in `docs/amo-submission.md`
 
-It intentionally excludes generated build output and installed dependencies:
+Store artwork and listing drafts do not affect the extension build. The source archive excludes them along with generated files and installed dependencies.
 
 - `node_modules/`
 - `dist/`
 - `release/`
 - `artifacts/`
 - `secret/`
+- `store-listing/`

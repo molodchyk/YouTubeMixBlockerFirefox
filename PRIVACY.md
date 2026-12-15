@@ -8,9 +8,11 @@ The extension runs on `www.youtube.com`. It processes Mix recommendations, watch
 
 - `activeTab` - used only when the user opens the extension popup for the current YouTube tab, so the popup can show page-specific counters and status.
 - `storage` - used to save local extension settings, counters, and current-tab Mix blocking details used by the popup.
-- `https://www.youtube.com/*` - used because the extension's single purpose is to detect and remove YouTube Mix recommendations and clean Mix watch URLs on YouTube pages.
+- `https://www.youtube.com/*` - used to recognize Mix recommendations and clean watch links on YouTube. When you change the badge setting, the extension updates its badge on open YouTube tabs.
 
 ## Stored Data
+
+The extension remembers your most recent custom combination of blocking rules locally so that you can return to it after trying a preset. The image preview in settings is a built-in illustration.
 
 Settings and counters are stored in local browser extension storage. Current-tab blocking details, such as the blocked Mix list ID, video ID, YouTube page title, and YouTube URL, may be kept in browser-managed session extension storage so the popup can show what was hidden on the current page.
 

@@ -17,6 +17,6 @@ export function getSourceFiles(root) {
   return [...new Set(files.split("\0"))].filter(file =>
     !/(?:^|\/)(?:secret|\.env)(?:[./]|$)/i.test(file) &&
     !/(?:amo-env\.ps1|uninstall-feedback-[^/]+\.md)$/i.test(file) &&
-    (publicFiles.has(file) || /^(src|scripts|store-listing\/firefox-add-ons)\//.test(file))
+    (publicFiles.has(file) || /^(src|scripts)\//.test(file))
   ).sort();
 }
