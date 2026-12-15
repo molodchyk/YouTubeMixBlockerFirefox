@@ -1,5 +1,13 @@
 # Firefox project status
 
+## 1.8.1 checks on 15 December 2026
+
+The previous layout could split both **Estricto** and **Personalizado** at 320 CSS pixels even when there was no horizontal overflow. Measuring word positions in the packaged popup and settings reproduced this in both Spanish catalogs. The revised layout lets buttons wrap and uses the font’s own line height. The settings arrow stays at the end of the row in both text directions.
+
+The layout check exercised all 69 catalogs at 320, 360, 384 and 720 CSS pixels with two or three modes visible. It checked the selected state, word boundaries, button bounds and touch target size. Scripts that normally allow breaks between characters were checked for overflow separately. All 2,208 cases passed in Firefox 162. These measurements use the packaged HTML and CSS with local test data.
+
+Filtering, permissions and storage are unchanged from 1.8.0. The comparison covered every file in the extension package.
+
 ## 1.8.0 checks on 15 December 2026
 
 Firefox 162 on desktop preserved all 94 ordinary result observations during a signed-out check of the mobile site. Of those, 88 had radio links. Both Mix cards were hidden. The same song and Mix shared an identical URL in one case. Clicking the song opened the video without its radio queue. A timestamped link kept the 45-second start.

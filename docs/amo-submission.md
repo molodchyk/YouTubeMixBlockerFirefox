@@ -2,26 +2,25 @@
 
 Use this file when submitting YouTube Mix Blocker to Firefox Add-ons.
 
-## Version 1.8.0
+## Version 1.8.1
 
 Add-on package
 
 ```text
-artifacts/youtube-mix-blocker-firefox-1.8.0.zip
+artifacts/youtube-mix-blocker-firefox-1.8.1.zip
 ```
 
 Reviewer source package
 
 ```text
-artifacts/source/youtube-mix-blocker-firefox-1.8.0-source.zip
+artifacts/source/youtube-mix-blocker-firefox-1.8.1-source.zip
 ```
 
 Release notes
 
 ```text
-- Firefox for Android now filters Mixes on m.youtube.com. The new site permission lets the extension work on mobile YouTube.
-- Individual songs stay visible when YouTube gives a song and its Mix the same link. Open video keeps your start time on the mobile site.
-- If Firefox has withheld access, open the extension on YouTube and choose Allow access. Look in Settings in the popup if Firefox hides the tab address. Reload the tab when you are ready.
+- Blocking mode buttons wrap to a new row on narrow screens so the names stay readable.
+- The Spanish labels for counters, the video sidebar and the light theme are clearer.
 ```
 
 Shared AMO screenshots
@@ -37,7 +36,7 @@ AMO uses one shared image set with localized captions.
 Notes to reviewer
 
 ```text
-The existing desktop YouTube permission is unchanged. Version 1.8.0 adds https://m.youtube.com/* to host_permissions and both content scripts so Firefox can filter the mobile website. Access is limited to the two YouTube sites. If Firefox withholds access, the popup names the site before requesting permission. If Firefox also hides the tab address, Settings in the popup offers the named mobile site. A user click is required. Reload is a separate action.
+Version 1.8.1 changes the layout of the blocking mode buttons and the Spanish translations for Spain and Latin America. Filtering, permissions, storage and data handling are unchanged from 1.8.0. Site access is limited to https://www.youtube.com/* and https://m.youtube.com/*. If Firefox withholds access, use Allow access in the popup and reload the tab.
 
 It hides Mix cards on YouTube Home, search, watch sidebars, and end screens, and removes Mix parameters from watch links. Blocking settings control each surface and offer optional browsing-image and autoplay controls.
 

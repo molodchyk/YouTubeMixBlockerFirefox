@@ -33,6 +33,13 @@ npm run check
 - Publish listing metadata with `npm run amo:listing:publish`. The local source keeps Firefox-runtime-derived locales plus AMO-only listing locales; the publish script sends the intersection of generated source locales and AMO-supported listing locale codes.
 - Keep local AMO credentials under `secret/`; they must never be committed or included in release artifacts.
 
+## Localized blocking modes
+
+- Save a custom rule so all three mode buttons are visible. Check the popup and settings at 320 and 360 CSS pixels, then at the normal desktop width.
+- In Spanish for Spain and Latin America, check that **Estricto** and **Personalizado** stay whole. **Solo limpiar enlaces** can wrap at spaces. A button can move to a new row when needed.
+- Switch modes with the keyboard. Check that focus stays visible, the selected button is clear and the layout stays stable. Repeat in a right-to-left language and with touch controls.
+- Inspect the words as well as the box sizes. A split word can fit inside a button without triggering a horizontal overflow check.
+
 ## Manual Firefox Checks
 
 - Load `dist/manifest.json` as a temporary add-on in Firefox.

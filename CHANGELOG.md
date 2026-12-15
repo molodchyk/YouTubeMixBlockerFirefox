@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## Version 1.8.1
+
+- Keeps blocking modes readable in the popup and settings. If the names need more space, the buttons can move to a new row.
+- Clarifies the counters, video sidebar and light theme labels in Spanish for Spain and Latin America.
+
 ## Version 1.8.0
 
 - Adds access to `m.youtube.com` so Firefox for Android can filter Mixes on the mobile site. A song and a Mix can have identical links. The song stays visible, even while its thumbnail is loading.
